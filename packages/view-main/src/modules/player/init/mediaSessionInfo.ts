@@ -29,6 +29,7 @@ export const initMediaSessionInfo = () => {
   }
   void emptyAudio.play().catch(() => {})
   let prevPicUrl = ''
+  const prevProgress = { duration: NaN, currentTime: -1 }
 
   const updateMediaSessionInfo = (lrc?: string) => {
     if (playerState.musicInfo.id == null) {
@@ -176,6 +177,24 @@ export const initMediaSessionInfo = () => {
       )
       unregistered.add(playerEvent.on('playerLoadeddata', updatePositionState))
       unregistered.add(playerEvent.on('playerPlaying', updatePositionState))
+      unregistered.add(
+        playerEvent.on('progressChanged', (progress) => {
+          if (!playerState.playerPlaying) return
+          let requiredUpdate = false
+          if (prevProgress.duration != progress.maxPlayTime) {
+            requiredUpdate = true
+            prevProgress.duration = progress.maxPlayTime
+          }
+          const curTime = Math.round(progress.nowPlayTime)
+          if (prevProgress.currentTime != curTime) {
+            requiredUpdate = true
+            prevProgress.currentTime = curTime
+          }
+          if (requiredUpdate) {
+            updatePositionState({ position: progress.nowPlayTime, duration: progress.maxPlayTime })
+          }
+        })
+      )
       unregistered.add(
         playerEvent.on('play', () => {
           navigator.mediaSession.playbackState = 'playing'
