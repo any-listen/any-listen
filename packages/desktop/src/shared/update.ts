@@ -163,6 +163,6 @@ export const update = new Update()
 
 export const startCheckUpdateTimeout = async (): Promise<void> => {
   await update.checkForUpdates(appState.appSetting['common.tryAutoUpdate']).catch(() => {})
-  await sleep(86400_000)
+  await sleep(21600_000)
   return startCheckUpdateTimeout()
 }
