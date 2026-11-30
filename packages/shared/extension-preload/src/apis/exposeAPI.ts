@@ -12,7 +12,7 @@ import { iconv } from './iconv'
 import { createIsolateContext } from './isolateContext'
 import { registerListProviderAction } from './listProvider'
 import { logcat } from './logcat'
-// import { musicList } from './musicList'
+import { musicList } from './musicList'
 import { musicUtils } from './musicUtils'
 // import { player } from './player'
 import { request } from './request'
@@ -52,11 +52,9 @@ export const getAPI = () => {
         break
       case 'player':
         // TODO
-        // extensionAPI.musicList = musicList
         break
       case 'music_list':
-        // TODO
-        // extensionAPI.player = player
+        extensionAPI.musicList = musicList
         break
       case 'isolate_context':
         extensionAPI.utils.createIsolateContext = createIsolateContext
