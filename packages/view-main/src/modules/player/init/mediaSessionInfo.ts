@@ -65,6 +65,7 @@ export const initMediaSessionInfo = () => {
     navigator.mediaSession.metadata = new window.MediaMetadata(mediaMetadata)
   }
 
+  let lastPosition = NaN
   const updatePositionState = (
     state: {
       duration?: number
@@ -74,14 +75,18 @@ export const initMediaSessionInfo = () => {
   ) => {
     const duration = state.duration ?? getDuration()
     if (isNaN(duration)) return
+    const position = state.position ?? getCurrentTime()
     try {
       navigator.mediaSession.setPositionState({
         duration,
         playbackRate: state.playbackRate ?? getPlaybackRate(),
-        position: state.position ?? getCurrentTime(),
+        position,
       })
     } catch (err) {
       console.log(err)
+    }
+    if (import.meta.env.VITE_IS_WINDOWS || (import.meta.env.VITE_IS_WEB && window.os === 'windows')) {
+      lastPosition = Math.trunc(lastPosition)
     }
   }
 
@@ -176,6 +181,15 @@ export const initMediaSessionInfo = () => {
       )
       unregistered.add(playerEvent.on('playerLoadeddata', updatePositionState))
       unregistered.add(playerEvent.on('playerPlaying', updatePositionState))
+      // https://github.com/any-listen/any-listen/pull/568
+      if (import.meta.env.VITE_IS_WINDOWS || (import.meta.env.VITE_IS_WEB && window.os === 'windows')) {
+        unregistered.add(
+          playerEvent.on('progressChanged', (position) => {
+            if (lastPosition === Math.trunc(position.nowPlayTime)) return
+            updatePositionState()
+          })
+        )
+      }
       unregistered.add(
         playerEvent.on('play', () => {
           navigator.mediaSession.playbackState = 'playing'
