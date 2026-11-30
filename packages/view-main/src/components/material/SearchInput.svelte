@@ -1,6 +1,7 @@
 <script lang="ts">
   import { type Snippet, tick } from 'svelte'
   import type { MouseEventHandler } from 'svelte/elements'
+  import { clipboardReadText } from '@/shared/ipc/app'
   import { t } from '@/plugins/i18n'
 
   let {
@@ -9,9 +10,10 @@
     onsubmit,
     onbackbtnclick,
     onlistclick,
-    oncontextmenu,
     small,
     big,
+    autopaste = true,
+    disabled,
     searchicon,
   }: {
     placeholder?: string
@@ -22,6 +24,9 @@
     oncontextmenu?: MouseEventHandler<HTMLInputElement>
     small?: boolean
     big?: boolean
+    readonly?: boolean
+    disabled?: boolean
+    autopaste?: boolean
     searchicon?: Snippet
   } = $props()
 
@@ -97,15 +102,26 @@
       selectIndex = -1
     }
   }
-  // const handleContextMenu = () => {
-  //   let str = clipboardReadText()
-  //   str = str.trim()
-  //   str = str.replace(/\t|\r\n|\n|\r/g, ' ')
-  //   str = str.replace(/\s+/g, ' ')
-  //   if (domInput) {
-  //     text = text.substring(0, domInput.selectionStart) + str + text.substring(domInput.selectionEnd, text.length)
-  //   }
-  // }
+  const handleContextMenu = async (event: Event) => {
+    if (!domInput || !autopaste || disabled) return
+    if (domInput.selectionStart === null) return
+    let str = await clipboardReadText()
+    str = str.trim()
+    str = str.replace(/\t|\n|\r/g, ' ')
+    str = str.replace(/\s+/g, ' ')
+    let newValue = domInput.value
+    // if (domInput.selectionStart == domInput.selectionEnd) {
+    newValue =
+      newValue.substring(0, domInput.selectionStart) +
+      str +
+      newValue.substring(domInput.selectionEnd ?? domInput.selectionStart, newValue.length)
+    domInput.value = newValue
+    text = newValue
+    oninput?.(newValue)
+    // } else {
+    //   clipboardWriteText(text.substring(domInput.selectionStart, domInput.selectionEnd))
+    // }
+  }
   const handleClearList = () => {
     text = ''
     onsubmit(text)
@@ -166,7 +182,7 @@
               break
           }
         }}
-        {oncontextmenu}
+        oncontextmenu={handleContextMenu}
       />
       {#if text}
         <button type="button" aria-label={$t('btn_clear')} onclick={handleClearList}>
