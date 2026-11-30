@@ -4,7 +4,7 @@ import { onRelease } from '@/modules/app/shared'
 import { appState } from '@/modules/app/store/state'
 import { settingEvent } from '@/modules/setting/store/event'
 import { settingState } from '@/modules/setting/store/state'
-import { getCurrentTime, onTimeupdate } from '@/plugins/player'
+import { onTimeupdate } from '@/plugins/player'
 import { createUnsubscriptionSet } from '@/shared'
 
 import { onPlayerCreated } from '../shared'
@@ -114,7 +114,7 @@ export const initPreloadNextMusic = () => {
       )
       unregistered.add(
         onTimeupdate(() => {
-          const time = getCurrentTime()
+          const time = playerState.progress.nowPlayTime
           const duration = playerState.progress.maxPlayTime
           if (duration > PRELOAD_TIME && duration - time < PRELOAD_TIME && !preloadMusicInfo.info) {
             void preloadNextMusicUrl(time)
