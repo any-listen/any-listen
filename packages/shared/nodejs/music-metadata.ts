@@ -45,33 +45,9 @@ export const getMetadataLyric = (metadata: IAudioMetadata | null) => {
   return null
 }
 
-/**
- * get artist for wav file
- * https://github.com/any-listen/any-listen/issues/132
- * @param metadata
- * @returns
- */
-const getWavFileArtist = (metadata: IAudioMetadata) => {
-  if (!metadata.common.artists?.length) return ''
-  if (metadata.common.artists.length > 1) {
-    const { exif, ...infos } = metadata.native
-    const artists: string[] = []
-    for (const info of Object.values(infos)) {
-      for (const ust of info) {
-        if (ust.id === 'IART') {
-          if (typeof ust.value == 'string') artists.push(ust.value)
-        } else if (ust.id === 'TPE1') {
-          if (typeof ust.value == 'string') artists.push(ust.value)
-        }
-      }
-    }
-    if (artists.length) return singerFormat(artists.join(';'))
-  } else if (metadata.common.artist) return singerFormat(metadata.common.artist)
-  return ''
-}
-const getArtist = (ext: string, metadata: IAudioMetadata) => {
-  if (ext === 'wav') return getWavFileArtist(metadata)
-  return metadata.common.artists?.length ? singerFormat(metadata.common.artists.join(';')) : ''
+const getArtist = (metadata: IAudioMetadata) => {
+  const artists = metadata.common.getArtists() ?? []
+  return artists.length ? singerFormat(artists.join(';')) : ''
 }
 
 export interface FileMetadata {
@@ -98,7 +74,7 @@ export const parseBufferMetadata = async (buffer: Buffer, mimeType: string, ext:
   let name = (metadata.common.title || '').trim()
   const isLikelyNameGarbage = isLikelyGarbage(name)
   if (isLikelyNameGarbage) name = ''
-  let singer = isLikelyNameGarbage ? '' : getArtist(ext, metadata)
+  let singer = isLikelyNameGarbage ? '' : getArtist(metadata)
   let albumName = isLikelyNameGarbage ? '' : (metadata.common.album?.trim() ?? '')
   let interval = metadata.format.duration && metadata.format.duration > 2 ? formatPlayTime(metadata.format.duration) : null
 
@@ -136,7 +112,7 @@ export const parseFileMetadata = async (path: string): Promise<FileMetadata | nu
   const isLikelyNameGarbage = isLikelyGarbage(name)
   if (isLikelyNameGarbage) name = ''
   name ||= basename(path, ext)
-  let singer = isLikelyNameGarbage ? '' : getArtist(ext.replace(/^\./, ''), metadata)
+  let singer = isLikelyNameGarbage ? '' : getArtist(metadata)
   let interval = metadata.format.duration && metadata.format.duration > 2 ? formatPlayTime(metadata.format.duration) : null
   let albumName = isLikelyNameGarbage ? '' : (metadata.common.album?.trim() ?? '')
 
