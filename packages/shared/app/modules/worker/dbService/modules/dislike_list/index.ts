@@ -31,9 +31,9 @@ const initDislikeList = (): AnyListen.Dislike.DislikeInfo => {
     if (!item) continue
     let [name, singer] = item.content.split(SPLIT_CHAR.DISLIKE_NAME)
     if (name) {
-      name = name.replaceAll(SPLIT_CHAR.DISLIKE_NAME, SPLIT_CHAR.DISLIKE_NAME_ALIAS).toLocaleLowerCase().trim()
+      name = name.toLowerCase().trim()
       if (singer) {
-        singer = singer.replaceAll(SPLIT_CHAR.DISLIKE_NAME, SPLIT_CHAR.DISLIKE_NAME_ALIAS).toLocaleLowerCase().trim()
+        singer = singer.toLowerCase().trim()
         const rule = `${name}${SPLIT_CHAR.DISLIKE_NAME}${singer}`
         dislikeInfo.names.add(rule)
         list.push(rule)
@@ -42,7 +42,7 @@ const initDislikeList = (): AnyListen.Dislike.DislikeInfo => {
         list.push(name)
       }
     } else if (singer) {
-      singer = singer.replaceAll(SPLIT_CHAR.DISLIKE_NAME, SPLIT_CHAR.DISLIKE_NAME_ALIAS).toLocaleLowerCase().trim()
+      singer = singer.toLowerCase().trim()
       dislikeInfo.singerNames.add(singer)
       list.push(`${SPLIT_CHAR.DISLIKE_NAME}${singer}`)
     }

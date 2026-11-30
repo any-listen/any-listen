@@ -1,3 +1,5 @@
+import { SPLIT_CHAR } from '@any-listen/common/constants'
+
 import { sendAction } from '@/shared/ipc/dislike'
 import { dislikeActionEvent } from '@/shared/ipc/dislike/event'
 
@@ -10,7 +12,15 @@ export const overwirteInfo = async (data: string) => {
 }
 
 export const addInfo = async (data: AnyListen.Dislike.DislikeMusicInfo[]) => {
-  await sendAction({ action: 'dislike_music_add', data })
+  await sendAction({
+    action: 'dislike_music_add',
+    data: data.map((d) => ({
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      name: d.name?.replaceAll(SPLIT_CHAR.DISLIKE_NAME, SPLIT_CHAR.DISLIKE_NAME_ALIAS),
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      singer: d.singer?.replaceAll(SPLIT_CHAR.DISLIKE_NAME, SPLIT_CHAR.DISLIKE_NAME_ALIAS),
+    })),
+  })
 }
 
 export const clearInfo = async () => {
