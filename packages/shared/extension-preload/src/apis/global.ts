@@ -1,19 +1,11 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import { hostContext } from '@/host/state'
+import { generateId } from '@/utils'
 
 import { logcat } from './logcat'
 
-enum TIMEOUT_TYPE {
-  TIMEOUT,
-  INTERVAL,
-}
-// prettier-ignore
-const timeouts = new Map<number, {
-  callback: (...args: unknown[]) => void
-  args: unknown[]
-  type: TIMEOUT_TYPE
-}>()
-let timeoutId = 0
+type TIMEOUT_TYPE = 0 | 1
+const timeouts = new Map<string, [TIMEOUT_TYPE, callback: (...args: unknown[]) => void, args: unknown[]]>()
 
 const createTimeout = <TArgs extends unknown[]>(
   type: TIMEOUT_TYPE,
@@ -23,51 +15,50 @@ const createTimeout = <TArgs extends unknown[]>(
 ) => {
   if (typeof callback !== 'function') throw new Error('callback required a function')
   if (typeof ms !== 'number') throw new Error('timeout required a number')
-  if (timeoutId > 90000000000) throw new Error('max timeout')
-  const id = timeoutId++
-  timeouts.set(id, {
+  if (timeouts.size > 1000) throw new Error('max timeout reached')
+  ms = Math.max(ms, 0)
+  if (ms > 0x7fffffff) ms = 0x7fffffff
+  const id = generateId()
+  timeouts.set(id, [
+    type,
     // @ts-expect-error
-    callback(...args: TArgs) {
+    (...args: TArgs) => {
       callback(...args)
     },
     args,
-    type,
-  })
+  ])
+  hostContext.utils.timer.set_timeout(id, type, ms)
   return id
+}
+const clearTimeout = (id: string) => {
+  const tagret = timeouts.get(id)
+  if (!tagret) return
+  timeouts.delete(id)
+  hostContext.utils.timer.clear_timeout(id)
 }
 export const set_timeout = <TArgs extends unknown[]>(callback: (...args: TArgs) => void, ms = 0, ...args: TArgs) => {
-  ms = Math.max(ms, 0)
-  const id = createTimeout(TIMEOUT_TYPE.TIMEOUT, callback, ms, args)
-  hostContext.utils.set_timeout(id, ms)
-  return id
+  return createTimeout(0, callback, ms, args)
 }
 
-export const clear_timeout = (id: number) => {
-  const tagret = timeouts.get(id)
-  if (!tagret) return
-  timeouts.delete(id)
-  hostContext.utils.clear_timeout(id)
-}
+export const clear_timeout = clearTimeout
 
 export const set_interval = <TArgs extends unknown[]>(callback: (...args: TArgs) => void, ms = 0, ...args: TArgs) => {
-  ms = Math.max(ms, 0)
-  const id = createTimeout(TIMEOUT_TYPE.INTERVAL, callback, ms, args)
-  hostContext.utils.set_interval(id, ms)
-  return id
+  return createTimeout(1, callback, ms, args)
 }
 
-export const clear_interval = (id: number) => {
-  const tagret = timeouts.get(id)
-  if (!tagret) return
-  timeouts.delete(id)
-  hostContext.utils.clear_interval(id)
-}
+export const clear_interval = clearTimeout
 
-export const triggerTimeout = (id: number) => {
-  const tagret = timeouts.get(id)
-  if (!tagret) return
-  tagret.callback(...tagret.args)
-  if (tagret.type == TIMEOUT_TYPE.TIMEOUT) timeouts.delete(id)
+export const initTimeout = () => {
+  hostContext.utils.timer.ontrigger_timeout((id: string) => {
+    const tagret = timeouts.get(id)
+    if (!tagret) return
+    try {
+      tagret[1](...tagret[2])
+    } catch (error) {
+      console.error(error)
+    }
+    if (tagret[0] == 0) timeouts.delete(id)
+  })
 }
 
 export const console = {

@@ -54,26 +54,29 @@ declare global {
         // __ext_host_call__?: (_key: string, action: keyof HostCallActions, data?: string) => void
         postmessage?: (key: string, data: unknown) => void
 
-        vmUtils?: {
-          set_timeout: (id: number, ms: number) => void
-          clear_timeout: (id: number) => void
-          set_interval: (id: number, ms: number) => void
-          clear_interval: (id: number) => void
-          utils_str2b64: (data: string) => string
-          utils_b642buf: (data: string) => Uint8Array
-          utils_buf2str: (data: Uint8Array) => string
-          utils_str2buf: (data: string) => Uint8Array
-          utils_str2md5: (data: string) => string
-          utils_aes_encrypt: (
-            mode: AES_MODE,
-            data: Uint8Array | string,
-            key: Uint8Array | string,
-            iv: Uint8Array | string
-          ) => string
-          utils_rsa_encrypt: (mode: RSA_PADDING, data: Uint8Array | string, key: Uint8Array | string) => string
-          utils_iconv_decode: (data: Uint8Array, encoding: string) => string
-          utils_iconv_encode: (data: string, encoding: string) => Uint8Array
+        vmFeature?: {
+          timer: {
+            set_timeout: (id: string, type: 0 | 1, ms: number) => void
+            clear_timeout: (id: string) => void
+            ontrigger_timeout: (handler: (id: string) => void) => void
+          }
         }
+        // vmUtils?: {
+        //   utils_str2b64: (data: string) => string
+        //   utils_b642buf: (data: string) => Uint8Array
+        //   utils_buf2str: (data: Uint8Array) => string
+        //   utils_str2buf: (data: string) => Uint8Array
+        //   utils_str2md5: (data: string) => string
+        //   utils_aes_encrypt: (
+        //     mode: AES_MODE,
+        //     data: Uint8Array | string,
+        //     key: Uint8Array | string,
+        //     iv: Uint8Array | string
+        //   ) => string
+        //   utils_rsa_encrypt: (mode: RSA_PADDING, data: Uint8Array | string, key: Uint8Array | string) => string
+        //   utils_iconv_decode: (data: Uint8Array, encoding: string) => string
+        //   utils_iconv_encode: (data: string, encoding: string) => Uint8Array
+        // }
 
         // host -> preload
         // __ext_preload__?: (key: string, action: keyof PreloadCallActions, data?: string) => void

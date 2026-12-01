@@ -77,7 +77,7 @@ const handleCreateIsolateFuncs = (extension: AnyListen.Extension.Extension) => {
             },
             runTimeout(timerId: string, type: 'timeout' | 'interval', delay: number) {
               if (delay < 0) delay = 0
-              if (delay > 0x7fffffff) delay = 0x7fffffff
+              else if (delay > 0x7fffffff) delay = 0x7fffffff
               let contextTimeouts = timeouts.get(id)
               if (!contextTimeouts) {
                 contextTimeouts = new Map()
@@ -140,20 +140,25 @@ const handleCreateIsolateFuncs = (extension: AnyListen.Extension.Extension) => {
             hostObj.onmessage(JSON.stringify(message))
           }
 
-          const listeners = []
-          const MAX_LISTENERS = 20
-
           const timeouts = new Map()
+          let handleMessage
+
           const contextObj = {
             onmessage: (message) => {
               message = JSON.parse(message)
-              listeners.forEach((listener) => listener(message))
+              if (handleMessage) {
+                try {
+                  handleMessage(message)
+                } catch {}
+              }
             },
             tiggerTimeout: (id, type) => {
               const timeout = timeouts.get(id)
               if (timeout) {
                 if (type == 'timeout') timeouts.delete(id)
-                timeout()
+                try {
+                  timeout()
+                } catch {}
               }
             },
           }
@@ -162,15 +167,9 @@ const handleCreateIsolateFuncs = (extension: AnyListen.Extension.Extension) => {
             if (typeof listener !== 'function') {
               throw new TypeError('onmessage listener must be a function')
             }
-            if (listeners.length >= MAX_LISTENERS) {
-              throw new Error('Maximum number of onmessage listeners (' + MAX_LISTENERS + ') reached')
-            }
-            listeners.push(listener)
+            handleMessage = listener
             return () => {
-              const index = listeners.indexOf(listener)
-              if (index !== -1) {
-                listeners.splice(index, 1)
-              }
+              if (handleMessage === listener) handleMessage = undefined
             }
           }
 
@@ -218,7 +217,9 @@ const handleCreateIsolateFuncs = (extension: AnyListen.Extension.Extension) => {
     },
     async runInIsolateContext(contextId: string, code: string) {
       const contextInfo = getIsolateContextInfo(contextId)
-      vm.runInContext(code, contextInfo.context)
+      vm.runInContext(code, contextInfo.context, {
+        timeout: 10_000,
+      })
     },
     async runFileInIsolateContext(contextId: string, filePath: string) {
       const contextInfo = getIsolateContextInfo(contextId)
@@ -241,7 +242,9 @@ const handleCreateIsolateFuncs = (extension: AnyListen.Extension.Extension) => {
       }
       const fullPath = normalizePath(filePath)
       if (!fullPath.startsWith(baseDir + path.sep)) throw new Error('Invalid path')
-      vm.runInContext(await fs.readFile(fullPath, 'utf-8'), contextInfo.context)
+      vm.runInContext(await fs.readFile(fullPath, 'utf-8'), contextInfo.context, {
+        timeout: 10_000,
+      })
     },
     async destroyIsolateContext(contextId: string) {
       const contextInfo = isolateContexts.get(contextId)

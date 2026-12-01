@@ -1,3 +1,5 @@
+import { initTimeout } from '@/apis/global'
+
 import { initState } from './state'
 
 // let extension: AnyListen.Extension.Extension
@@ -7,4 +9,5 @@ import { initState } from './state'
 
 export const initHost = (key: string, env: AnyListen.ExtensionVM.Env, extension: AnyListen.ExtensionVM.Extension) => {
   initState(key, env, extension)
+  initTimeout()
 }

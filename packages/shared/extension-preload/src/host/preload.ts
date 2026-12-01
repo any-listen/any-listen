@@ -2,7 +2,6 @@ import { createMessage2Call } from 'message2call'
 // import { triggerTimeout } from '@/apis/global'
 
 import { executeCommand } from '@/apis/command'
-import { triggerTimeout } from '@/apis/global'
 import { onIsolateContextMessage } from '@/apis/isolateContext'
 import { onListProviderAction } from '@/apis/listProvider'
 import { onResourceAction } from '@/apis/resource'
@@ -65,9 +64,6 @@ const exposeObj = {
   // },
   async executeCommand(commandName: string, args: unknown[]) {
     return executeCommand(commandName, args)
-  },
-  triggerTimeout(id) {
-    triggerTimeout(id)
   },
 } satisfies AnyListen.IPCExtension.ExtensionIPCActions
 

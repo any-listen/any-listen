@@ -1,11 +1,5 @@
 import { contextState } from './state'
 
-export const triggerTimeout = (extId: string, id: number) => {
-  const vmContext = contextState.vmContexts.get(extId)
-  if (!vmContext) throw new Error('extension not found')
-  void vmContext.preloadFuncs.triggerTimeout(id)
-}
-
 // export const sendError = (extId: string, error: string) => {
 //   callPreload(extId, 'error', error)
 // }

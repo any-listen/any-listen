@@ -4,53 +4,47 @@ import crypto from 'node:crypto'
 import { toMD5, toSha256 } from '@any-listen/nodejs'
 import iconv from 'iconv-lite'
 
-import { triggerTimeout } from './preloadFuncs'
+type TIMEOUT_TYPE = 0 | 1
 
-enum TIMEOUT_TYPE {
-  timeout = 0,
-  interval = 1,
-}
-
-const timeouts = new Map<number, [string, TIMEOUT_TYPE, NodeJS.Timeout]>()
-export const set_timeout = (extId: string, id: number, ms: number) => {
+const timeouts = new Map<string, Map<string, NodeJS.Timeout>>()
+export const set_timeout = (extId: string, id: string, type: TIMEOUT_TYPE, ms: number, trigger: () => void) => {
+  let extTimers = timeouts.get(extId)
+  if (!extTimers) {
+    extTimers = new Map()
+    timeouts.set(extId, extTimers)
+  }
+  if (extTimers.has(id)) throw new Error('timeout id already exists')
   // console.log('set_timeout', extId, id, ms)
-  timeouts.set(id, [
-    extId,
-    TIMEOUT_TYPE.timeout,
-    setTimeout(() => {
-      triggerTimeout(extId, id)
-      timeouts.delete(id)
-    }, ms),
-  ])
+  extTimers.set(
+    id,
+    type == 0
+      ? setTimeout(() => {
+          trigger()
+          extTimers.delete(id)
+        }, ms)
+      : setInterval(() => {
+          trigger()
+        }, ms)
+  )
 }
 
-export const clear_timeout = (extId: string, id: number) => {
-  const tiemout = timeouts.get(id)
-  if (tiemout?.[0] != extId) return
-  clearTimeout(tiemout[2])
-  timeouts.delete(id)
-}
-
-export const set_interval = (extId: string, id: number, ms: number) => {
-  timeouts.set(id, [extId, TIMEOUT_TYPE.interval, setInterval(triggerTimeout, ms, extId, id)])
-  return id
-}
-
-export const clear_interval = (extId: string, id: number) => {
-  const tiemout = timeouts.get(id)
-  if (tiemout?.[0] != extId) return
-  clearInterval(tiemout[2])
-  timeouts.delete(id)
+export const clear_timeout = (extId: string, id: string) => {
+  const extTimers = timeouts.get(extId)
+  if (!extTimers) return
+  const timeout = extTimers.get(id)
+  if (!timeout) return
+  clearTimeout(timeout)
+  extTimers.delete(id)
 }
 
 export const clearExtensionTimeout = (targetExtId: string) => {
-  for (const [tid, [extId, type, tiemout]] of timeouts.entries()) {
-    if (extId != targetExtId) continue
-
-    if (type == TIMEOUT_TYPE.timeout) clearTimeout(tiemout)
-    else clearInterval(tiemout)
-    timeouts.delete(tid)
+  const extTimers = timeouts.get(targetExtId)
+  if (!extTimers) return
+  for (const [tid, timeout] of extTimers.entries()) {
+    clearTimeout(timeout)
+    extTimers.delete(tid)
   }
+  timeouts.delete(targetExtId)
 }
 
 export const utils_str2b64 = (data: string) => {

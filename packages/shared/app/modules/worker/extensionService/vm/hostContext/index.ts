@@ -6,22 +6,7 @@ import { createSimpleLogcat } from '@any-listen/nodejs/logs'
 import { createMessage2Call } from 'message2call'
 
 import { createExposeObject } from './apis/exposeFuncs'
-import {
-  clearExtensionTimeout,
-  clear_interval,
-  clear_timeout,
-  set_interval,
-  set_timeout,
-  utils_aes_encrypt,
-  utils_b642buf,
-  utils_iconv_decode,
-  utils_iconv_encode,
-  utils_rsa_encrypt,
-  utils_str2b64,
-  utils_str2md5,
-  utils_buf2str,
-  utils_str2buf,
-} from './hostFuncs'
+import { clearExtensionTimeout, clear_timeout, set_timeout } from './hostFuncs'
 import { contextState } from './state'
 
 export const createContext = async (extension: AnyListen.Extension.Extension) => {
@@ -29,6 +14,7 @@ export const createContext = async (extension: AnyListen.Extension.Extension) =>
   const id = extension.id
 
   let sendMessage: ((key: string, data: unknown) => void) | undefined
+  let handleTimeout: ((id: string) => void) | undefined
 
   const logcat = await createSimpleLogcat(extension.dataDirectory, EXTENSION.logFileName)
   const exposeObj = createExposeObject(extension, logcat)
@@ -51,28 +37,20 @@ export const createContext = async (extension: AnyListen.Extension.Extension) =>
       if (key !== _key) throw new Error('host call illegal')
       msg2call.message(data)
     },
-    vmUtils: {
-      set_timeout(...args) {
-        set_timeout(id, ...args)
+    vmFeature: {
+      timer: {
+        set_timeout(tid, type, ms) {
+          set_timeout(id, tid, type, ms, () => {
+            handleTimeout?.(tid)
+          })
+        },
+        clear_timeout(tid) {
+          clear_timeout(id, tid)
+        },
+        ontrigger_timeout(handler) {
+          handleTimeout = handler
+        },
       },
-      clear_timeout(...args) {
-        clear_timeout(id, ...args)
-      },
-      set_interval(...args) {
-        set_interval(id, ...args)
-      },
-      clear_interval(...args) {
-        clear_interval(id, ...args)
-      },
-      utils_str2b64,
-      utils_b642buf,
-      utils_str2md5,
-      utils_buf2str,
-      utils_str2buf,
-      utils_aes_encrypt,
-      utils_rsa_encrypt,
-      utils_iconv_decode,
-      utils_iconv_encode,
     },
   }
   const vmContext = vm.createContext(context, {
@@ -92,6 +70,9 @@ export const createContext = async (extension: AnyListen.Extension.Extension) =>
       },
     ],
     logcat: exposeObj.logcat,
+    handleTimeout: (id: string) => {
+      handleTimeout?.(id)
+    },
   }
   contextState.vmContexts.set(id, vmContextInfo)
   return vmContextInfo

@@ -19,7 +19,7 @@ declare global {
   var env_setup: AnyListen.ExtensionVM.VMContext['env_setup']
   var onmessage: AnyListen.ExtensionVM.VMContext['onmessage']
   var postmessage: AnyListen.ExtensionVM.VMContext['postmessage']
-  var vmUtils: AnyListen.ExtensionVM.VMContext['vmUtils']
+  var vmFeature: AnyListen.ExtensionVM.VMContext['vmFeature']
 }
 
 export {}

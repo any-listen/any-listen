@@ -10,7 +10,7 @@ interface HostCallFuncs {
   arch: AnyListen_API.Architecture
   locale: AnyListen_API.Locale
   version: string
-  utils: NonNullable<AnyListen.ExtensionVM.VMContext['vmUtils']>
+  utils: NonNullable<AnyListen.ExtensionVM.VMContext['vmFeature']>
 }
 
 export const hostContext = {} as unknown as HostCallFuncs
@@ -24,8 +24,8 @@ export const initState = (key: string, env: AnyListen.ExtensionVM.Env, extension
   hostContext.version = env.version
   setMessage(env.i18nMessages)
 
-  hostContext.utils = globalThis.vmUtils!
-  delete globalThis.vmUtils
+  hostContext.utils = globalThis.vmFeature!
+  delete globalThis.vmFeature
 
   const localOnMessage = globalThis.onmessage!
   const localPostMessage = globalThis.postmessage!

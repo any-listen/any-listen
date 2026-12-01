@@ -76,7 +76,7 @@ const diffCurrentMusicInfo = (curMusicInfo: AnyListen.Music.MusicInfo): boolean 
 //   return new Promise<string | null>((resolve, reject) => {
 //     const time = getRandom(2, 6)
 //     commit.setStatusText(i18n.t('player__geting_url_delay_retry', { time }))
-//     const tiemout = setTimeout(() => {
+//     const timeout = setTimeout(() => {
 //       getMusicPlayUrl(musicInfo, isRefresh, true)
 //         .then((result) => {
 //           cancelDelayRetry = null
@@ -88,7 +88,7 @@ const diffCurrentMusicInfo = (curMusicInfo: AnyListen.Music.MusicInfo): boolean 
 //         })
 //     }, time * 1000)
 //     cancelDelayRetry = () => {
-//       clearTimeout(tiemout)
+//       clearTimeout(timeout)
 //       cancelDelayRetry = null
 //       resolve(null)
 //     }
@@ -519,7 +519,7 @@ export const getNextPlayMusicInfo = async (): Promise<AnyListen.Player.PlayMusic
   if (playerState.playInfo.lastTrackId) {
     nextIndex = playList.findIndex((m) => m.musicInfo.id == playerState.playInfo.lastTrackId)
     if (nextIndex < 0) {
-       // playInfo.index points at the full list (with play later & disliked entries), the list here is filtered
+      // playInfo.index points at the full list (with play later & disliked entries), the list here is filtered
       nextIndex = playList.findIndex((m) => m.itemId == playerState.playMusicInfo?.itemId)
       if (togglePlayMethod == 'listLoop' || togglePlayMethod == 'list') nextIndex -= 1
     }

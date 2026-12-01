@@ -5,6 +5,7 @@ export interface VMState {
   preloadFuncs: AnyListen.PreloadFuncs
   unsubscribeEvents: Array<() => void>
   logcat: (info: AnyListen.Extension.LogInfo) => void
+  handleTimeout: (id: string) => void
 }
 
 export const contextState = {

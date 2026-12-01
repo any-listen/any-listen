@@ -489,7 +489,6 @@ declare namespace AnyListen {
 
     // extension vm funcs, exposed to extension worker
     interface ExtensionIPCActions {
-      triggerTimeout: (id: number) => void
       updateLocale: (locale: Locale) => void
       updateI18nMessage: (message: Record<string, string>) => void
       musicListAction: (action: IPCList.ActionList) => void
