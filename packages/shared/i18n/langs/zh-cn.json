@@ -112,7 +112,7 @@
   "extension.detail_tab_contributes": "功能",
   "extension.detail_tab_readme": "介绍",
   "extension.grants": "权限",
-  "extension.header.actions.install_local": "本地安装",
+  "extension.header.actions.install_local": "从 ALIX 安装…",
   "extension.homepage": "主页",
   "extension.id": "唯一标识",
   "extension.incompatible_new_engine": "该扩展版本过旧，与当前 Any Listen 版本不兼容，请尝试安装更新的版本",

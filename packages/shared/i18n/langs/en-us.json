@@ -112,7 +112,7 @@
   "extension.detail_tab_contributes": "Function",
   "extension.detail_tab_readme": "Introduce",
   "extension.grants": "Permissions",
-  "extension.header.actions.install_local": "Local installation",
+  "extension.header.actions.install_local": "Install from ALIX...",
   "extension.homepage": "Home page",
   "extension.id": "Unique identifier",
   "extension.incompatible_new_engine": "This extension version is out of date and incompatible with the current Any Listen version. Please try installing a newer version.",
