@@ -11,7 +11,7 @@ import { appLogEvent } from './event'
 const createLogcat = (logType: AnyListen.LogType) => {
   let log: ((message: string) => void) | null = null
   const cache: string[] = []
-  const sendLog = (type: AnyListen.ExtensionVM.HostCallActions['logcat']['type'], messages: unknown[]) => {
+  const sendLog = (type: AnyListen.Extension.LogInfo['type'], messages: unknown[]) => {
     const info: AnyListen.LogInfo = {
       type,
       timestamp: Date.now(),
