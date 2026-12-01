@@ -6,7 +6,7 @@ import iconv from 'iconv-lite'
 
 type TIMEOUT_TYPE = 0 | 1
 
-const timeouts = new Map<string, Map<string, NodeJS.Timeout>>()
+const timeouts = new Map<string, Map<string, [TIMEOUT_TYPE, NodeJS.Timeout]>>()
 export const set_timeout = (extId: string, id: string, type: TIMEOUT_TYPE, ms: number, trigger: () => void) => {
   let extTimers = timeouts.get(extId)
   if (!extTimers) {
@@ -15,8 +15,8 @@ export const set_timeout = (extId: string, id: string, type: TIMEOUT_TYPE, ms: n
   }
   if (extTimers.has(id)) throw new Error('timeout id already exists')
   // console.log('set_timeout', extId, id, ms)
-  extTimers.set(
-    id,
+  extTimers.set(id, [
+    type,
     type == 0
       ? setTimeout(() => {
           trigger()
@@ -24,8 +24,8 @@ export const set_timeout = (extId: string, id: string, type: TIMEOUT_TYPE, ms: n
         }, ms)
       : setInterval(() => {
           trigger()
-        }, ms)
-  )
+        }, ms),
+  ])
 }
 
 export const clear_timeout = (extId: string, id: string) => {
@@ -33,7 +33,8 @@ export const clear_timeout = (extId: string, id: string) => {
   if (!extTimers) return
   const timeout = extTimers.get(id)
   if (!timeout) return
-  clearTimeout(timeout)
+  if (timeout[0] == 0) clearTimeout(timeout[1])
+  else clearInterval(timeout[1])
   extTimers.delete(id)
 }
 
@@ -41,7 +42,8 @@ export const clearExtensionTimeout = (targetExtId: string) => {
   const extTimers = timeouts.get(targetExtId)
   if (!extTimers) return
   for (const [tid, timeout] of extTimers.entries()) {
-    clearTimeout(timeout)
+    if (timeout[0] == 0) clearTimeout(timeout[1])
+    else clearInterval(timeout[1])
     extTimers.delete(tid)
   }
   timeouts.delete(targetExtId)
