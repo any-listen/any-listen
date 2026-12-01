@@ -44,6 +44,10 @@ class Event extends WebEvent {
   scrollListTo(listId: string, musicId: string) {
     this.emitEvent('scrollListTo', listId, musicId)
   }
+
+  localeChanged(locale: AnyListen.AppSetting['common.langId']) {
+    this.emitEvent('localeChanged', locale)
+  }
 }
 
 type EventMethods = Omit<Event, keyof WebEvent | 'emitEvent'>

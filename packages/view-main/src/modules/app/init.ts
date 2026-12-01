@@ -71,6 +71,9 @@ export const initApp = () => {
         setTitle(playerState.title)
       }
     }
+    if (keys.includes('common.langId')) {
+      appEvent.localeChanged(settings['common.langId']!)
+    }
     if (import.meta.env.VITE_IS_DESKTOP) {
       // this setting only works on desktop
       if (keys.includes('common.startInFullscreen')) {

@@ -3,7 +3,7 @@ import { type Langs, type Locale, type Message, type TranslateValues, fillMessag
 import SingleEvent from '@any-listen/web/SimpleSingleEvent'
 import { derived, writable } from 'svelte/store'
 
-import { settingEvent } from '@/modules/setting/store/event'
+import { appEvent } from '@/modules/app/store/event'
 
 const $locale = writable<Locale>(DEFAULT_LANG)
 
@@ -58,9 +58,8 @@ const setLanguage = (lang: Langs) => {
 
 const initI18n = () => {
   setLanguage(getEnvLocale())
-  settingEvent.on('updated', (keys, setting) => {
-    if (!keys.includes('common.langId')) return
-    setLanguage(setting['common.langId']!)
+  appEvent.on('localeChanged', (locale) => {
+    setLanguage(locale ?? DEFAULT_LANG)
   })
 }
 

@@ -12,6 +12,7 @@
   import { back, toOnlineSearch } from '@/modules/resource/actions'
   import { executeCommand } from '@/modules/command/actions'
   import { commandEvent } from '@/modules/command/event'
+  import { appEvent } from '@/modules/app/store/event'
 
   let onlineResourceAvailable = useOnlineResourceAvailable()
 
@@ -148,9 +149,13 @@
     const unseb2 = commandEvent.register('focusSearchInput', async () => {
       searchInput?.focus()
     })
+    const unseb3 = appEvent.on('localeChanged', () => {
+      if (isCommandMode) handleTipSearch(currentText)
+    })
     return () => {
       unseb()
       unseb2()
+      unseb3()
     }
   })
 </script>
