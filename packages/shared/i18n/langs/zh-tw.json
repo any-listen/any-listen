@@ -112,7 +112,7 @@
   "extension.detail_tab_contributes": "功能",
   "extension.detail_tab_readme": "介紹",
   "extension.grants": "權限",
-  "extension.header.actions.install_local": "本機安裝",
+  "extension.header.actions.install_local": "從 ALIX 安裝…",
   "extension.homepage": "首頁",
   "extension.id": "唯一識別",
   "extension.incompatible_new_engine": "該擴充版本過舊，與目前 Any Listen 版本不相容，請嘗試安裝更新的版本",
