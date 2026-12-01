@@ -1,25 +1,14 @@
 import { contextState } from './state'
 
-export const callPreload = <T extends keyof AnyListen.ExtensionVM.PreloadCallActions>(
-  extId: string,
-  action: T,
-  data: AnyListen.ExtensionVM.PreloadCallActions[T]
-) => {
-  const targetContext = contextState.vmContexts.get(extId)
-  if (!targetContext) {
-    console.warn(`context not found: ${extId}`)
-    return
-  }
-  targetContext.vmContext.__ext_preload__!(targetContext.key, action, JSON.stringify(data))
-}
-
 export const triggerTimeout = (extId: string, id: number) => {
-  callPreload(extId, 'trigger_timeout', id)
+  const vmContext = contextState.vmContexts.get(extId)
+  if (!vmContext) throw new Error('extension not found')
+  void vmContext.preloadFuncs.triggerTimeout(id)
 }
 
-export const sendError = (extId: string, error: string) => {
-  callPreload(extId, 'error', error)
-}
+// export const sendError = (extId: string, error: string) => {
+//   callPreload(extId, 'error', error)
+// }
 
 export const updateLocale = (locale: AnyListen.Locale) => {
   for (const context of contextState.vmContexts.values()) {

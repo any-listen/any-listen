@@ -8,7 +8,7 @@ import type { createCommon } from '../extensionApis/common'
 
 export const createLogTools = async (extension: AnyListen.Extension.Extension) => {
   const log = await createSimpleLogcat(extension.dataDirectory, EXTENSION.logFileName)
-  const sendLog = (type: AnyListen.ExtensionVM.HostCallActions['logcat']['type'], messages: unknown[]) => {
+  const sendLog = (type: AnyListen.Extension.LogInfo['type'], messages: unknown[]) => {
     const info = {
       type,
       timestamp: Date.now(),

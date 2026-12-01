@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/switch-exhaustiveness-check */
 import { hostContext } from '@/host/state'
 
 // from(input: string | Uint8Array, encoding: AnyListen_API.BufferFormat = 'utf-8') {
@@ -60,7 +59,7 @@ export const dataConverter = (async (
     if (!availableToFormats.includes(toFormat)) {
       throw new Error(`Unsupported output format: ${toFormat}`)
     }
-    return hostContext.hostFuncs.dataConverterString(input, format, toFormat || 'binary')
+    return hostContext.hostFuncs.dataConverterString(input, format, toFormat)
   }
   input = new Uint8Array(input)
 

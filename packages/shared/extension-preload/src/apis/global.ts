@@ -38,7 +38,7 @@ const createTimeout = <TArgs extends unknown[]>(
 export const set_timeout = <TArgs extends unknown[]>(callback: (...args: TArgs) => void, ms = 0, ...args: TArgs) => {
   ms = Math.max(ms, 0)
   const id = createTimeout(TIMEOUT_TYPE.TIMEOUT, callback, ms, args)
-  hostContext.set_timeout(id, ms)
+  hostContext.utils.set_timeout(id, ms)
   return id
 }
 
@@ -46,13 +46,13 @@ export const clear_timeout = (id: number) => {
   const tagret = timeouts.get(id)
   if (!tagret) return
   timeouts.delete(id)
-  hostContext.clear_timeout(id)
+  hostContext.utils.clear_timeout(id)
 }
 
 export const set_interval = <TArgs extends unknown[]>(callback: (...args: TArgs) => void, ms = 0, ...args: TArgs) => {
   ms = Math.max(ms, 0)
   const id = createTimeout(TIMEOUT_TYPE.INTERVAL, callback, ms, args)
-  hostContext.set_interval(id, ms)
+  hostContext.utils.set_interval(id, ms)
   return id
 }
 
@@ -60,7 +60,7 @@ export const clear_interval = (id: number) => {
   const tagret = timeouts.get(id)
   if (!tagret) return
   timeouts.delete(id)
-  hostContext.clear_interval(id)
+  hostContext.utils.clear_interval(id)
 }
 
 export const triggerTimeout = (id: number) => {

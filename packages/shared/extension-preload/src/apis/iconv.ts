@@ -7,7 +7,7 @@ import { hostContext } from '@/host/state'
 // }
 
 export const iconv: AnyListen_API.Iconv = {
-  async decode(data: Uint8Array, encoding: string) {
+  async decode(data: Uint8Array | Uint16Array, encoding: string) {
     return hostContext.hostFuncs.iconvDecode(data, encoding)
   },
   async encode(data: string, encoding: string) {

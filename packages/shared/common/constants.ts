@@ -136,22 +136,6 @@ export const IPC_CHANNEL_NAMES = {
   WIN_CHANNEL_PORT_REQUEST: 'win_channel_port_request',
 } as const
 
-export const EXTENSION_VM_IPC_FUNC_NAMES = [
-  '__ext_host_call__set_timeout',
-  '__ext_host_call__clear_timeout',
-  '__ext_host_call__set_interval',
-  '__ext_host_call__clear_interval',
-  '__ext_host_call__utils_buf2str',
-  '__ext_host_call__utils_str2buf',
-  '__ext_host_call__utils_str2b64',
-  '__ext_host_call__utils_b642buf',
-  '__ext_host_call__utils_str2md5',
-  '__ext_host_call__utils_aes_encrypt',
-  '__ext_host_call__utils_rsa_encrypt',
-  '__ext_host_call__utils_iconv_decode',
-  '__ext_host_call__utils_iconv_encode',
-] as const
-
 export const EXTENSION = {
   pkgExtName: 'alix',
   extDirName: 'ext',

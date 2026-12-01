@@ -9,7 +9,6 @@ const fillMessage = (message: string, vals: Record<string, string | number | nul
 
 const i18n = {
   locale: DEFAULT_LANG as string,
-  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
   message: {} as Record<string, string>,
   setMessage(message: Record<string, string>) {
     this.message = message

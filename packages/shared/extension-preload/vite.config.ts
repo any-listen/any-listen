@@ -10,7 +10,7 @@ const projectPath = path.join(rootPath, 'packages/shared/extension-preload')
 const outputPath = {
   desktop: path.join(rootPath, 'packages/desktop/dist'),
   web: isProd ? path.join(rootPath, 'build/server') : path.join(rootPath, 'packages/web-server/server'),
-  mobile: path.join(rootPath, 'packages/mobile/dist'),
+  mobile: path.join(rootPath, 'packages/mobile/android/app/src/main/assets/script'),
 } as const
 
 type Target = keyof typeof outputPath

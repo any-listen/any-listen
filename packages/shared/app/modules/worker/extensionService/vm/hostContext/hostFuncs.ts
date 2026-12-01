@@ -1,12 +1,9 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import crypto from 'node:crypto'
 
-import { logFormat } from '@any-listen/common/tools'
-import { dateFormat } from '@any-listen/common/utils'
 import { toMD5, toSha256 } from '@any-listen/nodejs'
 import iconv from 'iconv-lite'
 
-import { extensionEvent } from '../../event'
 import { triggerTimeout } from './preloadFuncs'
 
 enum TIMEOUT_TYPE {
@@ -205,30 +202,4 @@ export const utils_iconv_decode = (data: Uint8Array | Uint16Array, encoding: str
 export const utils_iconv_encode = (data: string, encoding: string) => {
   if (typeof data != 'string') return new Uint8Array()
   return new Uint8Array(iconv.encode(data, encoding))
-}
-
-export const handlePreloadCall = <T extends keyof AnyListen.ExtensionVM.HostCallActions>(
-  action: T,
-  data: AnyListen.ExtensionVM.HostCallActions[T],
-  logcat: (message: string) => void
-) => {
-  switch (action) {
-    case 'logcat': {
-      const info = data as AnyListen.ExtensionVM.HostCallActions['logcat']
-      if (info.message.length > 50000) {
-        info.message = `${info.message.substring(0, 50000)}...`
-      }
-      if (import.meta.env.DEV && info.type !== 'debug' && info.type !== 'info') {
-        console.log(`[ExtensionHost ${dateFormat(info.timestamp)} ${info.type.toUpperCase()} - ${info.id}] ${info.message}`)
-      }
-      // console.log(`[ExtensionHost ${dateFormat(info.timestamp)} ${info.type.toUpperCase()} - ${info.id}] ${info.message}`)
-      // console.log('logcat', info)
-      logcat(logFormat(info))
-      extensionEvent.logOutput(info)
-      break
-    }
-
-    default:
-      break
-  }
 }

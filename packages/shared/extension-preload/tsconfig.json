@@ -12,7 +12,7 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.js"],
+  "include": ["src/**/*.ts", "src/**/*.js", "types/**/*.ts"],
   "exclude": ["**/node_modules/@types/node/globals.d.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

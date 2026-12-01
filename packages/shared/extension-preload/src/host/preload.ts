@@ -1,11 +1,11 @@
 import { createMessage2Call } from 'message2call'
+// import { triggerTimeout } from '@/apis/global'
 
+import { executeCommand } from '@/apis/command'
 import { triggerTimeout } from '@/apis/global'
-
-import { executeCommand } from './apis/command'
-import { onIsolateContextMessage } from './apis/isolateContext'
-import { onListProviderAction } from './apis/listProvider'
-import { onResourceAction } from './apis/resource'
+import { onIsolateContextMessage } from '@/apis/isolateContext'
+import { onListProviderAction } from '@/apis/listProvider'
+import { onResourceAction } from '@/apis/resource'
 import {
   configurationEvent,
   localeEvent,
@@ -13,9 +13,10 @@ import {
   playHistoryListActionEvent,
   playListActionEvent,
   playerEvent,
-} from './event'
-import { hostContext } from './host/state'
-import { setMessage } from './i18n'
+} from '@/event'
+import { setMessage } from '@/i18n'
+
+import { hostContext } from './state'
 
 const exposeObj = {
   updateLocale(locale) {
@@ -62,45 +63,48 @@ const exposeObj = {
   //     extensionAPIEvent.clientDisconnected(id)
   //   }
   // },
-  async executeCommand(commandName: string, args: any[]) {
+  async executeCommand(commandName: string, args: unknown[]) {
     return executeCommand(commandName, args)
+  },
+  triggerTimeout(id) {
+    triggerTimeout(id)
   },
 } satisfies AnyListen.IPCExtension.ExtensionIPCActions
 
-export const msg2call = createMessage2Call<AnyListen.HostFuncs>({
-  exposeObj,
-  isSendErrorStack: true,
-  timeout: 0,
-  sendMessage(data?: unknown) {
-    hostContext.hostCall(hostContext.key, 'message', data as string | undefined)
-  },
-})
-
-export const handleHostCall: NonNullable<AnyListen.ExtensionVM.VMContext['__ext_preload__']> = (key, action, data) => {
-  if (key != hostContext.key) throw new Error('preload call illegal')
-  if (action == 'message') {
-    msg2call.message(data)
-    return
-  }
-  data == null
-    ? // @ts-expect-error
-      handleHostCallActions(action)
-    : handleHostCallActions(action, JSON.parse(data) as string | number)
+export const createMsg2call = (sendMessage: (data?: unknown) => void) => {
+  return createMessage2Call<AnyListen.HostFuncs>({
+    exposeObj,
+    isSendErrorStack: true,
+    timeout: 0,
+    sendMessage,
+  })
 }
 
-const handleHostCallActions = <T extends keyof AnyListen.ExtensionVM.PreloadCallActions>(
-  action: T,
-  data: AnyListen.ExtensionVM.PreloadCallActions[T]
-) => {
-  switch (action) {
-    case 'trigger_timeout':
-      triggerTimeout(data as AnyListen.ExtensionVM.PreloadCallActions['trigger_timeout'])
-      break
+// export const handleHostCall: NonNullable<AnyListen.ExtensionVM.VMContext['__ext_preload__']> = (key, action, data) => {
+//   if (key != hostContext.key) throw new Error('preload call illegal')
+//   if (action == 'message') {
+//     msg2call.message(data)
+//     return
+//   }
+//   data == null
+//     ? // @ts-expect-error
+//       handleHostCallActions(action)
+//     : handleHostCallActions(action, JSON.parse(data) as string | number)
+// }
 
-    default:
-      break
-  }
-}
+// const handleHostCallActions = <T extends keyof AnyListen.ExtensionVM.PreloadCallActions>(
+//   action: T,
+//   data: AnyListen.ExtensionVM.PreloadCallActions[T]
+// ) => {
+//   switch (action) {
+//     case 'trigger_timeout':
+//       triggerTimeout(data as AnyListen.ExtensionVM.PreloadCallActions['trigger_timeout'])
+//       break
+
+//     default:
+//       break
+//   }
+// }
 
 // const extensions = new Map<string, AnyListen.Extension.Extension>()
 // export const registerExtension = (extension: AnyListen.Extension.Extension) => {

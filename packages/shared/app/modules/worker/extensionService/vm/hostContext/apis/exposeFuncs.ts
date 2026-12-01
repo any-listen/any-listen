@@ -11,9 +11,10 @@ import { createCrypto } from './crypto'
 import { createDataConverter } from './dataConverter'
 import { createIconv } from './iconv'
 import { createIsolateFuncs } from './isolateContext'
+import { createLogcat } from './logcat'
 // import { extensionState } from '../../../state'
 
-export const createExposeObject = (extension: AnyListen.Extension.Extension) => {
+export const createExposeObject = (extension: AnyListen.Extension.Extension, logcat: (message: string) => void) => {
   return {
     ...createCommon(extension),
     ...createRequest(extension),
@@ -28,6 +29,7 @@ export const createExposeObject = (extension: AnyListen.Extension.Extension) => 
     ...createCrypto(extension),
     ...createDataConverter(extension),
     ...createIconv(extension),
+    ...createLogcat(extension, logcat),
     // async getConnectedClients() {
     //   return extensionState.remoteFuncs.getConnectedClients()
     // },

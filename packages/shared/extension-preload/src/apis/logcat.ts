@@ -1,8 +1,7 @@
-import { hostCallActions } from '@/host/hostActions'
 import { hostContext } from '@/host/state'
 
-const sendLog = (type: AnyListen.ExtensionVM.HostCallActions['logcat']['type'], messages: unknown[]) => {
-  hostCallActions('logcat', {
+const sendLog = (type: AnyListen.Extension.LogInfo['type'], messages: unknown[]) => {
+  void hostContext.hostFuncs.logcat({
     type,
     timestamp: Date.now(),
     id: hostContext.extension.id,

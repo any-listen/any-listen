@@ -3,11 +3,10 @@ import { clear_interval, clear_timeout, set_interval, set_timeout } from './apis
 import { AbortController as _AbortController } from './event/AbortController'
 import { freezeEnv } from './freezeEnv'
 import { initHost } from './host'
-import { handleHostCall, msg2call } from './preload'
 
 globalThis.env_setup = (key, extension, env) => {
   delete globalThis.env_setup
-  initHost(key, env, extension, msg2call.remote)
+  initHost(key, env, extension)
   const extensionAPI = getAPI()
 
   globalThis.require = (moduleName) => {
@@ -24,13 +23,6 @@ globalThis.env_setup = (key, extension, env) => {
   globalThis.AbortController = _AbortController
   // @ts-expect-error
   delete globalThis.console
-
-  Object.defineProperty(globalThis, '__ext_preload__', {
-    enumerable: false,
-    configurable: false,
-    writable: false,
-    value: handleHostCall,
-  })
 
   freezeEnv(extensionAPI)
 }

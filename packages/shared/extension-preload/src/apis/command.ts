@@ -11,7 +11,7 @@ export const command: AnyListen_API.Command = {
       commandHandlers.delete(commandName)
     }
   },
-  async executeCommand(commandName: string, ...args: any[]) {
+  async executeCommand(commandName: string, ...args: unknown[]) {
     if (commandHandlers.has(commandName)) {
       const handler = commandHandlers.get(commandName)!
       return handler(...args)
@@ -23,7 +23,7 @@ export const command: AnyListen_API.Command = {
   },
 }
 
-export const executeCommand = async (commandName: string, args: any[]) => {
+export const executeCommand = async (commandName: string, args: unknown[]) => {
   if (!commandHandlers.has(commandName)) throw new Error(`Command ${commandName} not found`)
   const handler = commandHandlers.get(commandName)!
   return handler(...args)

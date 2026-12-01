@@ -29,7 +29,6 @@ import { i18n } from '../i18n'
 import { loadExtension as loadExtensionByInternalExtension } from '../internalExtension'
 import { extensionState } from '../state'
 import { createVmConetxt, destroyContext, runExtension, setupVmContext } from '../vm'
-import { handlePreloadCall } from '../vm/hostContext/hostFuncs'
 import { sendConfigUpdatedEvent } from '../vm/hostContext/preloadFuncs'
 import { getConfig, saveConfig, unloadConfig } from './configStore'
 import { verifyManifest } from './manifest'
@@ -159,17 +158,13 @@ const loadExtensionInner = async (extension: AnyListen.Extension.Extension) => {
       try {
         runTotalTime = await runExtension(vmState.vmContext, vmState.extension)
       } catch (err) {
-        handlePreloadCall(
-          'logcat',
-          {
-            id: extension.id,
-            type: 'error',
-            timestamp: Date.now(),
-            message: `${(err as Error).message}\n${(err as Error).stack ?? ''}`,
-            name: extension.name,
-          },
-          vmState.logcat
-        )
+        vmState.logcat({
+          id: extension.id,
+          type: 'error',
+          timestamp: Date.now(),
+          message: `${(err as Error).message}\n${(err as Error).stack ?? ''}`,
+          name: extension.name,
+        })
         throw err
       }
     }
