@@ -132,6 +132,7 @@
   "extension.load_error": "加载失败：{msg}",
   "extension.load_timestamp": "加载耗时",
   "extension.not_found_in_online": "未找到目标扩展",
+  "extension.official": "这个扩展由 Any Listen 维护",
   "extension.resource_album": "专辑",
   "extension.resource_albumSearch": "专辑搜索",
   "extension.resource_hotSearch": "热搜词",

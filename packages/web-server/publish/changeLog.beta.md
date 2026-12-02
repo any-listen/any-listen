@@ -1,13 +1,13 @@
 <!--- @lang: en-us -->
 
-### Extension System
+### Added
 
-- Fixed an issue where timers might not be cleared.
+- Added an official maintenance badge to the extension interface ([#358](https://github.com/any-listen/any-listen/issues/358)).
 
 ---
 
 <!--- @lang: zh-cn -->
 
-### 扩展系统
+### 新增
 
-- 修复定时器可能未被清理的问题。
+- 在扩展界面添加官方维护徽章标识（[#358](https://github.com/any-listen/any-listen/issues/358)）。

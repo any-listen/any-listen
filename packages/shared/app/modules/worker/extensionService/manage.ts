@@ -14,6 +14,7 @@ import {
   buildExtensionI18nMessage,
   downloadExtension,
   getCompareVersionMessage,
+  getOfficialStatus,
   loadExtension,
   mvExtension,
   parseExtension,
@@ -22,6 +23,7 @@ import {
   saveExtensionsSetting,
   stopRunExtension,
   unpackExtension,
+  updateTrustInfo,
 } from './shared'
 import { extensionState } from './state'
 
@@ -55,13 +57,14 @@ export const loadLocalExtensions = async () => {
   for (const ext of extensions) {
     const setting = settingMap.get(ext.id)
     const extension = setting
-      ? {
+      ? ({
           ...ext,
           enabled: setting.enabled,
           installedTimestamp: setting.installedTimestamp,
           updatedTimestamp: setting.updatedTimestamp,
           removed: setting.removed,
-        }
+          official: setting.official,
+        } satisfies AnyListen.Extension.Extension)
       : ext
 
     if (extension.removed) removedExtension.push(extension)
@@ -74,6 +77,7 @@ export const loadLocalExtensions = async () => {
     tempList.splice(idx, 1)
   }
   if (tempList.length) arrUnshift(extensionState.extensions, tempList)
+  updateTrustInfo()
   extensionEvent.listSet(extensionState.extensions)
 
   void saveExtensionsSetting(extensionState.extensions)
@@ -222,6 +226,7 @@ export const installExtension = async (tempExtension: AnyListen.Extension.Extens
 
   extension.installedTimestamp = Date.now()
   extension.updatedTimestamp = extension.installedTimestamp
+  extension.official = getOfficialStatus(extension)
   extensionState.extensions.unshift(extension)
   extensionEvent.listAdd(extension)
 
@@ -251,5 +256,11 @@ export const updateExtensionI18nMessages = async () => {
     if (ext.internal) ext.i18nMessages = buildExtensionI18nMessageByInternal(ext.id)
     else ext.i18nMessages = await buildExtensionI18nMessage(ext.directory)
   }
+  extensionEvent.listSet(extensionState.extensions)
+}
+
+export const updateExtensionList = async () => {
+  if (!updateTrustInfo()) return
+  void saveExtensionsSetting(extensionState.extensions)
   extensionEvent.listSet(extensionState.extensions)
 }

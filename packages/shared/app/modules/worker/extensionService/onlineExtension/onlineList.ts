@@ -10,12 +10,50 @@ import { setMessages, t } from './i18n'
 const API_URL = 'https://raw.githubusercontent.com/any-listen/any-listen-extension-store/main/datas'
 
 let datas = {
+  trustList: null as AnyListen.IPCExtension.OnlineTrustListResult['data'] | null,
+  trustListTime: 0,
   tags: null as AnyListen.IPCExtension.OnlineTagResult | null,
   categories: null as AnyListen.IPCExtension.OnlineCategorieResult | null,
   list: null as AnyListen.IPCExtension.RemoteOnlineListItem[] | null,
   i18nMessages: {} as Partial<Record<Locale, Record<string, string>>>,
   i18nLocale: '' as Locale | '',
   i18nPromise: null as Promise<void> | null,
+}
+const DATA_REFRESH_INTERVAL = 86400_000 // 24 hours in milliseconds
+
+const getRemoteOnlineTrustList = async (): Promise<AnyListen.IPCExtension.OnlineTrustListResult['data']> => {
+  if (!datas.trustList || performance.now() - datas.trustListTime > DATA_REFRESH_INTERVAL) {
+    const oldDataTime = datas.trustListTime
+    datas.trustListTime = performance.now()
+    const body = await mirrorRequest<AnyListen.IPCExtension.OnlineTrustListResult | null>(`${API_URL}/trust.json`)
+      .then(({ body }) => {
+        if (!body || typeof body !== 'object' || typeof body.data !== 'object' || typeof body.data.official !== 'object') {
+          throw new Error('Invalid trust list data')
+        }
+        return body
+      })
+      .catch((err) => {
+        datas.trustListTime = oldDataTime
+        throw err
+      })
+
+    datas.trustList = body.data
+
+    extensionEvent.trustListUpdated(datas.trustList)
+  }
+  return datas.trustList
+}
+
+export const getOnlineTrustList = () => {
+  void getRemoteOnlineTrustList()
+
+  if (datas.trustList) {
+    return {
+      official: Object.values(datas.trustList.official),
+    }
+  }
+
+  return null
 }
 
 const getRemoteI18nMessages = async (lang: Locale) => {
@@ -189,6 +227,7 @@ export const getOnlineExtensionDetail = async (id: string): Promise<AnyListen.IP
 // }
 
 export const initOnlineList = async () => {
+  getOnlineTrustList()
   try {
     await getList()
     // TODO: check update

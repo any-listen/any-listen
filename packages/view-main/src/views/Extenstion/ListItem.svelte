@@ -22,7 +22,14 @@
         <Image src={ext.icon} />
       </div>
       <div class="right">
-        <h3>{ext.name}</h3>
+        <div class="title">
+          <h3>{ext.name}</h3>
+          {#if ext.official}
+            <span class="official" aria-label={$t('extension.official')} data-ignore-tip {@attach tooltip()}>
+              <SvgIcon name="guarantee" />
+            </span>
+          {/if}
+        </div>
         {#if ext.description}
           <p class="label">{$extT(ext.id, ext.description)}</p>
         {/if}
@@ -123,22 +130,26 @@
       gap: 2px;
       min-width: 0;
       height: 100%;
-      // justify-content: space-between;
-      // .title {
-      //   display: flex;
-      //   flex-flow: row nowrap;
-      //   // align-items: flex-end;
-      //   gap: 5px;
-      //   justify-content: space-between;
-      h3 {
-        .auto-hidden();
+      .title {
+        display: flex;
+        flex: none;
+        flex-flow: row nowrap;
+        gap: 4px;
+        align-items: center;
+        justify-content: space-between;
+        min-width: 0;
 
-        font-size: 14px;
+        h3 {
+          min-width: 0;
+          .auto-hidden();
+
+          font-size: 14px;
+        }
+        .official {
+          flex: none;
+          color: var(--color-badge-secondary);
+        }
       }
-      //   p {
-      //     flex: none;
-      //   }
-      // }
       .label {
         font-size: 12px;
         color: var(--color-font-label);

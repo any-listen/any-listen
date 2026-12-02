@@ -143,6 +143,10 @@ export class Event extends _Event {
     this.emitEvent('newVersionInfoUpdated', info)
     this.extensionEvent({ action: 'newVersionInfoUpdated', data: info })
   }
+
+  trustListUpdated(info: AnyListen.IPCExtension.OnlineTrustListResult['data']) {
+    this.emitEvent('trustListUpdated', info)
+  }
 }
 
 type EventMethods = Omit<Event, keyof _Event | 'emitEvent'>

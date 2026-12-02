@@ -225,6 +225,7 @@ declare namespace AnyListen {
       tags: Extension.Manifest['tags']
       homepage: Extension.Manifest['homepage']
       publicKey: Extension.Manifest['publicKey']
+      official: boolean
       icon: Extension.Manifest['icon']
       target_engine: Extension.Manifest['target_engine']
       sha256: string
@@ -237,6 +238,7 @@ declare namespace AnyListen {
       download_url: string
       create_timestamp: number
       update_timestamp: number
+      official: boolean
     }
 
     interface OnlineListItem extends RemoteOnlineListItem {
@@ -251,6 +253,12 @@ declare namespace AnyListen {
       page: number
       total: number
       list: RemoteOnlineListItem[]
+    }
+    interface OnlineTrustListResult {
+      data: {
+        time: string
+        official: Record<string, string>
+      }
     }
     type OnlineTagResult = Array<{ id: string; name: string }>
     type OnlineCategorieResult = Array<{ id: string; name: string }>

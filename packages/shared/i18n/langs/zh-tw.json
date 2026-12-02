@@ -132,6 +132,7 @@
   "extension.load_error": "載入失敗：{msg}",
   "extension.load_timestamp": "載入耗時",
   "extension.not_found_in_online": "未找到目標擴充功能",
+  "extension.official": "這個擴充由 Any Listen 維護",
   "extension.resource_album": "專輯",
   "extension.resource_albumSearch": "專輯搜尋",
   "extension.resource_hotSearch": "熱搜詞",

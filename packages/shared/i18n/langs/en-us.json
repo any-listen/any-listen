@@ -132,6 +132,7 @@
   "extension.load_error": "Loading failed: {msg}",
   "extension.load_timestamp": "Load time",
   "extension.not_found_in_online": "Target extension not found",
+  "extension.official": "This extension is maintained by Any Listen",
   "extension.resource_album": "Album",
   "extension.resource_albumSearch": "Album search",
   "extension.resource_hotSearch": "Top search keywords",

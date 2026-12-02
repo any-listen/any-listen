@@ -145,6 +145,7 @@ declare global {
         installedTimestamp: number
         updatedTimestamp: number
         removed: boolean
+        official: boolean
       }
       interface ExtensionSetting {
         id: string
@@ -187,6 +188,7 @@ declare global {
         grant: NonNullable<Manifest['grant']>
         contributes: NonNullable<Manifest['contributes']>
         publicKey: Manifest['publicKey']
+        official: boolean
         directory: string
         dataDirectory: string
         enter: string

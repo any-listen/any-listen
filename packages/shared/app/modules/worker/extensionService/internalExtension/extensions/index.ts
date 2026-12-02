@@ -55,6 +55,7 @@ const parseExtension = (ext: Extension): AnyListen.Extension.Extension => {
     loadTimestamp: 0,
     removed: false,
     publicKey: '',
+    official: true,
     internal: true,
   }
 }

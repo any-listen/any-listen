@@ -114,7 +114,14 @@
           <Image src={ext.icon} />
         </div>
         <div class="header__info">
-          <h2 class="header__title" class:disabled={!localExt?.enabled}>{ext.name}</h2>
+          <h2 class="header__title" class:disabled={localExt && !localExt.enabled}>
+            {ext.name}
+            {#if ext.official}
+              <span class="official" aria-label={$t('extension.official')} data-ignore-tip {@attach tooltip()}>
+                <SvgIcon name="guarantee" />
+              </span>
+            {/if}
+          </h2>
           <div class="header__meta">
             {#if ext.author}
               <span class="author">{ext.author}</span>
@@ -196,25 +203,34 @@
       flex: none;
       width: 56px;
       height: 56px;
-      overflow: hidden;
-      border-radius: 10px;
+      // overflow: hidden;
+      // border-radius: 10px;
     }
 
     &__info {
       display: flex;
       flex: auto;
       flex-flow: column nowrap;
-      // gap: 5px;
+      gap: 3px;
       min-width: 0;
     }
 
     &__title {
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 6px;
+      align-items: center;
       margin: 0;
       font-size: 16px;
       color: var(--color-font);
 
       &.disabled {
         opacity: 0.5;
+      }
+
+      .official {
+        flex: none;
+        color: var(--color-badge-secondary);
       }
     }
 

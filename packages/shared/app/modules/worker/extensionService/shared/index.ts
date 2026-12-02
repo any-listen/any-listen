@@ -27,6 +27,7 @@ import { verifySignature } from '@any-listen/nodejs/sign'
 import { extensionEvent } from '../event'
 import { i18n } from '../i18n'
 import { loadExtension as loadExtensionByInternalExtension } from '../internalExtension'
+import { getOnlineTrustList } from '../onlineExtension/onlineList'
 import { extensionState } from '../state'
 import { createVmConetxt, destroyContext, runExtension, setupVmContext } from '../vm'
 import { sendConfigUpdatedEvent } from '../vm/hostContext/preloadFuncs'
@@ -63,6 +64,7 @@ export const parseExtension = async (extensionPath: string): Promise<AnyListen.E
     tags: manifest.tags!,
     grant: manifest.grant!,
     contributes: manifest.contributes!,
+    official: false,
 
     directory: extensionPath,
     i18nMessages: await buildExtensionI18nMessage(extensionPath),
@@ -97,23 +99,26 @@ export const getCompareVersionMessage = (target: string) => {
   }
 }
 
+let preSetting = ''
 export const saveExtensionsSetting = async (extensions: AnyListen.Extension.Extension[]) => {
-  return fs.promises.writeFile(
-    extensionState.configFilePath,
-    JSON.stringify(
-      extensions.map(
-        (ext) =>
-          ({
-            id: ext.id,
-            name: ext.name,
-            enabled: ext.enabled,
-            installedTimestamp: ext.installedTimestamp,
-            updatedTimestamp: ext.updatedTimestamp,
-            removed: ext.removed,
-          }) satisfies AnyListen.Extension.Setting
-      )
+  if (!extensionState.configFilePath) return
+  const setting = JSON.stringify(
+    extensions.map(
+      (ext) =>
+        ({
+          id: ext.id,
+          name: ext.name,
+          enabled: ext.enabled,
+          installedTimestamp: ext.installedTimestamp,
+          updatedTimestamp: ext.updatedTimestamp,
+          removed: ext.removed,
+          official: ext.official,
+        }) satisfies AnyListen.Extension.Setting
     )
   )
+  if (preSetting === setting) return
+  preSetting = setting
+  return fs.promises.writeFile(extensionState.configFilePath, setting)
 }
 
 export const removeExtensions = async (extensions: AnyListen.Extension.Extension[]) => {
@@ -570,6 +575,22 @@ export const clearExtensionLogs = async (extId?: string) => {
   if (await checkFile(logPath)) {
     await fs.promises.writeFile(logPath, '')
   }
+}
+
+export const updateTrustInfo = () => {
+  const trustList = getOnlineTrustList()
+  if (!trustList) return false
+  for (const ext of extensionState.extensions) {
+    if (ext.internal) ext.official = true
+    else ext.official = !!ext.publicKey && trustList.official.includes(ext.publicKey)
+  }
+  return true
+}
+export const getOfficialStatus = (ext: AnyListen.Extension.Extension) => {
+  if (ext.internal) return true
+  const trustList = getOnlineTrustList()
+  if (!trustList) return false
+  return !!ext.publicKey && trustList.official.includes(ext.publicKey)
 }
 
 export { formatManifest } from './manifest'

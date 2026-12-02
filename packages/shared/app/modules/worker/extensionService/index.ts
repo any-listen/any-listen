@@ -19,6 +19,7 @@ import {
   uninstallExtension,
   updateExtension,
   updateExtensionI18nMessages,
+  updateExtensionList,
 } from './manage'
 import {
   getOnlineCategories,
@@ -210,6 +211,9 @@ void exposeWorker<
   })
   extensionEvent.on('listUpdate', () => {
     extensionState.extensionSettings = null
+  })
+  extensionEvent.on('trustListUpdated', () => {
+    void updateExtensionList()
   })
 
   remote.inited()

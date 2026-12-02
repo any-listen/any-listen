@@ -1,5 +1,9 @@
 <!--- @lang: en-us -->
 
+### Added
+
+- Added an official maintenance badge to the extension interface ([#358](https://github.com/any-listen/any-listen/issues/358)).
+
 ### Fixed
 
 - Fixed an issue where the artist name was empty when parsing local files ([#569](https://github.com/any-listen/any-listen/issues/569)).
@@ -9,6 +13,10 @@
 ---
 
 <!--- @lang: zh-cn -->
+
+### 新增
+
+- 在扩展界面添加官方维护徽章标识（[#358](https://github.com/any-listen/any-listen/issues/358)）。
 
 ### 修复
 
