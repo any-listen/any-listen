@@ -150,7 +150,7 @@
       searchInput?.focus()
     })
     const unseb3 = appEvent.on('localeChanged', () => {
-      if (isCommandMode) handleTipSearch(currentText)
+      if (currentText.startsWith('>')) handleTipSearch(currentText)
     })
     return () => {
       unseb()
