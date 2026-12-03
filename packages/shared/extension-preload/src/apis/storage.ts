@@ -1,16 +1,23 @@
 import { hostContext } from '@/host/state'
 
+const availableEncodings = ['utf-8', 'base64'] as const
 export const storage = {
-  async writeFile(path: string, content: string | Uint8Array) {
+  async writeFile(path: string, content: string, encoding?: 'utf-8' | 'base64') {
     if (typeof path != 'string') throw new Error('path required a string')
-    if (typeof content != 'string' && !(content instanceof Uint8Array)) {
-      throw new Error('content required a string or Uint8Array')
+    if (typeof content != 'string') {
+      throw new Error('content required a string')
     }
-    await hostContext.hostFuncs.writeFile(path, content)
+    if (encoding && !availableEncodings.includes(encoding)) {
+      throw new Error(`Invalid encoding: ${encoding}`)
+    }
+    await hostContext.hostFuncs.writeFile(path, content, encoding)
   },
-  async readFile<T extends 'utf-8' | 'binary' = 'binary'>(path: string, encoding?: T) {
+  async readFile(path: string, encoding?: 'utf-8' | 'base64') {
     if (typeof path != 'string') throw new Error('path required a string')
-    return hostContext.hostFuncs.readFile<T>(path, encoding)
+    if (encoding && !availableEncodings.includes(encoding)) {
+      throw new Error(`Invalid encoding: ${encoding}`)
+    }
+    return hostContext.hostFuncs.readFile(path, encoding)
   },
   async removeFile(path: string) {
     if (typeof path != 'string') throw new Error('path required a string')

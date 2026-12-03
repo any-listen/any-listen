@@ -272,7 +272,7 @@ export const getMusicPic = async (options: WebDAVClientOptions, path: string) =>
     const [type, ext] = metaHead.pic.format.split('/')
     if (type == 'image') {
       const [url] = webDAVClient.getRequestOptions(path.replace(filePath, `.${ext}`))
-      return hostContext.writeProxyCache(url, metaHead.pic.data)
+      return hostContext.writeProxyCache(url, Buffer.from(metaHead.pic.data).toString('base64'), 'base64')
     }
   }
 

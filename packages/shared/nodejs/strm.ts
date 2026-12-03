@@ -4,7 +4,7 @@ import { sizeFormate, isUrl } from '@any-listen/common/utils'
 
 import { basename, extname, readFile } from '.'
 import { type FileMetadata, parseBufferMetadata } from './music-metadata'
-import { request, type NeedBodyType } from './request'
+import { request } from './request'
 
 type MetaData = FileMetadata & Awaited<ReturnType<typeof parseBufferMetadata>>
 const cache = createCache<MetaData>({ max: 80, ttl: 60 * 1000, updateAgeOnGet: true })
@@ -23,18 +23,18 @@ const MAX_TAG_SIZE = nextLenMap[192 * 1024] * 3
 
 const getPartialData = async (url: string, start?: number, end?: number) => {
   console.log(url, start, end)
-  const resp = await request<NeedBodyType>(url, {
-    needBody: true,
+  const resp = await request(url, {
+    needRaw: true,
     headers: { Range: `bytes=${start || '0'}-${end || ''}` },
   })
   return {
     headers: resp.headers,
-    body: await resp.body.bytes(),
+    body: resp.raw,
     url: resp.history.at(-1) ?? url,
   }
 }
 const getHead = async (url: string) => {
-  const resp = await request<NeedBodyType>(url, {
+  const resp = await request(url, {
     method: 'HEAD',
   })
   return resp.headers

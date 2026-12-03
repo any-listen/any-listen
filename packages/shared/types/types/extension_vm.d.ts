@@ -60,23 +60,60 @@ declare global {
             clear_timeout: (id: string) => void
             ontrigger_timeout: (handler: (id: string) => void) => void
           }
+          utils?: {
+            deflate: <T extends 'base64' | 'binary' = 'binary'>(
+              data: Uint8Array | string,
+              encoding?: T,
+              options?: { finishFlush?: 'Z_FINISH' | 'Z_SYNC_FLUSH' }
+            ) => T extends 'base64' ? string : Uint8Array
+            inflate: <T extends 'utf-8' | 'binary' = 'binary'>(
+              data: Uint8Array | string,
+              encoding?: T,
+              options?: { finishFlush?: 'Z_FINISH' | 'Z_SYNC_FLUSH' }
+            ) => T extends 'utf-8' ? string : Uint8Array
+            gzip: <T extends 'base64' | 'binary' = 'binary'>(
+              data: Uint8Array | string,
+              encoding?: T,
+              options?: { finishFlush?: 'Z_FINISH' | 'Z_SYNC_FLUSH' }
+            ) => T extends 'base64' ? string : Uint8Array
+            gunzip: <T extends 'utf-8' | 'binary' = 'binary'>(
+              data: Uint8Array | string,
+              encoding?: T,
+              options?: { finishFlush?: 'Z_FINISH' | 'Z_SYNC_FLUSH' }
+            ) => T extends 'utf-8' ? string : Uint8Array
+            aesEncrypt: (mode: AES_MODE, data: Uint8Array | string, key: Uint8Array | string, iv: Uint8Array | string) => string
+            aesDecrypt: <T extends EncryptEncoding = 'binary'>(
+              mode: AES_MODE,
+              data: Uint8Array | string,
+              key: Uint8Array | string,
+              iv: Uint8Array | string,
+              encoding?: T
+            ) => T extends 'binary' ? Uint8Array : string
+            rsaEncrypt: (mode: RSA_PADDING, data: Uint8Array | string, key: Uint8Array | string) => string
+            rsaDecrypt: <T extends EncryptEncoding = 'binary'>(
+              mode: RSA_PADDING,
+              data: Uint8Array | string,
+              key: Uint8Array | string,
+              encoding?: T
+            ) => T extends 'binary' ? Uint8Array : string
+            md5: (text: string | Uint8Array) => string
+            sha1: (text: string | Uint8Array) => string
+            sha256: (text: string | Uint8Array) => string
+            sha512: (text: string | Uint8Array) => string
+            randomBytes: (size: number) => Uint8Array
+            dataConverterBinary: <R extends ConverterBinaryFormatTo = 'utf-8'>(
+              input: Uint8Array,
+              toEncoding: R
+            ) => R extends 'binary' ? Uint8Array : string
+            dataConverterString: <R extends ConverterFormatTo = 'binary'>(
+              input: string,
+              fromEncoding: ConverterFormatFrom,
+              toEncoding: R
+            ) => R extends 'binary' ? Uint8Array : string
+            iconvDecode: (data: Uint8Array | Uint16Array, encoding: string) => string
+            iconvEncode: (data: string, encoding: string) => Uint8Array
+          }
         }
-        // vmUtils?: {
-        //   utils_str2b64: (data: string) => string
-        //   utils_b642buf: (data: string) => Uint8Array
-        //   utils_buf2str: (data: Uint8Array) => string
-        //   utils_str2buf: (data: string) => Uint8Array
-        //   utils_str2md5: (data: string) => string
-        //   utils_aes_encrypt: (
-        //     mode: AES_MODE,
-        //     data: Uint8Array | string,
-        //     key: Uint8Array | string,
-        //     iv: Uint8Array | string
-        //   ) => string
-        //   utils_rsa_encrypt: (mode: RSA_PADDING, data: Uint8Array | string, key: Uint8Array | string) => string
-        //   utils_iconv_decode: (data: Uint8Array, encoding: string) => string
-        //   utils_iconv_encode: (data: string, encoding: string) => Uint8Array
-        // }
 
         // host -> preload
         // __ext_preload__?: (key: string, action: keyof PreloadCallActions, data?: string) => void

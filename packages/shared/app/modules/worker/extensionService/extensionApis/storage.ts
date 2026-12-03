@@ -16,22 +16,16 @@ export const createStore = (path: string) => {
   })
 
   return {
-    async writeFile(path: string, content: string | Uint8Array) {
+    async writeFile(path: string, content: string, encoding: 'utf-8' | 'base64' = 'utf-8') {
       if (typeof path != 'string') throw new Error('path required a string')
-      if (typeof content != 'string' && !(content instanceof Uint8Array)) {
-        throw new Error('content required a string or Uint8Array')
-      }
+      if (typeof content != 'string') throw new Error('content required a string')
       const fullPath = buildPath(path)
       await fs.mkdir(dirname(fullPath), { recursive: true })
-      await fs.writeFile(fullPath, content)
+      await fs.writeFile(fullPath, encoding == 'utf-8' ? content : Buffer.from(content, 'base64'))
     },
-    async readFile<T extends 'utf-8' | 'binary' = 'binary'>(path: string, encoding?: T) {
+    async readFile(path: string, encoding: 'utf-8' | 'base64' = 'utf-8') {
       if (typeof path != 'string') throw new Error('path required a string')
-      return fs
-        .readFile(buildPath(path))
-        .then((data) => (encoding === 'utf-8' ? data.toString() : new Uint8Array(data))) as Promise<
-        T extends 'utf-8' ? string : Uint8Array
-      >
+      return fs.readFile(buildPath(path)).then((data) => data.toString(encoding))
     },
     async removeFile(path: string) {
       if (typeof path != 'string') throw new Error('path required a string')

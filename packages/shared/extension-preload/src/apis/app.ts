@@ -27,6 +27,7 @@ const buildKey = async <T>(run: (key: string) => Promise<T>, signal?: AbortSigna
   })
 }
 
+const availableFormats = ['utf-8', 'base64'] as const
 // TODO verify options
 export const app: AnyListen_API.App = {
   async showMessage(message, { signal, ...options } = {}) {
@@ -62,11 +63,21 @@ export const app: AnyListen_API.App = {
   async showSaveDialog(options) {
     return buildKey(async (key) => hostContext.hostFuncs.showSaveBox(key, options))
   },
-  async readOpenDialogFile(path, format) {
+  async readOpenDialogFile(path, format = 'utf-8') {
+    if (typeof path !== 'string') throw new Error('Path must be a string')
+    if (!availableFormats.includes(format)) {
+      throw new Error('Invalid format')
+    }
     return hostContext.hostFuncs.readOpenBoxFile(path, format)
   },
-  async writeSaveDialogFile(dir, name, content) {
-    return hostContext.hostFuncs.writeSaveBoxFile(dir, name, content)
+  async writeSaveDialogFile(dir, name, content, encoding = 'utf-8') {
+    if (typeof dir !== 'string') throw new Error('Directory must be a string')
+    if (typeof name !== 'string') throw new Error('File name must be a string')
+    if (typeof content !== 'string') throw new Error('Content must be a string')
+    if (!availableFormats.includes(encoding)) {
+      throw new Error('Invalid encoding')
+    }
+    return hostContext.hostFuncs.writeSaveBoxFile(dir, name, content, encoding)
   },
   // async getConnectedClient() {
   //   return hostContext.hostFuncs.getConnectedClients()

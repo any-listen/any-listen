@@ -1012,11 +1012,21 @@ declare global {
       // showInput: (options: InputDialogOptions) => Promise<string | undefined>
       showOpenDialog: (options: OpenDialogOptions) => Promise<string[]>
       showSaveDialog: (options: SaveDialogOptions) => Promise<string>
-      readOpenDialogFile: <T extends 'utf-8' | 'binary' = 'binary'>(
-        path: string,
-        format?: T
-      ) => Promise<T extends 'utf-8' ? string : Uint8Array>
-      writeSaveDialogFile: (dir: string, name: string, content: string | Uint8Array) => Promise<string>
+      /**
+       * Read the content of a file selected in the open dialog.
+       * @param path The path to the file.
+       * @param encoding The encoding to use, either 'utf-8' or 'base64'. Defaults to 'utf-8'.
+       */
+      readOpenDialogFile: (path: string, encoding?: 'utf-8' | 'base64') => Promise<string>
+      /**
+       * Write content to a file in the save dialog.
+       * @param dir The directory where the file will be saved.
+       * @param name The name of the file.
+       * @param content The content to write to the file.
+       * @param encoding The encoding to use, either 'utf-8' or 'base64'. Defaults to 'utf-8'.
+       * @returns The path to the saved file.
+       */
+      writeSaveDialogFile: (dir: string, name: string, content: string, encoding?: 'utf-8' | 'base64') => Promise<string>
       // getConnectedClient: () => Promise<string[]>
     }
     interface MusicList {
@@ -1101,11 +1111,21 @@ declare global {
       error: (...args: unknown[]) => void
     }
     interface Storage {
-      writeFile: (path: string, data: Uint8Array | string) => Promise<void>
-      readFile: <T extends 'utf-8' | 'binary' = 'utf-8'>(
-        path: string,
-        encoding?: T
-      ) => Promise<T extends 'utf-8' ? string : Uint8Array>
+      /**
+       * Write content to a file.
+       * @param path The path to the file.
+       * @param data The content to write to the file.
+       * @param encoding The encoding to use, either 'utf-8' or 'base64'. Defaults to 'utf-8'.
+       * @returns A promise that resolves when the write is complete.
+       */
+      writeFile: (path: string, data: string, encoding?: 'utf-8' | 'base64') => Promise<void>
+      /**
+       * Read the content of a file.
+       * @param path The path to the file.
+       * @param encoding The encoding to use, either 'utf-8' or 'base64'. Defaults to 'utf-8'.
+       * @returns A promise that resolves with the file content.
+       */
+      readFile: (path: string, encoding?: 'utf-8' | 'base64') => Promise<string>
       removeFile: (path: string) => Promise<void>
       fileExists: (path: string) => Promise<boolean>
       listFiles: (path?: string) => Promise<string[]>
@@ -1170,8 +1190,22 @@ declare global {
       onConfigChanged: (callback: (keys: string[], configuration: Record<string, unknown>) => void) => () => void
     }
     interface MusicUtils {
+      /**
+       * Create a proxy URL for the given URL.
+       * @param url The original URL.
+       * @param options The request options.
+       * @param enabledCache Whether to enable caching.
+       * @returns A promise that resolves with the proxy URL.
+       */
       createProxyUrl: (url: string, options?: RequestOptions, enabledCache?: boolean) => Promise<string>
-      writeProxyCache: (fileName: string, data: Uint8Array) => Promise<string>
+      /**
+       * Write data to the proxy cache.
+       * @param fileName The name of the cache file.
+       * @param data The data to write.
+       * @param encoding The encoding to use, either 'utf-8' or 'base64'. Defaults to 'base64'.
+       * @returns A promise that resolves with the path to the cached file.
+       */
+      writeProxyCache: (fileName: string, data: string, encoding?: 'utf-8' | 'base64') => Promise<string>
     }
     interface IsolateContext {
       sendMessage: (message: unknown) => Promise<void>

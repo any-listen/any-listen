@@ -387,11 +387,8 @@ declare namespace AnyListen {
       showInputBox: (key: string, options: IPCCommon.InputDialogOptions) => Promise<string>
       showOpenBox: (key: string, options: IPCCommon.OpenDialogOptions) => Promise<string[]>
       showSaveBox: (key: string, options: IPCCommon.SaveDialogOptions) => Promise<string>
-      readOpenBoxFile: <T extends 'utf-8' | 'binary' = 'binary'>(
-        path: string,
-        format?: T
-      ) => Promise<T extends 'utf-8' ? string : Uint8Array>
-      writeSaveBoxFile: (dir: string, name: string, content: string | Uint8Array) => Promise<string>
+      readOpenBoxFile: (path: string, encoding?: 'utf-8' | 'base64') => Promise<string>
+      writeSaveBoxFile: (dir: string, name: string, content: string, encoding?: 'utf-8' | 'base64') => Promise<string>
       closeMessageBox: (key: string) => void
 
       request: <Resp = unknown>(
@@ -406,11 +403,8 @@ declare namespace AnyListen {
       runFileInIsolateContext: (contextId: string, filePath: string) => Promise<void>
       destroyIsolateContext: (contextId: string) => Promise<void>
 
-      writeFile: (path: string, content: string | Uint8Array) => Promise<void>
-      readFile: <T extends 'utf-8' | 'binary' = 'utf-8'>(
-        path: string,
-        encoding?: T
-      ) => Promise<T extends 'utf-8' ? string : Uint8Array>
+      writeFile: (path: string, content: string, encoding?: 'utf-8' | 'base64') => Promise<void>
+      readFile: (path: string, encoding?: 'utf-8' | 'base64') => Promise<string>
       removeFile: (path: string) => Promise<void>
       fileExists: (path: string) => Promise<boolean>
       listFiles: (path?: string) => Promise<string[]>
@@ -430,7 +424,7 @@ declare namespace AnyListen {
       listAction: (action: IPCList.ActionList) => Promise<void>
 
       createProxyUrl: (url: string, options?: RequestOptions, enabledCache?: boolean) => Promise<string>
-      writeProxyCache: (fileName: string, data: Uint8Array) => Promise<string>
+      writeProxyCache: (fileName: string, data: string, encoding?: 'utf-8' | 'base64') => Promise<string>
 
       executeCommand: (commandName: string, args: any[]) => Promise<unknown>
       getCommands: (filterInternal?: boolean) => Promise<string[]>
@@ -468,11 +462,11 @@ declare namespace AnyListen {
         iv: Uint8Array | string,
         encoding?: T
       ) => Promise<T extends 'binary' ? Uint8Array : string>
-      rsaEncrypt: (mode: ExtensionVM.RSA_PADDING, data: Uint8Array, key: Uint8Array) => Promise<string>
+      rsaEncrypt: (mode: ExtensionVM.RSA_PADDING, data: Uint8Array | string, key: Uint8Array | string) => Promise<string>
       rsaDecrypt: <T extends ExtensionVM.EncryptEncoding = 'binary'>(
         mode: ExtensionVM.RSA_PADDING,
-        data: Uint8Array,
-        key: Uint8Array,
+        data: Uint8Array | string,
+        key: Uint8Array | string,
         encoding?: T
       ) => Promise<T extends 'binary' ? Uint8Array : string>
       md5: (text: string | Uint8Array) => Promise<string>

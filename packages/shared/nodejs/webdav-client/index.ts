@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises'
-import type { Readable } from 'node:stream'
 
 import type { XMLParser } from 'fast-xml-parser'
 
@@ -281,15 +280,15 @@ export class WebDAVClient {
     return this.request('PUT', opts)
   }
 
-  async getStream(path: string, rangeStart?: string, rangeEnd?: string) {
-    this.options.onDebugLog?.(`getStream: [${path}] ${rangeStart || ''}-${rangeEnd || ''}`)
-    const res = await this.request<Readable>('GET', {
-      needBody: true,
-      path,
-      headers: rangeStart || rangeEnd ? { Range: `bytes=${rangeStart}-${rangeEnd}` } : undefined,
-    })
-    return res
-  }
+  // async getStream(path: string, rangeStart?: string, rangeEnd?: string) {
+  //   this.options.onDebugLog?.(`getStream: [${path}] ${rangeStart || ''}-${rangeEnd || ''}`)
+  //   const res = await this.request<Readable>('GET', {
+  //     needBody: true,
+  //     path,
+  //     headers: rangeStart || rangeEnd ? { Range: `bytes=${rangeStart}-${rangeEnd}` } : undefined,
+  //   })
+  //   return res
+  // }
 
   async getPartial(path: string, start: number | null, end?: number | null) {
     this.options.onDebugLog?.(`getPartial: [${path}] [${start || ''}-${end || ''}]`)

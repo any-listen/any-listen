@@ -46,20 +46,21 @@ export const createCommon = (extension: AnyListen.Extension.Extension) => {
     async closeMessageBox(key: string) {
       return extensionState.remoteFuncs.closeMessageBox(key)
     },
-    async readOpenBoxFile<T extends 'utf-8' | 'binary' = 'binary'>(path: string, format?: T) {
+    async readOpenBoxFile(path: string, format: 'utf-8' | 'base64' = 'utf-8') {
       const rawPath = openDirs?.get(path)
       if (!rawPath) throw new Error('Not Allowed to access this file')
       switch (format) {
-        case 'binary':
         case 'utf-8':
+        case 'base64':
           break
+        // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check
         default:
           throw new Error('Invalid format')
       }
       const data = await readFile(rawPath)
-      return (format === 'utf-8' ? data.toString() : data) as T extends 'utf-8' ? string : Uint8Array
+      return data.toString(format)
     },
-    async writeSaveBoxFile(dir: string, name: string, content: string | Uint8Array) {
+    async writeSaveBoxFile(dir: string, name: string, content: string, encoding: 'utf-8' | 'base64' = 'utf-8') {
       let rawPath = saveDirs?.get(dir)
       if (!rawPath) throw new Error('Not Allowed to access this file')
       let path: string
@@ -72,7 +73,7 @@ export const createCommon = (extension: AnyListen.Extension.Extension) => {
       } else {
         path = rawPath
       }
-      await writeFile(path, content)
+      await writeFile(path, encoding == 'utf-8' ? content : Buffer.from(content, 'base64'))
       return path
     },
   } as const
