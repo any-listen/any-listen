@@ -1,13 +1,13 @@
 <!--- @lang: en-us -->
 
-### Added
+### Fixed
 
-- Added an official maintenance badge to the extension interface ([#358](https://github.com/any-listen/any-listen/issues/358)).
+- Fixed an issue where extension badges disappeared after updating an extension.
 
 ---
 
 <!--- @lang: zh-cn -->
 
-### 新增
+### 修复
 
-- 在扩展界面添加官方维护徽章标识（[#358](https://github.com/any-listen/any-listen/issues/358)）。
+- 修复更新扩展后徽章丢失的问题。

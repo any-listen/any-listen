@@ -191,6 +191,7 @@ export const updateExtension = async (tempExtension: AnyListen.Extension.Extensi
     extension.enabled = targetExtension.enabled
     extension.installedTimestamp = targetExtension.installedTimestamp
     extension.updatedTimestamp = Date.now()
+    extension.official = getOfficialStatus(extension)
     extensionState.extensions.splice(targetExtensionIndex, 1, extension)
     extensionEvent.listUpdate(extension)
     await saveExtensionsSetting(extensionState.extensions)
