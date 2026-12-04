@@ -33,9 +33,9 @@ export const initState = (key: string, env: AnyListen.ExtensionVM.Env, extension
   delete globalThis.postmessage
 
   const msg2call = createMsg2call((message) => {
-    localPostMessage(key, message)
+    localPostMessage([key, message])
   })
-  localOnMessage(key, (_key, message) => {
+  localOnMessage(([_key, message]) => {
     if (_key !== key) return
     msg2call.message(message)
   })

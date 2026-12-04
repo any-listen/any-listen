@@ -12,7 +12,8 @@ export const i18n = {
   messages,
   message: messages[DEFAULT_LANG],
   setLanguage(locale?: Locale | null) {
-    this.message = locale && locale in messages ? messages[locale as Langs] : messages[this.fallbackLocale]
+    this.locale = locale && locale in messages ? locale : this.fallbackLocale
+    this.message = messages[this.locale as Langs]
   },
   getMessage(key: keyof Message, val?: TranslateValues): string {
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition

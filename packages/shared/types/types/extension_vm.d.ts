@@ -52,7 +52,7 @@ declare global {
         env_setup?: (_key: string, extension: Extension, env: Env) => void
         // preload -> host
         // __ext_host_call__?: (_key: string, action: keyof HostCallActions, data?: string) => void
-        postmessage?: (key: string, data: unknown) => void
+        postmessage?: (message: [key: string, data: unknown]) => void
 
         vmFeature?: {
           timer: {
@@ -117,7 +117,7 @@ declare global {
 
         // host -> preload
         // __ext_preload__?: (key: string, action: keyof PreloadCallActions, data?: string) => void
-        onmessage?: (key: string, handler: (key: string, data: unknown) => void) => void
+        onmessage?: (handler: (message: [key: string, data: unknown]) => void) => void
       }
     }
   }

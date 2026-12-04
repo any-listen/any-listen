@@ -13,7 +13,7 @@ export const createContext = async (extension: AnyListen.Extension.Extension) =>
   const key = randomUUID()
   const id = extension.id
 
-  let sendMessage: ((key: string, data: unknown) => void) | undefined
+  let sendMessage: ((message: [key: string, data: unknown]) => void) | undefined
   let handleTimeout: ((id: string) => void) | undefined
 
   const logcat = await createSimpleLogcat(extension.dataDirectory, EXTENSION.logFileName)
@@ -24,16 +24,15 @@ export const createContext = async (extension: AnyListen.Extension.Extension) =>
     timeout: 0,
     sendMessage(data: unknown) {
       // console.log('sendMessage', data)
-      sendMessage?.(key, data)
+      sendMessage?.([key, data])
     },
   })
 
   const context: AnyListen.ExtensionVM.VMContext = {
-    onmessage: (_key, handler) => {
-      if (key !== _key) throw new Error('host call illegal')
+    onmessage: (handler) => {
       sendMessage = handler
     },
-    postmessage: (_key, data) => {
+    postmessage: ([_key, data]) => {
       if (key !== _key) throw new Error('host call illegal')
       msg2call.message(data)
     },

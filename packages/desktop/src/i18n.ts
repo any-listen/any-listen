@@ -16,6 +16,7 @@ export const i18n = {
   message: messages[DEFAULT_LANG],
   setLanguage(locale?: Locale | null) {
     if (!locale || !(locale in messages)) locale = this.fallbackLocale
+    this.locale = locale
     this.message = messages[locale as Langs]
     languageChangeEvent.emit(locale as Langs)
   },
