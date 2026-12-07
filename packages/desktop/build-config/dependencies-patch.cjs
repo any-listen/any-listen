@@ -38,21 +38,21 @@ const patchs = [
   // },
   // "types": "Router.d.ts",`,
   // ],
-  [
-    path.join(rootPath, './node_modules/better-sqlite3/package.json'),
-    `{
-    "build-release": "node-gyp clean && node-gyp rebuild --release --force_build=1",`,
-    `{
-    "install": "node -e \\"process.exit(require('fs').existsSync('build/Release/better_sqlite3.node') ? 0 : 1)\\" || node-gyp rebuild --release --force_build=1",
-    "build-release": "node-gyp clean && node-gyp rebuild --release --force_build=1",`,
-  ],
+  // [
+  //   path.join(rootPath, './node_modules/better-sqlite3/package.json'),
+  //   `{
+  //   "build-release": "node-gyp clean && node-gyp rebuild --release --force_build=1",`,
+  //   `{
+  //   "install": "node -e \\"process.exit(require('fs').existsSync('build/Release/better_sqlite3.node') ? 0 : 1)\\" || node-gyp rebuild --release --force_build=1",
+  //   "build-release": "node-gyp clean && node-gyp rebuild --release --force_build=1",`,
+  // ],
 ]
-if (process.env.IS_CI && process.env.BUILD_WIN_LEGACY) {
-  patchs.splice(
-    patchs.findIndex((p) => p[0].includes('better-sqlite3')),
-    1
-  )
-}
+// if (process.env.IS_CI && process.env.BUILD_WIN_LEGACY) {
+//   patchs.splice(
+//     patchs.findIndex((p) => p[0].includes('better-sqlite3')),
+//     1
+//   )
+// }
 
 ;(async () => {
   for (const [filePath, fromStr, toStr] of patchs) {

@@ -3,4 +3,4 @@
 
 // require('./native-module.cjs').cpModule()
 require('./deps.cjs').restoreBindingGyp()
-require('./dependencies-patch.cjs')
+// require('./dependencies-patch.cjs')

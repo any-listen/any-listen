@@ -17,6 +17,7 @@ auditConfig:
     - CVE-2025-71330
     - CVE-2025-71329
 
+# optimisticRepeatInstall: false
 minimumReleaseAge: 480
 minimumReleaseAgeExclude:
   - typescript
@@ -41,16 +42,19 @@ minimumReleaseAgeExclude:
   - oxfmt
 
 overrides:
-  '@types/node': '24'
   '@types/ws': 8.5.4
   braces@<3.0.3: '>=3.0.3'
   depd@<2.0.0: '>=2.0.0'
+  glob@<=14.0.5: ^14.0.6
   micromatch@<4.0.8: '>=4.0.8'
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
   postcss@<7.0.36: '>=7.0.36'
   ws>bufferutil: '-'
   ws>utf-8-validate: '-'
   yauzl@<3: '3'
 
+patchedDependencies:
+  better-sqlite3@13.2.0: patches/better-sqlite3@13.2.0.patch
 peerDependencyRules:
   allowedVersions:
     ts-node>@types/node: '24'

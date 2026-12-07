@@ -7,7 +7,7 @@
 ## 直接部署
 
 > [!TIP]
-> 要求 Node.js 20+
+> 要求 Node.js 22.19.0+
 
 下载最新版本并解压到目标目录：[https://github.com/any-listen/any-listen-web-server/releases](https://github.com/any-listen/any-listen-web-server/releases)
 

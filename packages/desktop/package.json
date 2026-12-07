@@ -50,11 +50,11 @@
   "devDependencies": {
     "@any-listen/eslint": "workspace:@shared/eslint@*",
     "@any-listen/types": "workspace:@shared/types@*",
-    "electron": "^43.8.13",
+    "electron": "^43.9.1",
     "electron-builder": "26.18.0",
     "electron-debug": "^4.1.0",
-    "electron-to-chromium": "^1.5.497",
-    "tar": "^7.5.24",
+    "electron-to-chromium": "^1.5.501",
+    "tar": "^8.1.3",
     "vite": "^8.4.1"
   }
 }

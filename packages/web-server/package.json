@@ -29,7 +29,7 @@
     "@any-listen/eslint": "workspace:@shared/eslint@*",
     "@any-listen/types": "workspace:@shared/types@*",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/koa": "^3.0.3",
+    "@types/koa": "^3.0.4",
     "@types/koa__cors": "^5.0.1",
     "@types/ws": "8.5.4",
     "vite": "^8.4.1"

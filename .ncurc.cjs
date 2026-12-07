@@ -1,13 +1,4 @@
-const minor = [
-  '@types/node',
-  'undici',
-  'tar',
-  'typescript',
-  'electron',
-  'electron-debug',
-  'stylelint',
-  'stylelint-config-standard-less',
-]
+const minor = ['@types/node', 'typescript', 'electron', 'electron-debug']
 const newest = ['oxfmt']
 const patch = []
 const ignore = ['@types/ws', '@swc/html']

@@ -24,7 +24,7 @@
   "devDependencies": {
     "@any-listen/eslint": "workspace:@shared/eslint@*",
     "@any-listen/types": "workspace:@shared/types@*",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@swc/html": "1.16.2",
     "@types/postcss-pxtorem": "^6.1.0",
     "@types/sortablejs": "^1.15.9",
@@ -32,14 +32,15 @@
     "less": "^4.9.1",
     "postcss": "^8.5.34",
     "postcss-pxtorem": "^6.1.0",
-    "stylelint": "^17.16.0",
+    "stylelint": "^18.2.0",
     "stylelint-config-html": "^2.0.0",
     "stylelint-config-recess-order": "^7.10.2",
-    "stylelint-config-standard-less": "^4.1.0",
-    "svelte": "^5.60.0",
+    "stylelint-config-standard-less": "^5.0.1",
+    "stylelint-order": "^9.0.0",
+    "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "svelte-eslint-parser": "^1.13.0",
-    "svelte-preprocess": "6.0.5",
+    "svelte-preprocess": "6.0.6",
     "vite": "^8.4.1",
     "vite-plugin-svg-icons": "^2.0.1"
   }

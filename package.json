@@ -1,9 +1,6 @@
 {
   "name": "any-listen",
   "version": "0.1.0",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "build": "pnpm build:desktop",
     "build:desktop": "pnpm -F @shared/scripts build:desktop:win",
@@ -22,12 +19,12 @@
     "fmt": "oxfmt"
   },
   "devDependencies": {
-    "@any-listen/eslint": "workspace:@shared/eslint@^",
+    "@any-listen/eslint": "workspace:@shared/eslint@*",
     "oxfmt": "^0.81.0",
     "prettier-plugin-organize-imports": "^4.3.0"
   },
   "engines": {
-    "node": ">=22.12.0 || ^20.19.0"
+    "node": ">=22.19.0"
   },
-  "packageManager": "pnpm@10.34.9+sha512.f49b5a8ea0fdedb44bb3c0c1d6575092a53c2950d95b7ad15df11f17974877a2de3a01c07e934e9b28ce716e51c09a94962c7306d09be2e1e4b18a8c8762fd32"
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

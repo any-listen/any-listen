@@ -7,7 +7,7 @@ Image release: [https://hub.docker.com/r/lyswhut/any-listen-web-server](https://
 ## Direct deployment
 
 > [!TIP]
-> Requires Node.js 20+
+> Requires Node.js 22.19.0+
 
 Download the latest version and extract it to your target directory: [https://github.com/any-listen/any-listen-web-server/releases](https://github.com/any-listen/any-listen-web-server/releases)
 

@@ -1,0 +1,12 @@
+diff --git a/package.json b/package.json
+index 0871cc0cebf08dc84f8aa3bda73bc916e158e01d..29b92ad098a09dd54fd872c0e5d378129747d3f5 100644
+--- a/package.json
++++ b/package.json
+@@ -46,6 +46,7 @@
+     "sqlite3": "^5.1.6"
+   },
+   "scripts": {
++    "install": "node -e \"process.exit(require('fs').existsSync('build/Release/better_sqlite3.node') ? 0 : 1)\" || node-gyp rebuild --release --force_build=1",
+     "build-release": "node-gyp clean && node-gyp rebuild --release --force_build=1",
+     "build-debug": "node-gyp clean && node-gyp rebuild --debug --force_build=1",
+     "test": "mocha --exit --slow=75 --timeout=5000",
