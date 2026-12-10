@@ -1,4 +1,5 @@
 import en_us from './langs/en-us.json'
+import vi_vn from './langs/vi-vn.json'
 import zh_cn from './langs/zh-cn.json'
 import zh_tw from './langs/zh-tw.json'
 
@@ -37,6 +38,7 @@ export type Locale =
   | 'sv-se'
   | 'th-th'
   | 'tr-tr'
+  | 'vi-vn'
   | 'zh-cn'
   | 'zh-hk'
   | 'zh-tw'
@@ -47,6 +49,12 @@ const langs = [
     locale: 'en-us',
     country: 'us',
     message: en_us,
+  },
+  {
+    name: 'Tiếng Việt',
+    locale: 'vi-vn',
+    country: 'vn',
+    message: vi_vn,
   },
   {
     name: '简体中文',
