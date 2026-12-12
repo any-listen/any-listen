@@ -32,7 +32,7 @@ declare global {
       // | AnyListen.IPCAction<'remove', string[]>
       // | AnyListen.IPCAction<'clear'>
 
-      type AES_MODE = 'CBC_128_PKCS7Padding' | 'ECB_128_NoPadding'
+      type AES_MODE = 'CBC_128_PKCS7Padding' | 'ECB_128_PKCS7Padding'
       type RSA_PADDING = 'RSA_PKCS1_OAEP_PADDING' | 'RSA_NO_PADDING'
       type EncryptEncoding = 'base64' | 'binary' | 'utf-8'
       type ConverterFormatFrom = 'base64' | 'hex' | 'utf-8'

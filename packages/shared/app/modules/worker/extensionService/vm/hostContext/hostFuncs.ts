@@ -107,7 +107,7 @@ export const utils_str2sha256 = (data: string) => {
 // }
 export const AES_MODE = {
   CBC_128_PKCS7Padding: 'aes-128-cbc',
-  ECB_128_NoPadding: 'aes-128-ecb',
+  ECB_128_PKCS7Padding: 'aes-128-ecb',
 } as const
 export const utils_aes_encrypt = (
   mode: AnyListen.ExtensionVM.AES_MODE,
