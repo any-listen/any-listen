@@ -16,10 +16,10 @@ const unzip = async (filePath) => {
   const targetDir = filePath.replace('.tar.gz', '')
   if (fs.existsSync(targetDir)) await fs.promises.rm(targetDir, { recursive: true })
   await fs.promises.mkdir(targetDir)
-  await tar.x({
+  await tar.extract({
     file: filePath,
     strip: 0,
-    C: targetDir,
+    cwd: targetDir,
   })
   return targetDir
 }

@@ -2,19 +2,19 @@
   "name": "@shared/nodejs",
   "dependencies": {
     "@any-listen/common": "workspace:@shared/common@*",
-    "chokidar": "^6.0.0",
+    "chokidar": "^6.0.1",
     "fast-xml-parser": "^5.12.1",
     "iconv-lite": "^0.7.3",
     "jschardet": "^4.1.0",
-    "music-metadata": "^13.0.6",
-    "tar": "^8.1.3",
+    "music-metadata": "^13.3.0",
+    "tar": "^8.1.7",
     "tunnel": "^0.0.6",
     "undici": "^8.14.1"
   },
   "devDependencies": {
     "@any-listen/eslint": "workspace:@shared/eslint@*",
     "@any-listen/types": "workspace:@shared/types@*",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/tunnel": "^0.0.7"
   }
 }
