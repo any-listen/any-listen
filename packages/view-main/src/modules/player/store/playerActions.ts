@@ -202,7 +202,7 @@ export const loadImageUrl = async (info: AnyListen.Player.PlayMusicInfo, refresh
       playerEvent.picUpdated(url)
 
       if (!url) return
-      void checkPicUrl(url, settingState.setting['network.proxyAllResources'], appState.machineId).catch(() => {
+      void checkPicUrl(url, settingState.setting['network.proxyAllResources'], appState.proxyServerHost).catch(() => {
         if (info.musicInfo.id != playerState.playMusicInfo?.musicInfo.id) return
         if (retryCount >= 2) return
         void loadImageUrl(info, true, retryCount + 1)

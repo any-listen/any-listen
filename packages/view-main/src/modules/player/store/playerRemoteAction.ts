@@ -48,7 +48,7 @@ interface GetMusicPicInfo extends AnyListen.IPCMusic.GetMusicPicInfo {
 const handleGetMusicPicFromRemote = async (info: AnyListen.IPCMusic.GetMusicPicInfo) => {
   const urlInfo = await getMusicPicFromRemote(info)
   if (urlInfo.isFromCache) {
-    const isValid = await checkPicUrl(urlInfo.url, settingState.setting['network.proxyAllResources'], appState.machineId)
+    const isValid = await checkPicUrl(urlInfo.url, settingState.setting['network.proxyAllResources'], appState.proxyServerHost)
     if (!isValid && !info.isRefresh) {
       return handleGetMusicPicFromRemote({ ...info, isRefresh: true })
     }
