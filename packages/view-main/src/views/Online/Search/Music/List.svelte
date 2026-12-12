@@ -2,7 +2,7 @@
   import Empty from '@/components/material/Empty.svelte'
   import MusicList from '@/components/common/MusicList/MusicList.svelte'
   import Pagination from '@/components/material/Pagination.svelte'
-  import { search } from '@/modules/resource/search/music/actions'
+  import { buildRequestKey, search } from '@/modules/resource/search/music/actions'
   import { query, getLocation } from '@/plugins/routes'
   import { urlParamKeyMap, type SourceType } from '../../shared.svelte'
   import { tick, untrack, type ComponentExports } from 'svelte'
@@ -41,7 +41,7 @@
     listInfo.loading = true
     const { promise, total } = search(extId, sourceId, searchInfo.text, '', page, listInfo.limit)
     listInfo.total = total
-    listInfo.id = searchId
+    listInfo.id = buildRequestKey(extId, sourceId, page, listInfo.limit, searchInfo.text)
     void promise
       .then(({ list: _list, total, limit, page }) => {
         if (searchId != searchInfo.searchId) return
