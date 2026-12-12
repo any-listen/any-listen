@@ -773,6 +773,7 @@ declare global {
       | 'sv-se'
       | 'th-th'
       | 'tr-tr'
+      | 'vi-vn'
       | 'zh-cn'
       | 'zh-hk'
       | 'zh-tw'
