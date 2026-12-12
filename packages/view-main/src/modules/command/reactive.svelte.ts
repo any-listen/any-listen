@@ -1,7 +1,7 @@
 import { VIEW_MAIN_COMMANDS, MAIN_COMMANDS } from '@any-listen/common/command'
 import { onMount } from 'svelte'
 
-import { i18n, type Message } from '@/plugins/i18n'
+import { i18n, languageChangeEvent, type Message } from '@/plugins/i18n'
 
 import { extI18n, extI18nMessageChangedEvent } from '../extension/i18n'
 import { resourceList } from '../extension/reactive.svelte'
@@ -52,9 +52,14 @@ export const useCommands = (all?: boolean) => {
       list = buildCommands(extensionState.resourceList)
     })
 
+    const unsub3 = languageChangeEvent.on(() => {
+      list = buildCommands(extensionState.resourceList)
+    })
+
     return () => {
       unsub()
       unsub2()
+      unsub3()
     }
   })
 
