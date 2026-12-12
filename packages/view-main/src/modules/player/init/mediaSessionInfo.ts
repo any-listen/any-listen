@@ -86,7 +86,7 @@ export const initMediaSessionInfo = () => {
       console.log(err)
     }
     if (import.meta.env.VITE_IS_WINDOWS || (import.meta.env.VITE_IS_WEB && window.os === 'windows')) {
-      lastPosition = Math.trunc(lastPosition)
+      lastPosition = Math.trunc(position)
     }
   }
 
