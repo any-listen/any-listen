@@ -593,4 +593,28 @@ export const getOfficialStatus = (ext: AnyListen.Extension.Extension) => {
   return !!ext.publicKey && trustList.official.includes(ext.publicKey)
 }
 
+export const checkDuplicateExtensions = (list: AnyListen.Extension.Extension[]) => {
+  const map = new Map<string, AnyListen.Extension.Extension>()
+  const duplicateIdxs: number[] = []
+  for (const ext of list) {
+    const existing = map.get(ext.id)
+    if (existing) {
+      extensionState.remoteFuncs.logger.warn(`duplicate extension: ${ext.id} $${ext.version}`)
+      if (compareVersions(ext.version, existing.version) > 0) {
+        duplicateIdxs.unshift(list.indexOf(existing))
+        map.set(ext.id, ext)
+      } else {
+        duplicateIdxs.unshift(list.indexOf(ext))
+      }
+      continue
+    }
+    map.set(ext.id, ext)
+  }
+  if (!duplicateIdxs.length) return
+  for (const idx of duplicateIdxs) {
+    const ext = list.splice(idx, 1)[0]
+    void removePath(ext.directory)
+  }
+}
+
 export { formatManifest } from './manifest'

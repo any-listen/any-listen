@@ -12,6 +12,7 @@ import {
 import {
   backupExtension,
   buildExtensionI18nMessage,
+  checkDuplicateExtensions,
   downloadExtension,
   getCompareVersionMessage,
   getOfficialStatus,
@@ -83,6 +84,7 @@ export const loadLocalExtensions = async () => {
       tempList.splice(idx, 1)
     }
     if (tempList.length) arrUnshift(extensionState.extensions, tempList)
+    checkDuplicateExtensions(extensionState.extensions)
     updateTrustInfo()
     extensionEvent.listSet(extensionState.extensions)
 
@@ -200,20 +202,28 @@ export const updateExtension = async (tempExtension: AnyListen.Extension.Extensi
   const backupPath = await backupExtension(targetExtension.directory)
   try {
     const extensionPath = await mvExtension(tempExtension)
-    const extension = await parseExtension(extensionPath)
+    const extension = await parseExtension(extensionPath).catch((error: Error) => {
+      extensionState.remoteFuncs.logger.error(error)
+      return null
+    })
     if (!extension) {
       void removePath(extensionPath)
       console.error('Extension perse failed: ', extensionPath)
       throw new Error('Extension perse failed')
     }
+    void removePath(backupPath)
     extension.enabled = targetExtension.enabled
     extension.installedTimestamp = targetExtension.installedTimestamp
     extension.updatedTimestamp = Date.now()
     extension.official = getOfficialStatus(extension)
     extensionState.extensions.splice(targetExtensionIndex, 1, extension)
     extensionEvent.listUpdate(extension)
-    await saveExtensionsSetting(extensionState.extensions)
-    if (extension.enabled) await loadExtension(extension)
+    try {
+      await saveExtensionsSetting(extensionState.extensions)
+      if (extension.enabled) await loadExtension(extension)
+    } catch (error) {
+      extensionState.remoteFuncs.logger.error(error)
+    }
     return extension
   } catch (err) {
     await restoreExtension(backupPath)
