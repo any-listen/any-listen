@@ -124,7 +124,7 @@ declare namespace AnyListen {
     type ServerActions = WarpPromiseRecord<{
       // importLocalFile: (listId: string) => void
       getAllUserLists: () => List.MyAllList
-      getListCover: (listId: string) => string | undefined | null
+      getListCover: (listId: string, isRefresh?: boolean) => string | undefined | null
       getListMusics: (listId: string) => Music.MusicInfo[]
       checkListExistMusic: (id: string, musicId: string) => boolean
       getMusicExistListIds: (id: string) => string[]

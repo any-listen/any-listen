@@ -13,8 +13,8 @@ import { workers } from '@/app/worker'
 
 import { getMusicPic } from '../music'
 
-export const getListsCover = async (ids: string[]) => {
-  return _getListsCover(ids, getMusicPic)
+export const getListsCover = async (ids: string[], isRefresh?: boolean) => {
+  return _getListsCover(ids, getMusicPic, isRefresh)
 }
 
 export const initMusicList = async () => {

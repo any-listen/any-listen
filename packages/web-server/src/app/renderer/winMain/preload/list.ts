@@ -22,8 +22,8 @@ export const createClientList = (ipcSocket: IPCSocket) => {
     async getListMusics(id) {
       return ipcSocket.remoteQueueList.getListMusics(id)
     },
-    async getListCover(listId) {
-      return ipcSocket.remoteQueueList.getListCover(listId)
+    async getListCover(listId, isRefresh) {
+      return ipcSocket.remoteQueueList.getListCover(listId, isRefresh)
     },
     async getMusicExistListIds(musicId) {
       return ipcSocket.remoteQueueList.getMusicExistListIds(musicId)

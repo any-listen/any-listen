@@ -320,9 +320,9 @@ export const saveListScrollPosition = async (listId: string, pos: number) => {
 }
 
 const listCoverPromiseMap = new Map<string, Promise<void>>()
-export const initListCover = async (id: string) => {
+export const initListCover = async (id: string, isRefresh?: boolean) => {
   if (listCoverPromiseMap.has(id)) return
-  const promise = getListCoverRemote(id)
+  const promise = getListCoverRemote(id, isRefresh)
     .then((url) => {
       commit.setListCover(id, url)
       listCoverPromiseMap.delete(id)

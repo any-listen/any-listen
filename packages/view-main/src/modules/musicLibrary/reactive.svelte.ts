@@ -170,5 +170,8 @@ export const useListCover = (listInfo?: AnyListen.List.MyListInfo) => {
     get val() {
       return val
     },
+    refresh() {
+      if (listInfo) void initListCover(listInfo.id, true)
+    },
   }
 }

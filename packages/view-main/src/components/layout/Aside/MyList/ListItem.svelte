@@ -22,6 +22,7 @@
   const fetching = useFetchingListStatus(listInfo.id)
 
   const listCover = useListCover(listInfo)
+  let retryedLoadPic = false
 
   const handleSelect = () => {
     const url = `/library?id=${listInfo.id}`
@@ -56,7 +57,16 @@
   {oncontextmenu}
 >
   <div class="left" style={picStyle}>
-    <Image src={listCover.val} icon={LIST_PIC_ICON[listInfo.id as keyof typeof LIST_PIC_ICON]} />
+    <Image
+      src={listCover.val}
+      icon={LIST_PIC_ICON[listInfo.id as keyof typeof LIST_PIC_ICON]}
+      onerror={() => {
+        if (!retryedLoadPic) {
+          retryedLoadPic = true
+          listCover.refresh()
+        }
+      }}
+    />
   </div>
   <div class="right">
     <span>{listInfo.name}</span>

@@ -28,8 +28,8 @@ export const createExposeList = () => {
     async getListMusics(event, listId) {
       return getListMusics(listId)
     },
-    async getListCover(event, listId) {
-      return (await getListsCover([listId]))[listId]
+    async getListCover(event, listId, isRefresh) {
+      return (await getListsCover([listId], isRefresh))[listId]
     },
     async getMusicExistListIds(event, musicId) {
       return getMusicExistListIds(musicId)
