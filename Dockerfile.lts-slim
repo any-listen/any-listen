@@ -18,9 +18,12 @@ ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV WEB_SERVER_ONLY="true"
 ENV DISABLE_V8_COMPILE_CACHE=1
+ENV pnpm_config_pm_on_fail="ignore"
+ENV COREPACK_ENABLE_PROJECT_SPEC="0"
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
-RUN npm install corepack -g && corepack enable pnpm && pnpm fetch
+# pnpm 12 不提供 linux-arm（armv7）预编译二进制，此文件用于 armv7l，通过 corepack 使用 pnpm 11
+RUN npm install corepack -g && corepack enable pnpm && corepack install -g pnpm@11 && pnpm fetch
 
 COPY . ./
 RUN pnpm i --offline --frozen-lockfile

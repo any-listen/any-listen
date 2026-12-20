@@ -1,4 +1,4 @@
-FROM alpine AS base
+FROM alpine:3.24 AS base
 
 # https://github.com/nodejs/docker-node/issues/1946
 
