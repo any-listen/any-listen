@@ -1,5 +1,9 @@
 <!--- @lang: en-us -->
 
+### Added
+
+- Added Vietnamese translation ([#595](https://github.com/any-listen/any-listen/issues/595), @khac88).
+
 ### Fixed
 
 - Fixed an issue where the song information update time was not updated, which affects data merging in the data sync feature.
@@ -7,6 +11,10 @@
 ---
 
 <!--- @lang: zh-cn -->
+
+### 新增
+
+- 新增越南语翻译（[#595](https://github.com/any-listen/any-listen/issues/595), @khac88）。
 
 ### 修复
 
