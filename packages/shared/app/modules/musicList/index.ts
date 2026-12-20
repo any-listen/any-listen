@@ -67,7 +67,6 @@ export const getListsCover = async (
     emptyCoverListIds.push(id)
   }
   if (emptyCoverListIds.length) {
-    console.log(`Fetching list covers for emptyCoverListIds: ${emptyCoverListIds.join(', ')}, isRefresh: ${isRefresh}`)
     const listMusics = await workers.dbService.getListsFirstMusics(emptyCoverListIds)
     const coverPromises = listMusics.map<Promise<[string, string | null | undefined]>>(async (musics, index) => {
       const listId = emptyCoverListIds[index]
