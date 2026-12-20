@@ -12,11 +12,6 @@ allowBuilds:
   esbuild: false
   svelte-preprocess: false
 
-auditConfig:
-  ignoreCves:
-    - CVE-2025-71330
-    - CVE-2025-71329
-
 # optimisticRepeatInstall: false
 minimumReleaseAge: 480
 minimumReleaseAgeExclude:
@@ -55,10 +50,6 @@ overrides:
 
 patchedDependencies:
   better-sqlite3@13.2.0: patches/better-sqlite3@13.2.0.patch
-peerDependencyRules:
-  allowedVersions:
-    ts-node>@types/node: '24'
-    vite>@types/node: '24'
 
 publicHoistPattern:
   - '*eslint*'

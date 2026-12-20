@@ -1,7 +1,7 @@
 const minor = ['@types/node', 'typescript', 'electron', 'electron-debug']
 const newest = ['oxfmt']
 const patch = []
-const ignore = ['@types/ws', '@swc/html']
+const ignore = ['@types/ws']
 
 const cooldown = '8h'
 

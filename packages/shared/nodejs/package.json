@@ -6,8 +6,8 @@
     "fast-xml-parser": "^5.12.1",
     "iconv-lite": "^0.7.3",
     "jschardet": "^4.1.0",
-    "music-metadata": "^13.3.0",
-    "tar": "^8.1.7",
+    "music-metadata": "^13.6.2",
+    "tar": "^8.1.10",
     "tunnel": "^0.0.6",
     "undici": "^8.14.1"
   },

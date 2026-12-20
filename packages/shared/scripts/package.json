@@ -51,7 +51,7 @@
     "esbuild": "^0.28.2",
     "picocolors": "^1.1.1",
     "spinnies": "github:lyswhut/spinnies#233305c58694aa3b053e3ab9af9049993f918b9d",
-    "tsx": "^4.23.15",
-    "vite": "^8.4.2"
+    "tsx": "^4.23.16",
+    "vite": "^8.4.4"
   }
 }
