@@ -2,7 +2,7 @@
 
 ### Fixed
 
-- Fixed an issue where songs failed to load.
+- Fixed an issue where requests may fail due to duplicate request headers.
 
 ---
 
@@ -10,4 +10,4 @@
 
 ### 修复
 
-- 修复歌曲加载失败的问题。
+- 修复请求可能由于重复的请求头导致请求失败的问题。
