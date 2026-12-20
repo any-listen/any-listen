@@ -101,5 +101,5 @@ export const initProxyServer = async () => {
     dns.setDefaultResultOrder(defaultResultOrder)
   })
   console.log('Proxy server running at', proxyHost)
-  void initProxyServerState(proxyHost, PROXY_SERVER_PATH, appState.cacheDataPath)
+  void initProxyServerState(proxyHost, `${API_PREFIX}${PROXY_SERVER_PATH}`, appState.cacheDataPath)
 }
