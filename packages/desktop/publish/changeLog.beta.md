@@ -2,7 +2,7 @@
 
 ### Fixed
 
-- Fixed an issue where the **Automatic Updates** option was not disabled on systems that do not support automatic updates ([#585](https://github.com/any-listen/any-listen/issues/585)).
+- Fixed an issue where the song information update time was not updated, which affects data merging in the data sync feature.
 
 ---
 
@@ -10,4 +10,4 @@
 
 ### 修复
 
-- 修复在不支持自动更新的系统上，**「自动更新」**选项未被禁用的问题（[#585](https://github.com/any-listen/any-listen/issues/585)）。
+- 修复歌曲信息更新时间未被更新的问题（这影响数据同步功能的数据合并）。

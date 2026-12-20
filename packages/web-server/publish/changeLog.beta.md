@@ -2,11 +2,7 @@
 
 ### Fixed
 
-- Fixed an issue where extension badges disappeared after updating an extension.
-
-### Extension System
-
-- Updated the extension API parameters.
+- Fixed an issue where the song information update time was not updated, which affects data merging in the data sync feature.
 
 ---
 
@@ -14,8 +10,4 @@
 
 ### 修复
 
-- 修复更新扩展后徽章丢失的问题。
-
-### 扩展系统
-
-- 更新扩展 API 参数。
+- 修复歌曲信息更新时间未被更新的问题（这影响数据同步功能的数据合并）。

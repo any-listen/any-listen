@@ -10,6 +10,7 @@
 - Fixed an issue where the rule was not escaped when adding a song to the disliked list ([#563](https://github.com/any-listen/any-listen/issues/563)).
 - Fixed an issue where the command list in the search box dropdown was not updated when switching languages ([#575](https://github.com/any-listen/any-listen/issues/575)).
 - Fixed an issue where the **Automatic Updates** option was not disabled on systems that do not support automatic updates ([#585](https://github.com/any-listen/any-listen/issues/585)).
+- Fixed an issue where the song information update time was not updated, which affects data merging in the data sync feature.
 
 ### Extension System
 
@@ -29,6 +30,7 @@
 - 修复添加不喜欢的歌曲时规则未转义的问题（[#563](https://github.com/any-listen/any-listen/issues/563)）。
 - 修复切换语言时，搜索框下拉命令列表未同步更新的问题（[#575](https://github.com/any-listen/any-listen/issues/575)）。
 - 修复在不支持自动更新的系统上，**「自动更新」**选项未被禁用的问题（[#585](https://github.com/any-listen/any-listen/issues/585)）。
+- 修复歌曲信息更新时间未被更新的问题（这影响数据同步功能的数据合并）。
 
 ### 扩展系统
 

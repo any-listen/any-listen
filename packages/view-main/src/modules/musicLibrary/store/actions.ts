@@ -214,6 +214,10 @@ export const updateUserListPosition = async (id: string, position: number) => {
 }
 
 export const addListMusics = async (id: string, musicInfos: AnyListen.Music.MusicInfo[]) => {
+  for (const music of musicInfos) {
+    music.meta.createTime = Date.now()
+    music.meta.updateTime = music.meta.createTime
+  }
   return addListMusicsFromRemote({ id, musicInfos, addMusicLocationType: settingState.setting['list.addMusicLocationType'] })
 }
 
@@ -238,6 +242,7 @@ export const removeListMusics = async (listId: string, ids: string[]) => {
 }
 
 export const updateListMusic = async (listId: string, musicInfo: AnyListen.Music.MusicInfo) => {
+  musicInfo.meta.updateTime = Date.now()
   return updateListMusicsFromRemote([{ id: listId, musicInfo }]).catch((err: Error) => {
     showNotify(i18n.t('lists__music_update_failed', { err: err.message }))
     throw err
