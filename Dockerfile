@@ -31,6 +31,7 @@ ENV WEB_SERVER_ONLY="true"
 
 ENV PATH="$PNPM_HOME:$PATH"
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
 RUN npm install corepack -g && corepack enable pnpm && pnpm fetch
 
 COPY . ./

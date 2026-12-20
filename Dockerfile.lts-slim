@@ -19,6 +19,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 ENV WEB_SERVER_ONLY="true"
 ENV DISABLE_V8_COMPILE_CACHE=1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
 RUN npm install corepack -g && corepack enable pnpm && pnpm fetch
 
 COPY . ./
