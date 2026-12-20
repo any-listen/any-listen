@@ -20,6 +20,12 @@ ENV WEB_SERVER_ONLY="true"
 ENV DISABLE_V8_COMPILE_CACHE=1
 ENV pnpm_config_pm_on_fail="ignore"
 ENV COREPACK_ENABLE_PROJECT_SPEC="0"
+# pnpm 11 离线安装时缺少 v12 锁文件所需的元数据缓存，信任已冻结的锁文件并跳过供应链校验
+ENV pnpm_config_trust_lockfile="true"
+# pnpm 以 root 运行时默认把生命周期脚本的 TMPDIR 设为包内的 node_modules/.tmp，
+# 带 patch 的虚拟 store 路径包含 "="，会导致 GCC LTO 生成的 makefile 解析失败
+ENV pnpm_config_unsafe_perm="true"
+ENV TMPDIR="/tmp"
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 # pnpm 12 不提供 linux-arm（armv7）预编译二进制，此文件用于 armv7l，通过 corepack 使用 pnpm 11

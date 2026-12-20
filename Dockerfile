@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS base
+FROM alpine AS base
 
 # https://github.com/nodejs/docker-node/issues/1946
 
@@ -28,6 +28,10 @@ RUN apk add --update --no-cache \
 
 ENV PNPM_HOME="/pnpm"
 ENV WEB_SERVER_ONLY="true"
+# pnpm 以 root 运行时默认把生命周期脚本的 TMPDIR 设为包内的 node_modules/.tmp，
+# 带 patch 的虚拟 store 路径包含 "="，会导致 GCC LTO 生成的 makefile 解析失败
+ENV PNPM_CONFIG_UNSAFE_PERM="true"
+ENV TMPDIR="/tmp"
 
 ENV PATH="$PNPM_HOME:$PATH"
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
