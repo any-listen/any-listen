@@ -206,13 +206,14 @@ const buildRequestBody = (options: Options) => {
     contentType = CONTENT_TYPE.text
     body = options.text
   }
-  const headers = options.headers ?? {}
-  if (headers['Content-Type']) {
-    contentType = headers['Content-Type'] as string
+  const headers: NonNullable<Options['headers']> = { ...defaultOptions.headers }
+  for (let [key, value] of Object.entries(options.headers ?? {})) {
+    key = key.toLowerCase()
+    if (key == 'content-type') contentType = Array.isArray(value) ? value.join(', ') : value
+    else headers[key] = Array.isArray(value) ? value.join(', ') : value
   }
-  const finalHeaders: NonNullable<Options['headers']> = { ...defaultOptions.headers, ...headers }
-  if (contentType) finalHeaders['Content-Type'] = contentType
-  return [finalHeaders, body] as const
+  if (contentType) headers['content-type'] = contentType
+  return [headers, body] as const
 }
 
 const buildRequestDispatcher = (options: Options) => {
@@ -244,6 +245,7 @@ export const request = async <T = unknown>(url: string, options: Options = {}): 
   const method = options.method?.toUpperCase() ?? 'GET'
   const timeout = options.timeout ?? defaultOptions.timeout
   const [headers, body] = buildRequestBody(options)
+  // console.log(url, headers)
   // console.log(url, {
   //   method,
   //   bodyTimeout: timeout,

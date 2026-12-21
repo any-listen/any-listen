@@ -167,13 +167,14 @@ const buildRequestBody = (options: Options) => {
     contentType = CONTENT_TYPE.text
     body = options.text
   }
-  const headers = options.headers ?? {}
-  if (headers['Content-Type']) {
-    contentType = headers['Content-Type'] as string
+  const headers: NonNullable<Options['headers']> = { ...defaultOptions.headers }
+  for (let [key, value] of Object.entries(options.headers ?? {})) {
+    key = key.toLowerCase()
+    if (key == 'content-type') contentType = Array.isArray(value) ? value.join(', ') : value
+    else headers[key] = Array.isArray(value) ? value.join(', ') : value
   }
-  const finalHeaders: NonNullable<Options['headers']> = { ...defaultOptions.headers, ...headers }
-  if (contentType) finalHeaders['Content-Type'] = contentType
-  return [finalHeaders, body] as const
+  if (contentType) headers['content-type'] = contentType
+  return [headers, body] as const
 }
 
 const buildRequestDispatcher = (options: Options) => {
@@ -225,7 +226,7 @@ export const request = async <T = unknown>(url: string, options: Options = {}): 
     }
     // console.log(response)
     let body = (await response.body.text()) as T
-    if (!headers['Content-Type'] || headers['Content-Type'].includes(CONTENT_TYPE.json)) {
+    if (!headers['content-type'] || headers['content-type'].includes(CONTENT_TYPE.json)) {
       try {
         body = JSON.parse(body as string) as T
       } catch {}
