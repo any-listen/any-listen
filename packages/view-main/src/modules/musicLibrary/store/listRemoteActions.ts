@@ -192,14 +192,17 @@ export const registerListAction = () => {
   return listActionEvent.on((action): void => {
     // console.log('receive list action', action.action, action)
     switch (action.action) {
-      case 'list_data_overwrite':
+      case 'list_data_overwrite': {
         list_data_overwrite(action.data)
-        musicLibraryEvent.anyListChanged([
+        const ids = [
           action.data.defaultList.id,
           action.data.loveList.id,
           ...action.data.userList.map((i) => i.id),
-        ] satisfies string[])
+        ] satisfies string[]
+        musicLibraryEvent.anyListChanged(ids)
+        musicLibraryEvent.anyListMusicChanged(ids)
         break
+      }
       case 'list_create':
         list_create(action.data)
         break
