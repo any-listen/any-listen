@@ -5,6 +5,10 @@
 - Added an official maintenance badge to the extension interface ([#358](https://github.com/any-listen/any-listen/issues/358)).
 - Added Vietnamese translation ([#595](https://github.com/any-listen/any-listen/issues/595), @khac88).
 
+### Improved
+
+- Improved the song matching mechanism.
+
 ### Fixed
 
 - Fixed an issue where the artist name was empty when parsing local files ([#569](https://github.com/any-listen/any-listen/issues/569)).
@@ -24,6 +28,10 @@
 
 - 在扩展界面添加官方维护徽章标识（[#358](https://github.com/any-listen/any-listen/issues/358)）。
 - 新增越南语翻译（[#595](https://github.com/any-listen/any-listen/issues/595), @khac88）。
+
+### 优化
+
+- 优化歌曲匹配机制。
 
 ### 修复
 
