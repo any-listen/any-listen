@@ -303,7 +303,7 @@ export const listProviderActions: AnyListen.IPCExtension.ListProviderAction = {
     const url = musicInfo.meta.url
     if (!url || typeof url !== 'string' || !musicInfo.meta.path || typeof musicInfo.meta.path !== 'string') return musicInfo
     const options = await getWebDAVOptionsByMusicInfo(musicInfo)
-    const meta = await parseMusicMetadata(options, options.path, (musicInfo.meta.size as number) || 0)
+    const meta = await parseMusicMetadata(options, options.path)
     if (!meta) return { ...musicInfo, meta: { ...musicInfo.meta, unparsed: false } }
     return {
       ...musicInfo,
