@@ -65,12 +65,10 @@ export interface FileMetadata {
 }
 
 /**
- * 解析音频文件的元数据
+ * 构建音频文件的元数据
  */
-export const parseBufferMetadata = async (buffer: Buffer, mimeType: string, ext: string) => {
-  const { parseBuffer, selectCover } = await import('music-metadata/node')
-  const metadata = await parseBuffer(buffer, mimeType, { skipPostHeaders: true, duration: false })
-  // console.log(metadata)
+export const buildMetadata = async (metadata: IAudioMetadata) => {
+  const { selectCover } = await import('music-metadata/node')
   let name = (metadata.common.title || '').trim()
   const isLikelyNameGarbage = isLikelyGarbage(name)
   if (isLikelyNameGarbage) name = ''
@@ -91,6 +89,7 @@ export const parseBufferMetadata = async (buffer: Buffer, mimeType: string, ext:
     lyric: getMetadataLyric(metadata),
   }
 }
+export type ParsedMetadata = Awaited<ReturnType<typeof buildMetadata>>
 
 export const parseFileMetadata = async (path: string): Promise<FileMetadata | null> => {
   if (!(await checkFile(path))) return null

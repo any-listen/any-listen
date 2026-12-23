@@ -85,7 +85,7 @@ const fixPath = (path?: string): string => {
   return path
 }
 
-type RequestOptions = Omit<Options, 'method'> & { path?: string; needHeader?: boolean }
+type RequestOptions = Omit<Options, 'method'> & { path?: string; needHeader?: boolean; needResponse?: boolean }
 
 export class WebDAVClient {
   private readonly options: WebDAVClientOptions
@@ -144,7 +144,10 @@ export class WebDAVClient {
     return path ? `${this.baseUrl}${path}` : this.baseUrl
   }
 
-  private async request<T = unknown>(method: Options['method'], { path, needHeader, ...options }: RequestOptions = {}) {
+  private async request<T = unknown>(
+    method: Options['method'],
+    { path, needHeader, needResponse, ...options }: RequestOptions = {}
+  ) {
     const headers = options.headers || {}
     if (this.authHeader) headers.Authorization = this.authHeader
     const url = this.getFullUrl(fixPath(path))
@@ -181,6 +184,7 @@ export class WebDAVClient {
     this.options.onDebugLog?.(
       `request: [${method} ${url} ${res.statusCode} ${contentType}] [${JSON.stringify(res.headers)}] ${options.needRaw ? res.raw.byteLength : res.body}`
     )
+    if (needResponse) return res as T
     return (options.needRaw ? res.raw : res.body) as T
   }
 
@@ -290,14 +294,14 @@ export class WebDAVClient {
   //   return res
   // }
 
-  async getPartial(path: string, start: number | null, end?: number | null) {
-    this.options.onDebugLog?.(`getPartial: [${path}] [${start || ''}-${end || ''}]`)
-    const res = await this.request<Uint8Array>('GET', {
+  async getPartial(path: string, start: number, end: number) {
+    this.options.onDebugLog?.(`getPartial: [${path}] [${start}-${end}]`)
+    return this.request<Response<string>>('GET', {
       needRaw: true,
+      needResponse: true,
       path,
-      headers: { Range: `bytes=${start || '0'}-${end || ''}` },
+      headers: { Range: `bytes=${start}-${end}` },
     })
-    return Buffer.from(res)
   }
 
   // async lock(path: string, lockToken?: string) {
