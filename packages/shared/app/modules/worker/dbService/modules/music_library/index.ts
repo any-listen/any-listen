@@ -752,6 +752,15 @@ export const getListInfos = (ids: string[]): Array<AnyListen.List.MyListInfo | u
   return ids.map((id) => getAllListInfo().find((l) => l.id == id))
 }
 
+export const updateListSyncTime = (listId: string, time: number) => {
+  const targetLists = getListInfos([listId])
+  const targetList = targetLists[0] as AnyListen.List.LocalListInfo | undefined
+  if (!targetList) throw new Error('list not found')
+  targetList.meta.syncTime = time
+  updateUserLists([targetList])
+  return targetList
+}
+
 export const getListsFirstMusics = (ids: string[]) => {
   return ids.map((id) => {
     const list = getListMusics(id)
