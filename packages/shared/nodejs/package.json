@@ -2,6 +2,7 @@
   "name": "@shared/nodejs",
   "dependencies": {
     "@any-listen/common": "workspace:@shared/common@*",
+    "@tokenizer/range": "^1.0.1",
     "chokidar": "^6.0.1",
     "fast-xml-parser": "^5.12.1",
     "iconv-lite": "^0.7.3",

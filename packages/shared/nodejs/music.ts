@@ -5,7 +5,8 @@ import { basename, checkFile, extname, getFileStats } from './index'
 import { getMetadataLyric, parseFileMetadata, type FileMetadata } from './music-metadata'
 import { buildStrmFileMetadata, getStrmFileLyric, getStrmFilePic } from './strm'
 
-export { parseBufferMetadata, isMusicFile } from './music-metadata'
+export { isMusicFile } from './music-metadata'
+export { createRemoteMetadataParser } from './remote-metadata'
 
 export const buildFileMetadata = async (path: string, parseMetadata = true): Promise<FileMetadata | null> => {
   if (path.endsWith('.strm')) return buildStrmFileMetadata(path, parseMetadata)
