@@ -98,26 +98,10 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
       promise.reject("E_APP_ACTIVITY", "No active Activity")
       return
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !appContext.packageManager.canRequestPackageInstalls()) {
-      synchronized(installLock) {
-        if (pendingInstall != null) {
-          promise.reject("E_INSTALL_APK", "Another APK installation request is active")
-          return
-        }
-        pendingInstall = apk to promise
-      }
-      activity.runOnUiThread {
-        try {
-          val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${appContext.packageName}"))
-          activity.startActivityForResult(intent, REQUEST_INSTALL_PERMISSION)
-        } catch (error: Exception) {
-          synchronized(installLock) { pendingInstall = null }
-          promise.reject("E_INSTALL_APK", error.message ?: "Unable to open install permission settings", error)
-        }
-      }
-      return
+    // Try to install directly first; only request the unknown-apps permission if launching the installer fails.
+    launchInstaller(activity, apk, promise) {
+      requestInstallPermission(activity, apk, promise)
     }
-    launchInstaller(apk, promise)
   }
 
   override fun screenkeepAwake(keepAwake: Boolean, promise: Promise) {
@@ -258,7 +242,8 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
     if (requestCode != REQUEST_INSTALL_PERMISSION) return
     val request = synchronized(installLock) { pendingInstall.also { pendingInstall = null } } ?: return
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && appContext.packageManager.canRequestPackageInstalls()) {
-      launchInstaller(request.first, request.second)
+      val currentActivity = appContext.currentActivity ?: activity
+      launchInstaller(currentActivity, request.first, request.second, null)
     } else {
       request.second.reject("E_INSTALL_PERMISSION", "Permission to install unknown apps was not granted")
     }
@@ -347,12 +332,26 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
     }
   }
 
-  private fun launchInstaller(apk: File, promise: Promise) {
-    val activity = appContext.currentActivity
-    if (activity == null) {
-      promise.reject("E_APP_ACTIVITY", "No active Activity")
-      return
+  private fun requestInstallPermission(activity: Activity, apk: File, promise: Promise) {
+    synchronized(installLock) {
+      if (pendingInstall != null) {
+        promise.reject("E_INSTALL_APK", "Another APK installation request is active")
+        return
+      }
+      pendingInstall = apk to promise
     }
+    activity.runOnUiThread {
+      try {
+        val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${appContext.packageName}"))
+        activity.startActivityForResult(intent, REQUEST_INSTALL_PERMISSION)
+      } catch (error: Exception) {
+        synchronized(installLock) { pendingInstall = null }
+        promise.reject("E_INSTALL_APK", error.message ?: "Unable to open install permission settings", error)
+      }
+    }
+  }
+
+  private fun launchInstaller(activity: Activity, apk: File, promise: Promise, onFailure: (() -> Unit)?) {
     activity.runOnUiThread {
       try {
         val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.provider", apk)
@@ -363,7 +362,11 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
         activity.startActivity(intent)
         promise.resolve(null)
       } catch (error: Exception) {
-        promise.reject("E_INSTALL_APK", error.message ?: "Unable to launch package installer", error)
+        if (onFailure != null) {
+          onFailure()
+        } else {
+          promise.reject("E_INSTALL_APK", error.message ?: "Unable to launch package installer", error)
+        }
       }
     }
   }
