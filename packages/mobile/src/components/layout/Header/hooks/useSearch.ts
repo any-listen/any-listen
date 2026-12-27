@@ -186,6 +186,8 @@ export const useSearch = (onSearchSubmit?: (keyword: string) => void) => {
         void setLastUsedCommand(id).then(resetCommandList)
         return
       }
+      currentTextRef.current = id
+      setText(id)
       onSearchSubmitRef.current?.(id)
     },
     [isOnlineResourceAvailable, resetCommandList]
