@@ -29,11 +29,12 @@ body:
     id: check-app-type
     attributes:
       label: App type
-      description: Which edition of Any Listen is this feature request for?
+      description: Which edition of Any Listen is this feature request for? Multiple selections allowed.
+      multiple: true
       options:
         - Desktop
+        - Mobile
         - Web server
-        - Both (Desktop & Web server)
     validations:
       required: true
 
