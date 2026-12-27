@@ -4,8 +4,9 @@ import { getLatestVersion } from '@any-listen/common/tools'
 import { appEvent } from '@/app/event'
 import { appState } from '@/app/state'
 
+import { eachMirror } from './mirrorReuqest'
 import { getSupportedAbis, installApk } from './nativeModules/app'
-import { Dirs, rename } from './nativeModules/fileSystem'
+import { basename, Dirs, rename, unlink } from './nativeModules/fileSystem'
 import { simpleDownload } from './nativeModules/utils'
 import { decodeString } from './nativeModules/utils/decodeString'
 import { request } from './request'
@@ -194,25 +195,33 @@ class Downloader {
     const url = `https://github.com/${name}/${pkgName}/releases/download/v${version}/${name}-v${version}-${abi}.apk`
     const tempPath = `${Dirs.CacheDir}/${name}.${abi}.apk.tmp`
 
-    this.abortController = new AbortController()
-    void simpleDownload(url, tempPath, {
-      progressInterval: 500,
-      connectionTimeout: 30000,
-      readTimeout: 30000,
-      onProgress: (progress) => {
-        this.update.emit('download_progress', {
-          total: progress.total,
-          transferred: progress.downloaded,
-          percent: progress.percent,
-          bytesPerSecond: progress.bytesPerSecond,
-          delta: 0,
-        })
-      },
-      signal: this.abortController.signal,
+    const abortController = new AbortController()
+    this.abortController = abortController
+    const { signal } = abortController
+    void eachMirror(null, url, url, async (url: string) => {
+      if (signal.aborted) throw new Error('request stopped')
+      await simpleDownload(url, tempPath, {
+        progressInterval: 500,
+        connectionTimeout: 30000,
+        readTimeout: 30000,
+        onProgress: (progress) => {
+          this.update.emit('download_progress', {
+            total: progress.total,
+            transferred: progress.downloaded,
+            percent: progress.percent,
+            bytesPerSecond: progress.bytesPerSecond,
+            delta: 0,
+          })
+        },
+        signal,
+      }).catch(async (err) => {
+        await unlink(tempPath).catch(() => {})
+        throw err
+      })
     })
       .then(async () => {
         const finalPath = tempPath.replace(/\.tmp$/, '')
-        await rename(tempPath, finalPath)
+        await rename(tempPath, basename(finalPath))
         this.apkSavePath = finalPath
         this.update.emit('update_downloaded')
       })
