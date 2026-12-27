@@ -81,7 +81,7 @@ const ghProxy = {
     const host = this.hosts[idx + 1]
     if (!host) return null
     let oldHost = this.hosts[idx] ?? ''
-    return `${host}/${url.replace(oldHost, '')}`
+    return `${host}/${url.replace(`${oldHost}/`, '')}`
   },
 }
 // export const getGhProxy = () => {

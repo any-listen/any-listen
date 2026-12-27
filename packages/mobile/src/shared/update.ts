@@ -198,6 +198,7 @@ class Downloader {
     const abortController = new AbortController()
     this.abortController = abortController
     const { signal } = abortController
+    this.update.emit('download_progress', { percent: 0, bytesPerSecond: 0, total: 0, transferred: 0, delta: 0 })
     void eachMirror(null, url, url, async (url: string) => {
       if (signal.aborted) throw new Error('request stopped')
       await simpleDownload(url, tempPath, {

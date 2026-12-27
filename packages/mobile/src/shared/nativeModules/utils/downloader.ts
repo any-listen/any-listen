@@ -63,7 +63,7 @@ new NativeEventEmitter().addListener('UtilsDownloader', (...args: readonly unkno
       const downloaded = Number(event.downloaded)
       const total = Number(event.total)
       task.onProgress?.({
-        percent: total > 0 ? downloaded / total : 0,
+        percent: total > 0 ? (downloaded / total) * 100 : 0,
         bytesPerSecond: Number(event.bytesPerSecond),
         downloaded,
         total,

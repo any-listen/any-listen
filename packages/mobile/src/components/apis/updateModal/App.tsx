@@ -307,17 +307,6 @@ const UpdateModal = memo(({ onClose }: UpdateModalProps) => {
         <Text size={13} colorKey="--color-primary-font" style={styles.footerText}>
           {t('update_modal.downloaded_desc_1')}
         </Text>
-        <Text size={13} colorKey="--color-primary-font" style={styles.footerText}>
-          {t('update_modal.downloaded_desc_2_1')}
-          <Text size={13} colorKey="--color-primary-font" style={styles.strong}>
-            {t('update_modal.downloaded_desc_2_2')}
-          </Text>
-          {t('update_modal.downloaded_desc_2_3')}
-          <Text size={13} colorKey="--color-primary-font" style={styles.strong}>
-            {t('update_modal.downloaded_desc_2_4')}
-          </Text>
-          {t('update_modal.downloaded_desc_2_5')}
-        </Text>
         <View style={styles.buttonRow}>
           <Button style={styles.button} onPress={handleRestart}>
             {t('update_modal.downloaded_restart_btn')}
