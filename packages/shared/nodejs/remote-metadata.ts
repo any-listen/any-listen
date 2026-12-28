@@ -17,7 +17,7 @@ type RangeResponse = Omit<Response<unknown>, 'body'>
  */
 type GetRange = (start: number, end: number) => Promise<RangeResponse>
 
-export type RemoteMetadata = ParsedMetadata & {
+export interface RemoteMetadata extends ParsedMetadata {
   ext: string
   /** File size in bytes */
   size: number
@@ -94,7 +94,7 @@ const parseMetadata = async (url: string, getRange: GetRange): Promise<RemoteMet
  * 创建远程音频文件的元数据解析器，仅请求解析所需的字节
  */
 export const createRemoteMetadataParser = () => {
-  const cache = createCache<RemoteMetadata>({ max: 80, ttl: 60 * 1000, updateAgeOnGet: true })
+  const cache = createCache<RemoteMetadata>({ max: 60, ttl: 60 * 1000, updateAgeOnGet: true })
   const promises = new Map<string, Promise<RemoteMetadata | null>>()
 
   return async (url: string, getRange: GetRange): Promise<RemoteMetadata | null> => {
