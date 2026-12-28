@@ -18,7 +18,7 @@
     "pack:android:debug": "cd android && gradlew.bat assembleDebug",
     "pack": "npm run pack:android",
     "pack:android": "cd android && gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a",
-    "install:deps": "cd modules/react-native-music-metadata && yarn install --immutable && yarn prepare && cd ../react-native-player && yarn install --immutable && yarn prepare && cd ../react-native-quickjs && yarn install --immutable && yarn prepare",
+    "install:deps": "node build-config/install-deps.mjs",
     "clear": "cd android && gradlew.bat clean",
     "clear:full": "git clean -fdx -- packages/mobile -e keystore.properties -e packages/mobile/android/app/*.keystore"
   },
