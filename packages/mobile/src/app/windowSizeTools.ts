@@ -1,0 +1,70 @@
+import { Dimensions, StatusBar } from 'react-native'
+
+import { getWindowSize as getWindowSizeRaw, onWindowSizeChange } from '@/shared/nativeModules/app'
+// import { log } from './log'
+
+export type SizeHandler = (size: { width: number; height: number }) => void
+export const getWindowSize = () => {
+  const size = getWindowSizeRaw()
+  size.width /= size.scale
+  size.height /= size.scale
+  return size
+}
+
+export const windowSizeTools = {
+  size: {
+    width: 0,
+    height: 0,
+  },
+  listeners: [] as SizeHandler[],
+  getSize() {
+    return this.size
+  },
+  onSizeChanged(handler: SizeHandler) {
+    this.listeners.push(handler)
+
+    return () => {
+      this.listeners.splice(this.listeners.indexOf(handler), 1)
+    }
+  },
+  updateSize() {
+    const size = getWindowSize()
+    if (size.width) {
+      this.size = size
+    } else {
+      const window = Dimensions.get('window')
+      // log.info('Dimensions window size', window)
+      this.size = {
+        width: Math.round(window.width),
+        height: Math.round(window.height) + (StatusBar.currentHeight ?? 0),
+      }
+    }
+  },
+  init() {
+    // Dimensions.addEventListener('change', () => {
+    //   void getWindowSize().then((size) => {
+    //     if (!size.width) return
+    //     const scale = Dimensions.get('screen').scale
+    //     size.width = Math.round(size.width / scale)
+    //     size.height = Math.round(size.height / scale) + (StatusBar.currentHeight ?? 0)
+    //     this.size = size
+    //     for (const handler of this.listeners) handler(size)
+    //   })
+    // })
+    onWindowSizeChange((newSize) => {
+      const size = getWindowSize()
+      this.size = size
+      for (const handler of this.listeners) handler(size)
+    })
+    this.updateSize()
+    // console.log('init windowSizeTools')
+    return this.size
+  },
+  setWindowSize(width: number, height: number) {
+    this.size = {
+      width: Math.round(width),
+      height: Math.round(height),
+    }
+    for (const handler of this.listeners) handler(this.size)
+  },
+}

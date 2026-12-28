@@ -464,9 +464,9 @@ export const getNextPlayMusicInfo = async (): Promise<AnyListen.Player.PlayMusic
       let index = playLaterList.findIndex((m) => m.itemId == playerState.playMusicInfo!.itemId)
       if (index < 0) {
         console.warn("Can't find a target musicInfo")
-        index = 0
+        if (playLaterList.length) index = 0
       } else if (++index >= playLaterList.length) index = 0
-      return playLaterList[index]
+      if (index > -1) return playLaterList[index]
     }
   } else if (playLaterList.length) {
     return playLaterList[0]
@@ -519,8 +519,12 @@ export const getNextPlayMusicInfo = async (): Promise<AnyListen.Player.PlayMusic
   if (playerState.playInfo.lastTrackId) {
     nextIndex = playList.findIndex((m) => m.musicInfo.id == playerState.playInfo.lastTrackId)
     if (nextIndex < 0) {
-      // playInfo.index points at the full list (with play later & disliked entries), the list here is filtered
-      nextIndex = playList.findIndex((m) => m.itemId == playerState.playMusicInfo?.itemId)
+      const itemId = playerState.playList[playerState.playInfo.index]?.itemId
+      if (itemId) {
+        nextIndex = playList.findIndex((m) => m.itemId == itemId)
+      } else {
+        nextIndex = playerState.playMusicInfo?.playLater ? 0 : playList.length - 1
+      }
       if (togglePlayMethod == 'listLoop' || togglePlayMethod == 'list') nextIndex -= 1
     }
   } else nextIndex = -1
@@ -570,10 +574,12 @@ export const skipNext = async (isAutoSktp = false): Promise<void> => {
       let index = playLaterList.findIndex((m) => m.itemId == playerState.playMusicInfo!.itemId)
       if (index < 0) {
         console.warn("Can't find a target musicInfo")
-        index = 0
+        if (playLaterList.length) index = 0
       } else if (++index >= playLaterList.length) index = 0
-      handlePlayMusicInfo(playLaterList[index])
-      return
+      if (index > -1) {
+        handlePlayMusicInfo(playLaterList[index])
+        return
+      }
     }
   } else if (playLaterList.length) {
     handlePlayMusicInfo(playLaterList[0])
@@ -640,8 +646,12 @@ export const skipNext = async (isAutoSktp = false): Promise<void> => {
   if (playerState.playInfo.lastTrackId) {
     nextIndex = playList.findIndex((m) => m.musicInfo.id == playerState.playInfo.lastTrackId)
     if (nextIndex < 0) {
-      // playInfo.index points at the full list (with play later & disliked entries), the list here is filtered
-      nextIndex = playList.findIndex((m) => m.itemId == playerState.playMusicInfo?.itemId)
+      const itemId = playerState.playList[playerState.playInfo.index]?.itemId
+      if (itemId) {
+        nextIndex = playList.findIndex((m) => m.itemId == itemId)
+      } else {
+        nextIndex = playerState.playMusicInfo?.playLater ? 0 : playList.length - 1
+      }
       if (togglePlayMethod == 'listLoop' || togglePlayMethod == 'list') nextIndex -= 1
     }
   } else nextIndex = -1
@@ -682,10 +692,12 @@ export const skipPrev = async (isAutoSktp = false): Promise<void> => {
       let index = playLaterList.findIndex((m) => m.itemId == playerState.playMusicInfo!.itemId)
       if (index < 0) {
         console.warn("Can't find a target musicInfo")
-        index = 0
+        if (playLaterList.length) index = 0
       } else if (--index < 0) index = playLaterList.length - 1
-      handlePlayMusicInfo(playLaterList[index])
-      return
+      if (index > -1) {
+        handlePlayMusicInfo(playLaterList[index])
+        return
+      }
     }
   } else if (playLaterList.length) {
     handlePlayMusicInfo(playLaterList[0])

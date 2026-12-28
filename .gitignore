@@ -66,6 +66,8 @@ build
 
 dist
 
+packages/mobile/android/app/src/main/assets/script/extension-preload.js
+
 publish/assets
 
 publish/utils/githubToken.js

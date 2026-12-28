@@ -1,21 +1,13 @@
 <!--- @lang: en-us -->
 
-### Improved
-
-- Improved the song matching mechanism.
-
 ### Fixed
 
-- Fixed an issue where requests may fail due to duplicate request headers.
+- Fixed an issue where removing the currently playing song from the playlist did not automatically skip to the next song in non-shuffle playback mode.
 
 ---
 
 <!--- @lang: zh-cn -->
 
-### 优化
-
-- 优化歌曲匹配机制。
-
 ### 修复
 
-- 修复请求可能由于重复的请求头导致请求失败的问题。
+- 修复非随机播放模式下移除播放列表内正在播放的歌曲时未自动切歌的问题。

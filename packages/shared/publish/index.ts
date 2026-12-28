@@ -3,10 +3,10 @@ import { parseArgs, styleText } from 'node:util'
 
 import { updateVersionFile } from './utils/updateChangeLog.ts'
 
-type PublishType = 'web-server' | 'desktop'
+type PublishType = 'web-server' | 'desktop' | 'mobile'
 
 // 未指定 type 时同时处理这两个包
-const ALL_TYPES: readonly PublishType[] = ['desktop', 'web-server']
+const ALL_TYPES: readonly PublishType[] = ['desktop', 'web-server', 'mobile']
 
 const run = async () => {
   const { values } = parseArgs({
@@ -17,8 +17,8 @@ const run = async () => {
     },
   })
 
-  if (values.type != null && values.type !== 'web-server' && values.type !== 'desktop') {
-    throw new Error('type 必须是 web-server 或 desktop')
+  if (values.type != null && values.type !== 'web-server' && values.type !== 'desktop' && values.type !== 'mobile') {
+    throw new Error('type 必须是 web-server 或 desktop 或 mobile')
   }
   const types: readonly PublishType[] = values.type ? [values.type] : ALL_TYPES
 
@@ -38,6 +38,6 @@ const run = async () => {
 }
 
 void run().catch((err: Error) => {
-  console.error(styleText('red', err.message))
+  console.error(err)
   process.exit(1)
 })

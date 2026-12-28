@@ -142,11 +142,18 @@ export const runBuildWorker = async (taskName: TaskName, onUpdated: () => void) 
       env: process.env,
     })
     const subChannel = new MessageChannel()
+    const isProduction = process.env.NODE_ENV === 'production'
     const result = {
       status: false,
       reload() {
         worker.postMessage('reload')
       },
+    }
+    // 生产构建是一次性的，完成后需要释放 worker 与端口，否则事件循环不会退出
+    const cleanup = () => {
+      if (!isProduction) return
+      subChannel.port2.close()
+      void worker.terminate()
     }
     worker.postMessage({ port: subChannel.port1, taskName, target: process.env.MODE }, [subChannel.port1])
     subChannel.port2.on('message', ({ status }: { status: BuildSuatus }) => {
@@ -157,10 +164,12 @@ export const runBuildWorker = async (taskName: TaskName, onUpdated: () => void) 
           break
         case 'success':
           result.status = true
+          cleanup()
           resolve(result)
           break
         case 'error':
           result.status = false
+          cleanup()
           resolve(result)
           break
       }

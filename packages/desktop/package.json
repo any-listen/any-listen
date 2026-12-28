@@ -1,6 +1,6 @@
 {
   "name": "desktop",
-  "version": "0.11.0-beta.5",
+  "version": "0.11.0-beta.6",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/any-listen/any-listen-desktop.git"
@@ -53,8 +53,8 @@
     "electron": "^43.10.1",
     "electron-builder": "26.18.0",
     "electron-debug": "^4.1.0",
-    "electron-to-chromium": "^1.5.513",
-    "tar": "^8.1.10",
-    "vite": "^8.4.4"
+    "electron-to-chromium": "^1.5.515",
+    "tar": "^8.2.1",
+    "vite": "^8.4.6"
   }
 }

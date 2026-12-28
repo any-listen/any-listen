@@ -9,7 +9,7 @@ import { logs } from '../logs'
 import { workers } from '../worker'
 import { proxyCallback } from '../worker/utils'
 import { musicListEvent } from './event'
-import { sendMusicListAction } from './index'
+import { sendMusicListAction, updateSyncTime } from './index'
 
 export const verifyLocalListCreate = async (info: AnyListen.List.LocalListInfo) => {
   await checkPathWithError(info.meta.path, true)
@@ -284,21 +284,7 @@ const syncList = async (list: AnyListen.List.LocalListInfo) => {
       updated ||= true
     }
     if (updated) {
-      void sendMusicListAction({
-        action: 'list_update',
-        data: {
-          lists: [
-            {
-              ...list,
-              meta: {
-                ...list.meta,
-                syncTime: Date.now(),
-              },
-            },
-          ],
-          sync: true,
-        },
-      })
+      void updateSyncTime(list.id, Date.now())
     }
   }, 1000)
   const onFileProxy = proxyCallback((action: FileAction, path: string, ctimeMs?: number, mtimeMs?: number, size?: number) => {
@@ -328,21 +314,7 @@ const syncList = async (list: AnyListen.List.LocalListInfo) => {
       if (idx !== -1) addFiles.splice(idx, 1)
     }
     await handleReadyWatcher(list.id, addFiles, list.meta.lazzyParseMeta !== true)
-    void sendMusicListAction({
-      action: 'list_update',
-      data: {
-        lists: [
-          {
-            ...list,
-            meta: {
-              ...list.meta,
-              syncTime: Date.now(),
-            },
-          },
-        ],
-        sync: true,
-      },
-    })
+    void updateSyncTime(list.id, Date.now())
     ready = true
     // console.log(`Local list watcher ready: ${list.name} (${list.id})`)
     promiseFuncs[0]()

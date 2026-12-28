@@ -5,11 +5,11 @@
     "@eslint/js": "^10.0.1",
     "@tsconfig/node24": "^24.0.6",
     "@tsconfig/recommended": "^1.0.14",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "eslint": "^10.17.0",
     "eslint-config-love": "^158.0.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "typescript": "^6.0.3"
   }
 }

@@ -18,6 +18,7 @@ const root = path.join(import.meta.dirname, '../../../')
 const packages = [
   '.',
   'packages/desktop',
+  'packages/mobile',
   'packages/view-main',
   'packages/view-lyric',
   'packages/web-server',

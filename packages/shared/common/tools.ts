@@ -113,7 +113,7 @@ export const buildSourceLabel = (musicinfo: AnyListen.Music.MusicInfo): string[]
   if (!label && (musicinfo.meta.ext || musicinfo.meta.bitrateLabel)) {
     label = getFileLabel(musicinfo.meta.ext, musicinfo.meta.bitrateLabel)
   }
-  return [musicinfo.meta.source.toLowerCase(), label ?? ''].filter((s) => s)
+  return [musicinfo.meta.source.toUpperCase(), label ?? ''].filter((s) => s)
 }
 
 export const logFormat = (log: AnyListen.LogInfo | AnyListen.Extension.LogInfo) => {

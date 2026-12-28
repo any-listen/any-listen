@@ -5,7 +5,7 @@ import typescriptParser from '@typescript-eslint/parser'
 import love from 'eslint-config-love'
 import globals from 'globals'
 
-export { typescriptParser }
+export { typescriptParser, globals as globalsPkg }
 export const baseRule = {
   // 'no-new': 'off',
   // camelcase: 'off',

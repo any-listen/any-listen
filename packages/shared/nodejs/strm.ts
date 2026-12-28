@@ -5,8 +5,10 @@ import type { FileMetadata } from './music-metadata'
 import { createRemoteMetadataParser } from './remote-metadata'
 import { request } from './request'
 
-const parseRemoteMetadata = createRemoteMetadataParser()
+let parseRemoteMetadata: ReturnType<typeof createRemoteMetadataParser>
 const parseUrlMetadata = async (url: string) => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  parseRemoteMetadata ||= createRemoteMetadataParser()
   return parseRemoteMetadata(url, async (start, end) =>
     request(url, { needRaw: true, headers: { Range: `bytes=${start}-${end}` } })
   )

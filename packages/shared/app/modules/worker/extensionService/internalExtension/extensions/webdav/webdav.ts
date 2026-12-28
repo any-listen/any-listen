@@ -91,8 +91,10 @@ export const testDir = async (options: WebDAVClientOptions) => {
   })
 }
 
-const parseRemoteMetadata = createRemoteMetadataParser()
+let parseRemoteMetadata: ReturnType<typeof createRemoteMetadataParser>
 const parseFileMetadata = async (webDAVClient: WebDAVClient, path: string) => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  parseRemoteMetadata ||= createRemoteMetadataParser()
   const [url] = webDAVClient.getRequestOptions(path)
   return parseRemoteMetadata(url, async (start, end) => webDAVClient.getPartial(path, start, end))
 }

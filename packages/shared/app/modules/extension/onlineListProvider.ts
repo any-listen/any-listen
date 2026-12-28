@@ -1,7 +1,7 @@
 import { throttle } from '@any-listen/common/utils'
 
 import { winMainReadyEvent } from '../../common/event'
-import { musicListEvent, sendMusicListAction } from '../../modules/musicList'
+import { musicListEvent, sendMusicListAction, updateSyncTime } from '../../modules/musicList'
 import { logs } from '../logs'
 import { songlistDetailAll, topSongsDetailAll } from '../resources'
 import { workers } from '../worker'
@@ -51,21 +51,7 @@ export const syncList = async (list: AnyListen.List.OnlineListInfo) => {
         musicInfos: newList,
       },
     })
-    await sendMusicListAction({
-      action: 'list_update',
-      data: {
-        lists: [
-          {
-            ...list,
-            meta: {
-              ...list.meta,
-              syncTime: Date.now(),
-            },
-          },
-        ],
-        sync: true,
-      },
-    })
+    await updateSyncTime(list.id, Date.now())
   } catch (err) {
     logs.App.logcat.error(`[Online List]Sync error: ${list.name} (${list.id})`, err)
     throw err

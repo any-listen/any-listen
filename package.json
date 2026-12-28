@@ -4,6 +4,7 @@
   "scripts": {
     "build": "pnpm build:desktop",
     "build:desktop": "pnpm -F @shared/scripts build:desktop:win",
+    "build:mobile": "pnpm -F @shared/scripts build:mobile",
     "build:dir": "pnpm -F @shared/scripts build:desktop:dir",
     "build:theme": "pnpm -F @shared/theme build:theme",
     "build:web": "pnpm -F @shared/scripts build:web",
@@ -12,15 +13,17 @@
     "dev": "pnpm dev:desktop",
     "dev:desktop": "pnpm -F @shared/scripts dev:desktop",
     "dev:web": "pnpm -F @shared/scripts dev:web",
+    "dev:mobile": "pnpm -F @shared/scripts dev:mobile",
     "pi": "pnpm -F @shared/scripts postinstall",
     "pub": "pnpm -F @shared/publish pub --commit",
     "pub:desktop": "pnpm -F @shared/publish pub --type=desktop --commit",
     "pub:web": "pnpm -F @shared/publish pub --type=web-server --commit",
+    "pub:mobile": "pnpm -F @shared/publish pub --type=mobile --commit",
     "fmt": "oxfmt"
   },
   "devDependencies": {
     "@any-listen/eslint": "workspace:@shared/eslint@*",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "prettier-plugin-organize-imports": "^4.3.0"
   },
   "engines": {

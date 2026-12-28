@@ -1,0 +1,9 @@
+[submodule "packages/mobile/modules/react-native-player"]
+	path = packages/mobile/modules/react-native-player
+	url = https://github.com/any-listen/react-native-player.git
+[submodule "packages/mobile/modules/react-native-music-metadata"]
+	path = packages/mobile/modules/react-native-music-metadata
+	url = https://github.com/any-listen/react-native-music-metadata.git
+[submodule "packages/mobile/modules/react-native-quickjs"]
+	path = packages/mobile/modules/react-native-quickjs
+	url = https://github.com/any-listen/react-native-quickjs.git

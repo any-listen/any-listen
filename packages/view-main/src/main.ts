@@ -3,6 +3,7 @@ import { mount } from 'svelte'
 
 import App from './App.svelte'
 
+// @ts-ignore
 import 'virtual:svg-icons-register'
 
 import './app.less'

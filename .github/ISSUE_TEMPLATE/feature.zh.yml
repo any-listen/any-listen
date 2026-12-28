@@ -29,11 +29,12 @@ body:
     id: check-app-type
     attributes:
       label: 应用类型
-      description: 你提的功能请求是针对 Any Listen 的哪个版本的？
+      description: 你提的功能请求是针对 Any Listen 的哪个版本的？可多选。
+      multiple: true
       options:
         - 桌面版
+        - 移动版
         - Web 服务版
-        - 桌面版与 Web 服务版
     validations:
       required: true
 

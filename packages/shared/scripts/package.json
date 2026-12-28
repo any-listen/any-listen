@@ -25,12 +25,15 @@
     "publish:desktop": "pnpm -F desktop publish",
     "publish:web": "pnpm -F web-server publish",
     "dev:desktop": "tsx dev-desktop.ts",
+    "dev:mobile": "tsx dev-mobile.ts",
     "dev:web": "tsx dev-web.ts",
     "build:desktop:dir": "tsx pack-desktop.ts && pnpm -F desktop pack:dir",
     "build:desktop:win": "tsx pack-desktop.ts && pnpm -F desktop pack:win:setup:x64",
     "build:desktop:mac": "tsx pack-desktop.ts && pnpm -F desktop pack:mac:dmg:arm64",
     "build:desktop:linux": "tsx pack-desktop.ts && pnpm -F desktop pack:linux:deb:amd64",
     "build:desktop": "tsx pack-desktop.ts",
+    "build:mobile": "tsx pack-mobile.ts",
+    "build:mobile:preload": "tsx pack-mobile-preload.ts",
     "copy:web": "tsx copy-web.ts",
     "build:web": "tsx pack-web.ts",
     "build": "pnpm run build:desktop",
@@ -52,6 +55,6 @@
     "picocolors": "^1.1.1",
     "spinnies": "github:lyswhut/spinnies#233305c58694aa3b053e3ab9af9049993f918b9d",
     "tsx": "^4.23.16",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   }
 }

@@ -2,7 +2,7 @@ import { throttle } from '@any-listen/common/utils'
 
 import { getSettings } from '../../common'
 import { winMainReadyEvent } from '../../common/event'
-import { musicListEvent, sendMusicListAction, updateMusicBaseInfo } from '../../modules/musicList'
+import { musicListEvent, sendMusicListAction, updateMusicBaseInfo, updateSyncTime } from '../../modules/musicList'
 import { logs } from '../logs'
 import { workers } from '../worker'
 import { extensionEvent } from './event'
@@ -190,23 +190,7 @@ export const syncList = async (list: AnyListen.List.RemoteListInfo) => {
         updated ||= true
       }
     }
-    // 同步成功就要刷新 syncTime：内容没变或没有待解析项时同样算一次同步，
-    // 否则界面上的上次同步时间会一直停在旧值
-    await sendMusicListAction({
-      action: 'list_update',
-      data: {
-        lists: [
-          {
-            ...list,
-            meta: {
-              ...list.meta,
-              syncTime: Date.now(),
-            },
-          },
-        ],
-        sync: true,
-      },
-    })
+    await updateSyncTime(list.id, Date.now())
   } catch (err) {
     logs.App.logcat.error(`[Remote List]Sync error: ${list.name} (${list.id})`, err)
     throw err

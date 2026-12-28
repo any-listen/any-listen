@@ -296,7 +296,7 @@ export class WebDAVClient {
 
   async getPartial(path: string, start: number, end: number) {
     this.options.onDebugLog?.(`getPartial: [${path}] [${start}-${end}]`)
-    return this.request<Response<string>>('GET', {
+    return this.request<Response<unknown>>('GET', {
       needRaw: true,
       needResponse: true,
       path,

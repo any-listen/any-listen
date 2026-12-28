@@ -77,7 +77,7 @@ export const createRawLyricDeleteStatement = () => {
 export const createRawLyricUpdateStatement = () => {
   return dbPrepare<Lyricnfo>(`
     UPDATE "main"."lyric"
-    SET "text"=@text, "name"=@name, "singer"=@singer, "interval"=@interval
+    SET "lyric"=@lyric, "name"=@name, "singer"=@singer, "interval"=@interval
     WHERE "id"=@id AND "type"='${RAW_LYRIC}'`)
 }
 
@@ -140,7 +140,7 @@ export const createEditedLyricDeleteStatement = () => {
 export const createEditedLyricUpdateStatement = () => {
   return dbPrepare<Lyricnfo>(`
     UPDATE "main"."lyric"
-    SET "text"=@text, "name"=@name, "singer"=@singer, "interval"=@interval
+    SET "lyric"=@lyric, "name"=@name, "singer"=@singer, "interval"=@interval
     WHERE "id"=@id AND "type"='${EDITED_LYRIC}'`)
 }
 

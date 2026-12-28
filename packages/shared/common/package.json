@@ -1,7 +1,7 @@
 {
   "name": "@shared/common",
   "dependencies": {
-    "lru-cache": "^11.6.3",
+    "lru-cache": "^11.6.8",
     "mime": "^4.1.2"
   },
   "devDependencies": {

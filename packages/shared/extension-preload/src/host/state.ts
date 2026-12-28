@@ -1,5 +1,6 @@
 import { setMessage } from '@/i18n'
 
+import { warpHostFuncs } from './monileHostFuncs'
 import { createMsg2call } from './preload'
 
 interface HostCallFuncs {
@@ -33,11 +34,22 @@ export const initState = (key: string, env: AnyListen.ExtensionVM.Env, extension
   delete globalThis.postmessage
 
   const msg2call = createMsg2call((message) => {
-    localPostMessage([key, message])
+    if (import.meta.env.VITE_IS_MOBILE) {
+      localPostMessage(JSON.stringify([key, message]) as unknown as [string, unknown])
+    } else {
+      localPostMessage([key, message])
+    }
   })
-  localOnMessage(([_key, message]) => {
+  localOnMessage((message) => {
+    if (import.meta.env.VITE_IS_MOBILE) {
+      message = JSON.parse(message as unknown as string) as [string, unknown]
+    }
+    const [_key, _message] = message
     if (_key !== key) return
-    msg2call.message(message)
+    msg2call.message(_message)
   })
   hostContext.hostFuncs = msg2call.remote
+  if (import.meta.env.VITE_IS_MOBILE) {
+    hostContext.hostFuncs = warpHostFuncs(hostContext.hostFuncs)
+  }
 }

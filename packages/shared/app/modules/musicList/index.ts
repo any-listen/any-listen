@@ -181,6 +181,10 @@ export const sendMusicListAction = async (action: AnyListen.IPCList.ActionList) 
     default:
   }
 }
+export const updateSyncTime = async (listId: string, time: number) => {
+  const listInfo = await dbService.updateListSyncTime(listId, time)
+  await musicListEvent.listAction({ action: 'list_update', data: { lists: [listInfo], sync: true } })
+}
 
 export const updateMusicPic = async (listId: string, musicInfo: AnyListen.Music.MusicInfo) => {
   await musicListEvent.list_music_update_pic(listId, musicInfo)

@@ -1,0 +1,87 @@
+{
+  "name": "mobile",
+  "version": "0.1.1",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/any-listen/any-listen-mobile.git"
+  },
+  "scripts": {
+    "dev": "react-native run-android --active-arch-only",
+    "ios": "react-native run-ios",
+    "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
+    "start": "react-native start",
+    "sc": "react-native start --reset-cache",
+    "rd": "react-devtools",
+    "menu": "adb shell input keyevent 82",
+    "bundle-android": "react-native bundle --platform android --dev true --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res",
+    "pack:android:debug": "cd android && gradlew.bat assembleDebug",
+    "pack": "npm run pack:android",
+    "pack:android": "cd android && gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a",
+    "install:deps": "node build-config/install-deps.mjs",
+    "clear": "cd android && gradlew.bat clean",
+    "clear:full": "git clean -fdx -- packages/mobile -e keystore.properties -e packages/mobile/android/app/*.keystore"
+  },
+  "dependencies": {
+    "@ammarahmed/react-native-workers": "1.1.0-alpha.0",
+    "@any-listen/common": "workspace:@shared/common@*",
+    "@any-listen/i18n": "workspace:@shared/i18n@*",
+    "@any-listen/react-native-music-metadata": "link:modules/react-native-music-metadata",
+    "@any-listen/react-native-player": "link:modules/react-native-player",
+    "@any-listen/react-native-quickjs": "link:modules/react-native-quickjs",
+    "@any-listen/theme": "workspace:@shared/theme@*",
+    "@op-engineering/op-sqlite": "^19.1.1",
+    "@react-native/new-app-screen": "0.89.1",
+    "@react-navigation/native": "^7.5.5",
+    "@react-navigation/native-stack": "^7.22.0",
+    "fast-xml-parser": "^5.12.2",
+    "lrc-file-parser": "^2.5.0",
+    "message2call": "^2.0.3",
+    "react": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-quick-base64": "^3.0.3",
+    "react-native-quick-md5": "^3.0.9",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-screens": "^4.31.0",
+    "react-native-svg": "^15.16.2"
+  },
+  "devDependencies": {
+    "@any-listen/eslint": "workspace:@shared/eslint@*",
+    "@any-listen/types": "workspace:@shared/types@*",
+    "@babel/core": "^7.29.21",
+    "@babel/plugin-transform-export-namespace-from": "^7.29.17",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/runtime": "^7.29.20",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native-community/cli-config": "*",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/codegen": "*",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/eslint-config": "0.89.1",
+    "@react-native/gradle-plugin": "*",
+    "@react-native/metro-config": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
+    "@types/react": "^19.3.4",
+    "babel-plugin-module-resolver": "^5.0.3",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "hermes-compiler": "*",
+    "metro": "*",
+    "react-native-svg-transformer": "^1.5.3"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  },
+  "codegenConfig": {
+    "name": "NativeModulesSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/shared/nativeModules",
+    "android": {
+      "javaPackageName": "cn.toside.anylisten.mobile.modules"
+    }
+  },
+  "op-sqlite": {
+    "sqlcipher": false,
+    "performanceMode": true
+  },
+  "versionCode": 1001
+}

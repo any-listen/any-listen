@@ -1,15 +1,14 @@
 import fs from 'node:fs/promises'
 
-import { MEDIA_FILE_TYPES, PIC_FILE_TYPES } from '@any-listen/common/constants'
+import { allowedProxyExtensions } from '@any-listen/common/proxyServer'
 import { joinPath } from '@any-listen/nodejs'
 
 import { proxyServerState } from './state'
 
-const ALLOWED_EXT = [...MEDIA_FILE_TYPES, ...PIC_FILE_TYPES].map((i) => `.${i}`)
 export const TEMP_FILE_EXT = '.tmp'
 
 export const checkAllowedExt = (ext: string) => {
-  return ALLOWED_EXT.includes(ext.toLowerCase())
+  return allowedProxyExtensions.includes(ext.toLowerCase())
 }
 
 const RANGE_REGEX = /bytes=(\d*)-(\d*)/

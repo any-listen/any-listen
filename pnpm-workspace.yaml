@@ -50,6 +50,7 @@ overrides:
 
 patchedDependencies:
   better-sqlite3@13.2.0: patches/better-sqlite3@13.2.0.patch
+  react-native-quick-base64@3.0.3: patches/react-native-quick-base64@3.0.3.patch
 
 publicHoistPattern:
   - '*eslint*'

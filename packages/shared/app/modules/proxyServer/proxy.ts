@@ -3,6 +3,7 @@ import type { IncomingHttpHeaders } from 'node:http'
 import { PassThrough } from 'node:stream'
 
 import { getMimeType } from '@any-listen/common/mime'
+import { excludedProxyRequestHeaders, excludedProxyResponseHeaders } from '@any-listen/common/proxyServer'
 import { isUrl } from '@any-listen/common/utils'
 import { extname, getFileStats, joinPath, removeFileIgnoreError } from '@any-listen/nodejs'
 import { request, type Response } from '@any-listen/nodejs/request'
@@ -73,36 +74,7 @@ const isFullRange = (contentRange?: string, size?: number) => {
   const total = result[3] ? parseInt(result[3], 10) : size
   return start === 0 && end === total - 1
 }
-const hopByHopHeaders = [
-  'connection',
-  'keep-alive',
-  'proxy-authenticate',
-  'proxy-authorization',
-  'te',
-  'trailer',
-  'transfer-encoding',
-  'upgrade',
-]
-const excludeHeaders = [
-  // hop-by-hop
-  ...hopByHopHeaders,
-
-  // source leaking
-  'host',
-  'origin',
-  'referer',
-  'forwarded',
-  'via',
-  'x-forwarded-for',
-  'x-forwarded-host',
-  'x-forwarded-proto',
-  'x-real-ip',
-
-  // optional
-  'cookie',
-]
-const excludeResponseHeaders = [...hopByHopHeaders, 'set-cookie']
-const removeExcludeHeaders = (headers?: IncomingHttpHeaders, excludeList: string[] = excludeHeaders) => {
+const removeExcludeHeaders = (headers?: IncomingHttpHeaders, excludeList: string[] = excludedProxyRequestHeaders) => {
   if (headers) {
     for (const header of excludeList) {
       if (header in headers) {
@@ -115,7 +87,7 @@ const removeExcludeHeaders = (headers?: IncomingHttpHeaders, excludeList: string
 
 const filterResponseHeaders = (headers: Record<string, string | string[]>) => {
   const newHeaders = { ...headers }
-  removeExcludeHeaders(newHeaders, excludeResponseHeaders)
+  removeExcludeHeaders(newHeaders, excludedProxyResponseHeaders)
   if (newHeaders['content-disposition']) {
     const value = newHeaders['content-disposition'] as string
     const match = /filename\*=UTF-8''[^;]+/i.exec(value)

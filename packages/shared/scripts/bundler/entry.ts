@@ -1,5 +1,5 @@
 type ScriptMode = 'development' | 'production'
-type ScriptTarget = 'desktop' | 'web'
+type ScriptTarget = 'desktop' | 'web' | 'mobile'
 
 interface ScriptOptions {
   mode: ScriptMode
@@ -15,7 +15,12 @@ export const runScript = ({ mode, target, start, legacyWindows = false }: Script
   process.env.WS_NO_BUFFER_UTIL = 'true'
   process.env.WS_NO_UTF_8_VALIDATE = 'true'
 
-  if (target === 'desktop') {
+  if (target === 'web') {
+    process.env.VITE_IS_WEB = 'true'
+  } else if (target === 'mobile') {
+    process.env.VITE_IS_MOBILE = 'true'
+  } else {
+    process.env.VITE_IS_DESKTOP = 'true'
     switch (process.platform) {
       case 'darwin':
         process.env.VITE_IS_MAC = 'true'

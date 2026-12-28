@@ -76,7 +76,7 @@ export const parseExtension = async (extensionPath: string): Promise<AnyListen.E
     loaded: false,
     loadTimestamp: 0,
     removed: false,
-    publicKey: manifest.publicKey ?? '',
+    publicKey: manifest.publicKey || '',
     internal: false,
   }
 }

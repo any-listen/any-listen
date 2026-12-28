@@ -138,8 +138,11 @@ export const isLikelyGarbage = (str: string, options: GarbageOptions = {}): bool
   return badRatio > badThreshold || printableRatio < minPrintableRatio || suspiciousExtendedLatin || hasLongConsecutiveExtended
 }
 
-export const cloneData = <T>(data: T) => {
-  return data === undefined
-    ? data
-    : ((import.meta.env.VITE_IS_WINDOWS_LEGACY ? JSON.parse(JSON.stringify(data)) : structuredClone(data)) as T)
-}
+export const cloneData =
+  typeof structuredClone === 'function'
+    ? <T>(data: T) => {
+        return data === undefined ? data : structuredClone(data)
+      }
+    : <T>(data: T) => {
+        return data === undefined ? data : (JSON.parse(JSON.stringify(data)) as T)
+      }

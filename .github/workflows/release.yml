@@ -5,14 +5,16 @@ on:
     tags:
       - 'desktop-v*'
       - 'webserver-v*'
+      - 'mobile-v*'
 env:
   DESKTOP_REPO: any-listen-desktop
   WEBSERVER_REPO: any-listen-web-server-native-lib
+  MOBILE_REPO: any-listen-mobile
 
 jobs:
   sync-desktop-app:
     runs-on: ubuntu-latest
-    if: startsWith(github.ref_name, 'desktop-')
+    if: startsWith(github.ref_name, 'desktop-v')
     steps:
       - name: Checkout desktop app
         uses: actions/checkout@v6
@@ -38,7 +40,7 @@ jobs:
 
   sync-web-server:
     runs-on: ubuntu-latest
-    if: startsWith(github.ref_name, 'webserver-')
+    if: startsWith(github.ref_name, 'webserver-v')
     steps:
       - name: Checkout web server
         uses: actions/checkout@v6
@@ -57,6 +59,31 @@ jobs:
           git config user.email "lyswhut@qq.com"
           git add .
           tag_formatted=$(echo ${{ github.ref_name }} | sed 's/webserver-v\?//')
-          git commit -m "release: v$tag_formatted"
+          git commit -m "Release v$tag_formatted"
           git remote set-url origin https://x-access-token:${{ secrets.GH_WEB_SERVER_PAT }}@github.com/any-listen/${{ env.WEBSERVER_REPO }}.git
+          git push origin main
+
+  sync-mobile:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref_name, 'mobile-v')
+    steps:
+      - name: Checkout mobile
+        uses: actions/checkout@v6
+        with:
+          repository: any-listen/${{ env.MOBILE_REPO }}
+          submodules: 'true'
+          token: ${{ secrets.GH_MOBILE_PAT }}
+
+      - name: Sync code
+        run: |
+          git submodule update --remote
+
+      - name: Push Code
+        run: |
+          git config user.name "lyswhut"
+          git config user.email "lyswhut@qq.com"
+          git add .
+          tag_formatted=$(echo ${{ github.ref_name }} | sed 's/mobile-v\?//')
+          git commit -m "Release v$tag_formatted"
+          git remote set-url origin https://x-access-token:${{ secrets.GH_MOBILE_PAT }}@github.com/any-listen/${{ env.MOBILE_REPO }}.git
           git push origin main
