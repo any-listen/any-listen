@@ -199,7 +199,7 @@ export const registerListAction = () => {
   }
 
   return musicListServiceEvent.on('listAction', async (action) => {
-    console.log('receive list action', action.action, action)
+    // console.log('receive list action', action.action, action)
     switch (action.action) {
       case 'list_data_overwrite': {
         list_data_overwrite(action.data)

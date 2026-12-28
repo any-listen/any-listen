@@ -136,7 +136,6 @@ const updateSongCountThrottle = throttle(async () => {
   for (const targetList of targetLists) {
     if (targetList) updatedLists.push(targetList)
   }
-  console.log('updatedLists:', updatedLists)
   if (updatedLists.length) {
     void musicListEvent.listAction({ action: 'list_update', data: { lists: updatedLists, sync: true } })
   }
