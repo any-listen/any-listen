@@ -10,6 +10,7 @@ import {
   stop as stopPlayer,
   addEventListener,
   pause,
+  getState,
 } from '@any-listen/react-native-player'
 
 import { appEvent, appState } from '@/app'
@@ -94,8 +95,8 @@ export const getSrc = () => {
   return preResourceUrl
 }
 
-export const isEmpty = () => {
-  return !preResourceUrl
+export const isEmpty = async () => {
+  return !preResourceUrl || (await getState().catch(() => 'none')) === 'none'
 }
 export const setResource = async (url: string | null) => {
   if (!url) {

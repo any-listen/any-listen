@@ -797,11 +797,14 @@ export const skipPrev = async (isAutoSktp = false): Promise<void> => {
 export const play = () => {
   if (playerState.playMusicInfo == null) return
   commit.setPlaying(true)
-  if (isEmpty()) {
-    if (playerState.playMusicInfo.musicInfo.id != gettingUrlId) setMusicUrl(playerState.playMusicInfo.musicInfo)
-    return
-  }
-  void setPlay()
+  void isEmpty().then((isEmpty) => {
+    if (playerState.playMusicInfo == null || !playerState.playing) return
+    if (isEmpty) {
+      if (playerState.playMusicInfo.musicInfo.id != gettingUrlId) setMusicUrl(playerState.playMusicInfo.musicInfo)
+      return
+    }
+    void setPlay()
+  })
 }
 
 /**
