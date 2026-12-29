@@ -357,13 +357,13 @@ importers:
         specifier: 21.1.2
         version: 21.1.2(supports-color@8.1.1)(typescript@6.0.3)
       '@react-native-community/cli-config':
-        specifier: ^21.1.2
+        specifier: '*'
         version: 21.1.2(typescript@6.0.3)
       '@react-native/babel-preset':
         specifier: 0.89.1
         version: 0.89.1(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1)
       '@react-native/codegen':
-        specifier: ^0.89.1
+        specifier: '*'
         version: 0.89.1(@babel/core@7.29.21(supports-color@8.1.1))
       '@react-native/community-cli-plugin':
         specifier: 0.89.1
@@ -372,7 +372,7 @@ importers:
         specifier: 0.89.1
         version: 0.89.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(hermes-eslint@0.37.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1)))(prettier@3.10.3)(supports-color@8.1.1)(typescript@6.0.3)
       '@react-native/gradle-plugin':
-        specifier: ^0.89.1
+        specifier: '*'
         version: 0.89.1
       '@react-native/metro-config':
         specifier: 0.89.1
@@ -390,10 +390,10 @@ importers:
         specifier: ^7.1.1
         version: 7.1.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       hermes-compiler:
-        specifier: ^250829098.0.19
-        version: 250829098.0.19
+        specifier: '*'
+        version: 260318099.0.9
       metro:
-        specifier: ^0.88.2
+        specifier: '*'
         version: 0.88.2(supports-color@8.1.1)
       react-native-svg-transformer:
         specifier: ^1.5.3
@@ -4340,9 +4340,6 @@ packages:
   he@1.2.0:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
-
-  hermes-compiler@250829098.0.19:
-    resolution: {integrity: sha512-qMdHsuntdFVNqx3EPOZyyQd4qHD2g0o3y32SYX2Z7jKG1uF7B2WDBHeZK/6qOnl06BQiXPhBuD6SdZv10ngtyw==}
 
   hermes-compiler@260318099.0.9:
     resolution: {integrity: sha512-nr70mKlNGwd88hfoo8tto9tGI6eqkFwX2Jx14q4+zfWCgbEX9wjHcGh1LnCtcg+KxDdctBfkJ8aSjuZ8Micmug==}
@@ -11030,8 +11027,6 @@ snapshots:
       space-separated-tokens: 2.0.2
 
   he@1.2.0: {}
-
-  hermes-compiler@250829098.0.19: {}
 
   hermes-compiler@260318099.0.9: {}
 
