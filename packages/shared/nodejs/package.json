@@ -5,10 +5,10 @@
     "@tokenizer/range": "^1.0.1",
     "chokidar": "^6.0.1",
     "fast-xml-parser": "^5.12.2",
-    "iconv-lite": "^0.7.3",
+    "iconv-lite": "^1.0.0",
     "jschardet": "^4.1.0",
-    "music-metadata": "^13.8.0",
-    "tar": "^8.2.1",
+    "music-metadata": "^13.10.0",
+    "tar": "^8.2.3",
     "tunnel": "^0.0.6",
     "undici": "^8.14.1"
   },
