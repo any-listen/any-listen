@@ -1,13 +1,13 @@
 <!--- @lang: en-us -->
 
-### Fixed
+### Improved
 
-- Fixed an issue where removing the currently playing song from the playlist did not automatically skip to the next song in non-shuffle playback mode.
+- Improved the remote song tag parsing mechanism for a higher parsing success rate ([#608](https://github.com/any-listen/any-listen/issues/608), @Borewit).
 
 ---
 
 <!--- @lang: zh-cn -->
 
-### 修复
+### 优化
 
-- 修复非随机播放模式下移除播放列表内正在播放的歌曲时未自动切歌的问题。
+- 优化远程歌曲标签解析机制，提高解析成功率（[#608](https://github.com/any-listen/any-listen/issues/608)，@Borewit）。

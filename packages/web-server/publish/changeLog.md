@@ -8,6 +8,7 @@
 ### Improved
 
 - Improved the song matching mechanism.
+- Improved the remote song tag parsing mechanism for a higher parsing success rate ([#608](https://github.com/any-listen/any-listen/issues/608), @Borewit).
 
 ### Fixed
 
@@ -33,6 +34,7 @@
 ### 优化
 
 - 优化歌曲匹配机制。
+- 优化远程歌曲标签解析机制，提高解析成功率（[#608](https://github.com/any-listen/any-listen/issues/608)，@Borewit）。
 
 ### 修复
 
