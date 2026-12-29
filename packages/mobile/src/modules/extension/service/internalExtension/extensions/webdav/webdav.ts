@@ -3,7 +3,7 @@ import { fromByteArray } from 'react-native-quick-base64'
 
 import { i18n } from '@/i18n'
 import { createRemoteMetadataParser } from '@/shared/music'
-import {  extnameRaw } from '@/shared/nativeModules/fileSystem'
+import { extnameRaw } from '@/shared/nativeModules/fileSystem'
 import { decodeString } from '@/shared/nativeModules/utils/decodeString'
 import { sleep } from '@/shared/tools'
 import { WebDAVClient } from '@/shared/webdav-client'
@@ -184,6 +184,7 @@ export const getMusicLyric = async (options: WebDAVClientOptions, path: string) 
   const data = await webDAVClient.get(lrcPath).catch(() => null)
   if (data) {
     const lrc = await decodeString(fromByteArray(data))
+    console.log('Decoded lyric:', lrc)
     if (lrc && !isLikelyGarbage(lrc)) return lrc
   }
 

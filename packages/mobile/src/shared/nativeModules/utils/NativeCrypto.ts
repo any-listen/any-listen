@@ -15,6 +15,7 @@ export interface Spec extends TurboModule {
   aesEncrypt: (mode: string, dataBase64: string, keyBase64: string, ivBase64: string) => Promise<string>
   aesDecrypt: (mode: string, dataBase64: string, keyBase64: string, ivBase64: string, encoding: string) => Promise<string>
   digest: (algorithm: string, data: string, encoding: string) => Promise<string>
+  base64Decode: (data: string) => Promise<string>
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('CryptoModule')

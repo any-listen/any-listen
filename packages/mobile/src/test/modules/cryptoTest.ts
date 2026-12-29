@@ -1,6 +1,7 @@
 import {
   aesDecrypt,
   aesEncrypt,
+  base64Decode,
   generateRsaKey,
   md5,
   randomBytes,
@@ -153,6 +154,19 @@ export const runCryptoTests = async (): Promise<string[]> => {
     ],
   ] as const
   for (const [name, actual, expected] of hashes) assertEqual(name, actual, expected)
+
+  assertEqual('Base64 decode UTF-8 fixed', await base64Decode('5L2g5aW9IPCfmIA='), '你好 😀')
+  assertEqual('Base64 decode ASCII fixed', await base64Decode('YW55LWxpc3Rlbg=='), 'any-listen')
+  assertEqual('Base64 decode empty input', await base64Decode(''), '')
+
+  let invalidBase64Rejected = false
+  try {
+    await base64Decode('not*base64')
+  } catch {
+    invalidBase64Rejected = true
+  }
+  if (!invalidBase64Rejected) throw new Error('Invalid Base64 input was accepted')
+  passed.push('invalid Base64 input rejected')
 
   const random = await randomBytes(32)
   if (!/^(?:[A-Za-z0-9+/]{4}){10}[A-Za-z0-9+/]{3}=$/.test(random)) {

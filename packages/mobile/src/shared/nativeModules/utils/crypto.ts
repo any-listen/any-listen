@@ -100,3 +100,10 @@ export const sha256 = async (text: string, encoding: 'base64' | 'utf-8' = 'base6
  */
 export const sha512 = async (text: string, encoding: 'base64' | 'utf-8' = 'base64'): Promise<string> =>
   CryptoModule.digest('SHA-512', text, encoding)
+
+/**
+ * Base64 decode
+ * @param data Base64 encoded string
+ * @returns Decoded UTF-8 string
+ */
+export const base64Decode = async (data: string): Promise<string> => CryptoModule.base64Decode(data)

@@ -7,8 +7,7 @@ import { appState } from '@/app/state'
 import { eachMirror } from './mirrorReuqest'
 import { getSupportedAbis, installApk } from './nativeModules/app'
 import { basename, Dirs, rename, unlink } from './nativeModules/fileSystem'
-import { simpleDownload } from './nativeModules/utils'
-import { decodeString } from './nativeModules/utils/decodeString'
+import { base64Decode, simpleDownload } from './nativeModules/utils'
 import { request } from './request'
 import { sleep } from './tools'
 
@@ -61,7 +60,7 @@ let pkgName: string
 const initName = async () => {
   if (name && pkgName) return
   // eslint-disable-next-line require-atomic-updates
-  name = await decodeString(enName)
+  name = await base64Decode(enName)
   // eslint-disable-next-line require-atomic-updates
   pkgName = `${name}-mobile`
 }

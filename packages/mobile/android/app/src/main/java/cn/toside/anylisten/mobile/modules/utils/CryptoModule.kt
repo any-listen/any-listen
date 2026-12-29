@@ -81,6 +81,10 @@ class CryptoModule(context: ReactApplicationContext) : NativeCryptoSpec(context)
     digest.joinToString("") { byte -> "%02x".format(byte.toInt() and 0xff) }
   }
 
+  override fun base64Decode(data: String, promise: Promise) = runAsync(promise) {
+    String(decodeBase64(data), StandardCharsets.UTF_8)
+  }
+
   override fun invalidate() {
     executor.shutdown()
     super.invalidate()
