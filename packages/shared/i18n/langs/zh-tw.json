@@ -268,7 +268,6 @@
   "logs.type_ExtensionService": "擴充功能服務",
   "logs.type_ProxyService": "代理服務",
   "logs.type_WebdavSync": "WebDAV 同步",
-  "lyric__load_error": "歌詞載入失敗",
   "lyric_menu.align": "歌詞對齊",
   "lyric_menu.align_center": "置中",
   "lyric_menu.align_left": "靠左",

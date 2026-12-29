@@ -268,7 +268,6 @@
   "logs.type_ExtensionService": "Extension service",
   "logs.type_ProxyService": "Proxy service",
   "logs.type_WebdavSync": "WebDAV sync",
-  "lyric__load_error": "Failed to load lyrics",
   "lyric_menu.align": "Lyric alignment",
   "lyric_menu.align_center": "Center",
   "lyric_menu.align_left": "Left",

@@ -230,8 +230,8 @@ export const loadMusicLyric = async (info: AnyListen.Player.PlayMusicInfo) => {
     })
     .catch((err) => {
       console.log(err)
-      if (info.musicInfo.id != playerState.playMusicInfo?.musicInfo.id) return
-      commit.setStatusText(i18n.t('lyric__load_error'))
+      // if (info.musicInfo.id != playerState.playMusicInfo?.musicInfo.id) return
+      // commit.setStatusText(i18n.t('lyric__load_error'))
     })
 }
 const setMetadata = async (info: AnyListen.Player.PlayMusicInfo) => {

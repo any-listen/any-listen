@@ -268,7 +268,6 @@
   "logs.type_ExtensionService": "Dịch vụ tiện ích mở rộng",
   "logs.type_ProxyService": "Dịch vụ proxy",
   "logs.type_WebdavSync": "Đồng bộ WebDAV",
-  "lyric__load_error": "Không thể tải lời bài hát",
   "lyric_menu.align": "Căn chỉnh lời bài hát",
   "lyric_menu.align_center": "Căn giữa",
   "lyric_menu.align_left": "Căn trái",
