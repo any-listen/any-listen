@@ -2,7 +2,7 @@
 import crypto from 'node:crypto'
 
 import { toMD5, toSha256 } from '@any-listen/nodejs'
-import iconv from 'iconv-lite'
+import { decodeChats, encodeChats } from '@any-listen/nodejs/char'
 
 type TIMEOUT_TYPE = 0 | 1
 
@@ -193,11 +193,11 @@ export const utils_rsa_decrypt = (
   }
 }
 
-export const utils_iconv_decode = (data: Uint8Array | Uint16Array, encoding: string) => {
-  return iconv.decode(Buffer.from(data), encoding)
+export const utils_iconv_decode = async (data: Uint8Array | Uint16Array, encoding: string) => {
+  return decodeChats(Buffer.from(data), encoding)
 }
 
-export const utils_iconv_encode = (data: string, encoding: string) => {
+export const utils_iconv_encode = async (data: string, encoding: string) => {
   if (typeof data != 'string') return new Uint8Array()
-  return new Uint8Array(iconv.encode(data, encoding))
+  return new Uint8Array(await encodeChats(data, encoding))
 }

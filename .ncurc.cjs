@@ -3,6 +3,7 @@ const minor = [
   'typescript',
   'electron',
   'electron-debug',
+  'jschardet',
   '@babel/core',
   '@babel/preset-env',
   '@babel/runtime',
