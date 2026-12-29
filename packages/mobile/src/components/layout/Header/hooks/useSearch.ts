@@ -186,6 +186,9 @@ export const useSearch = (onSearchSubmit?: (keyword: string) => void) => {
         void setLastUsedCommand(id).then(resetCommandList)
         return
       }
+      // 与 Svelte 一致：选择搜索候选后同步更新输入框内容
+      currentTextRef.current = id
+      setText(id)
       onSearchSubmitRef.current?.(id)
     },
     [isOnlineResourceAvailable, resetCommandList]
