@@ -197,6 +197,7 @@ export const sep = '/'
 export const extnameRaw = (name: string) => (name.lastIndexOf('.') > 0 ? name.substring(name.lastIndexOf('.')) : '')
 export const extname = (name: string) => extnameRaw(isUrl(name) ? name.split('?')[0] : name).toLowerCase()
 export const basename = (path: string, ext?: string) => {
+  if (isUrl(path)) path = path.split('?')[0]
   const base = path.substring(path.lastIndexOf('/') + 1)
   if (ext && base.endsWith(ext)) return base.substring(0, base.length - ext.length)
   return base

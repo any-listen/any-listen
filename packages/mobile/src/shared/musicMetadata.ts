@@ -1,13 +1,7 @@
 import { MEDIA_FILE_TYPES, MEDIA_FILE_TYPES_LOCAL } from '@any-listen/common/constants'
 import { singerFormat } from '@any-listen/common/tools'
 import { formatPlayTime, isLikelyGarbage, sizeFormate } from '@any-listen/common/utils'
-import {
-  type MusicMetadataFull,
-  type MusicMetadataCommon,
-  readMetadataFullBuffer,
-  readMetadata,
-} from '@any-listen/react-native-music-metadata'
-import { fromByteArray } from 'react-native-quick-base64'
+import { type MusicMetadataFull, type MusicMetadataCommon, readMetadata } from '@any-listen/react-native-music-metadata'
 
 import { basename, existsFile, extname, statFile } from './nativeModules/fileSystem'
 
@@ -40,18 +34,16 @@ const getArtist = (metadata: MusicMetadataCommon) => {
 /**
  * 解析音频文件的元数据
  */
-export const parseBufferMetadata = async (buffer: Uint8Array, mimeType: string, ext: string) => {
-  const metadata =
-    (await readMetadataFullBuffer(fromByteArray(buffer), mimeType)) ??
-    ({
-      title: '',
-      artists: [],
-      album: '',
-      type: '',
-      size: 0,
-      ext: '',
-      rawTags: {},
-    } satisfies MusicMetadataFull)
+export const buildMetadata = async (metadata: MusicMetadataFull | null) => {
+  metadata ||= {
+    title: '',
+    artists: [],
+    album: '',
+    type: '',
+    size: 0,
+    ext: '',
+    rawTags: {},
+  }
   // console.log(metadata)
   let name = (metadata.title || '').trim()
   const isLikelyNameGarbage = isLikelyGarbage(name)
@@ -73,6 +65,8 @@ export const parseBufferMetadata = async (buffer: Uint8Array, mimeType: string, 
     lyric: metadata.lyrics?.[0] ?? '',
   }
 }
+
+export type ParsedMetadata = Awaited<ReturnType<typeof buildMetadata>>
 
 export const parseFileMetadata = async (path: string): Promise<FileMetadata | null> => {
   if (!(await existsFile(path))) return null
@@ -104,7 +98,7 @@ export const parseFileMetadata = async (path: string): Promise<FileMetadata | nu
   let interval = metadata.duration && metadata.duration > 2 ? formatPlayTime(metadata.duration) : null
   let albumName = isLikelyNameGarbage ? '' : metadata.album.trim()
 
-  let sizeStr = sizeFormate(metadata.size ? metadata.size : (await statFile(path)).size)
+  let sizeStr = sizeFormate(metadata.size ? metadata.size : (await statFile(path))!.size)
 
   return {
     unparsed: false,

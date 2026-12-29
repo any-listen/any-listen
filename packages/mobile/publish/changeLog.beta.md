@@ -1,13 +1,13 @@
 <!--- @lang: en-us -->
 
-### Fixed
+### Improved
 
-- Fixed an issue where automatic updates did not work.
+- Improved the remote song tag parsing mechanism for a higher parsing success rate.
 
 ---
 
 <!--- @lang: zh-cn -->
 
-### 修复
+### 优化
 
-- 修复自动更新无法工作的问题。
+- 优化远程歌曲标签解析机制，提高解析成功率。
