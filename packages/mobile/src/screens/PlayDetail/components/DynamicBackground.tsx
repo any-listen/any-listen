@@ -20,8 +20,8 @@ const DynamicBackground = memo(() => {
 
   const picSrc = useMemo(() => (musicPic ? buildUrl(musicPic, proxyServerState.host) : null), [musicPic])
   const imageStyle = useMemo(
-    () => ({ width: windowSize.width, height: windowSize.height }),
-    [windowSize.height, windowSize.width]
+    () => ({ width: windowSize.rawWidth, height: windowSize.rawHeight }),
+    [windowSize.rawHeight, windowSize.rawWidth]
   )
   const overlayStyle = useMemo<StyleProp<ViewStyle>>(
     () => [styles.overlay, { backgroundColor: colors['--color-content-background'], opacity: OVERLAY_OPACITY }],

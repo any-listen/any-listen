@@ -26,6 +26,7 @@ import {
   stopService,
   isEmpty,
   getSrc,
+  setMediaInfo,
 } from '../player'
 import * as commit from './commit'
 import { playerEvent } from './event'
@@ -35,11 +36,19 @@ import { playerState } from './state'
 
 const setPause = async () => {
   commit.setPlayerPlaying(false)
-  await setPlayerPause()
+  try {
+    await setPlayerPause()
+  } catch (err) {
+    console.warn('Failed to pause player:', err)
+  }
 }
 const setStop = async () => {
   commit.setPlayerPlaying(false)
-  await setPlayerStop()
+  try {
+    await setPlayerStop()
+  } catch (err) {
+    console.warn('Failed to stop player:', err)
+  }
 }
 
 let gettingUrlId = ''
@@ -293,6 +302,9 @@ export const setPlayMusicInfo = (info: AnyListen.Player.PlayMusicInfo | null, in
     commit.setPicLoadStatus('idle')
     commit.setMusicInfo(null)
     commit.updatePlayIndex(-1, -1, null)
+    void setMediaInfo(null).catch((err: Error) => {
+      console.warn('Failed to clear media session:', err)
+    })
   }
   if (oldInfo) {
     if (!oldInfo.playLater && appState.appSetting['player.togglePlayMethod'] == 'random') {
@@ -803,7 +815,9 @@ export const play = () => {
       if (playerState.playMusicInfo.musicInfo.id != gettingUrlId) setMusicUrl(playerState.playMusicInfo.musicInfo)
       return
     }
-    void setPlay()
+    void setPlay().catch((err: Error) => {
+      console.warn('Failed to play:', err)
+    })
   })
 }
 
@@ -896,5 +910,8 @@ export const release = async () => {
   commit.setPicLoadStatus('idle')
   commit.setMusicInfo(null)
   commit.updatePlayIndex(-1, -1, null)
+  await setMediaInfo(null).catch((err: Error) => {
+    console.warn('Failed to clear media session:', err)
+  })
   await stopService()
 }

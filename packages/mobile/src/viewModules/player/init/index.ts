@@ -3,6 +3,7 @@
 // import usePlayStatus from './usePlayStatus'
 import { initMediaSessionInfo } from './mediaSessionInfo'
 import { initPlaybackRate } from './playbackRate'
+import { initPlaybackSetting } from './playbackSetting'
 import { initPlayCmdAction } from './playCmdAction'
 import { initPlayerAction } from './playerAction'
 import { initPlayerEvent } from './playerEvent'
@@ -27,6 +28,7 @@ export const initPlayer = () => {
   initProgress()
   initPreloadNextMusic()
   initWatchList()
+  initPlaybackSetting()
 
   // const initPlayStatus1 = usePlayStatus()
 

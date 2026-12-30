@@ -101,13 +101,21 @@ export const isEmpty = async () => {
 export const setResource = async (url: string | null) => {
   if (!url) {
     preResourceUrl = null
-    await pause()
+    try {
+      await pause()
+    } catch (err) {
+      console.warn('Failed to pause player:', err)
+    }
     return
   }
   url = buildUrl(url, proxyServerState.host)
   console.log('setResource url', url)
   preResourceUrl = url
-  await setPlayerResource(url)
+  try {
+    await setPlayerResource(url)
+  } catch (err) {
+    console.warn('Failed to set resource:', err)
+  }
   // await play()
 }
 export const stopService = async () => {
@@ -127,6 +135,8 @@ export {
   pause,
   addEventListener,
   preload,
+  setOptions,
   type Metadata,
   type PlayerActionEvent,
+  type Options,
 } from '@any-listen/react-native-player'

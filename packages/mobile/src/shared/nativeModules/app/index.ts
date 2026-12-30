@@ -62,13 +62,20 @@ export const onScreenStateChange = (handler: (state: 'ON' | 'OFF') => void): (()
 }
 
 export const getWindowSize = NativeApp.getWindowSize
+export const setNavigationBarAppearance = NativeApp.setNavigationBarAppearance
 
 export const onWindowSizeChange = (handler: (size: NativeWindowSize) => void): (() => void) => {
   const subscription = appEmitter.addListener(WINDOW_SIZE_EVENT, (size: unknown) => {
     if (!size || typeof size !== 'object') return
-    const candidate = size as { width?: unknown; height?: unknown; scale?: unknown }
+    const candidate = size as { width?: unknown; height?: unknown; rawWidth?: unknown; rawHeight?: unknown; scale?: unknown }
     if (typeof candidate.width !== 'number' || typeof candidate.height !== 'number' || typeof candidate.scale !== 'number') return
-    handler({ width: candidate.width, height: candidate.height, scale: candidate.scale })
+    handler({
+      width: candidate.width,
+      height: candidate.height,
+      rawWidth: typeof candidate.rawWidth === 'number' ? candidate.rawWidth : candidate.width,
+      rawHeight: typeof candidate.rawHeight === 'number' ? candidate.rawHeight : candidate.height,
+      scale: candidate.scale,
+    })
   })
   return () => subscription.remove()
 }

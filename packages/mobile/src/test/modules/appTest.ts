@@ -41,9 +41,13 @@ export const runAppChecks = async (runIndependently: RunIndependently) => {
     if (
       !Number.isFinite(size.width) ||
       !Number.isFinite(size.height) ||
+      !Number.isFinite(size.rawWidth) ||
+      !Number.isFinite(size.rawHeight) ||
       !Number.isFinite(size.scale) ||
       size.width <= 0 ||
       size.height <= 0 ||
+      size.rawWidth <= 0 ||
+      size.rawHeight <= 0 ||
       size.scale <= 0
     ) {
       throw new Error(`Invalid window size: ${JSON.stringify(size)}`)

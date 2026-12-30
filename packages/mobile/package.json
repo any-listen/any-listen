@@ -12,6 +12,7 @@
     "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
     "start": "react-native start",
     "sc": "react-native start --reset-cache",
+    "cb": "cd android && gradlew.bat :app:createBundleReleaseJsAndAssets --rerun-tasks",
     "rd": "react-devtools",
     "menu": "adb shell input keyevent 82",
     "bundle-android": "react-native bundle --platform android --dev true --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res",

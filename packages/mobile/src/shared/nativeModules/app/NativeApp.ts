@@ -4,6 +4,8 @@ import { TurboModuleRegistry } from 'react-native'
 export interface NativeWindowSize {
   width: number
   height: number
+  rawWidth: number
+  rawHeight: number
   scale: number
 }
 
@@ -18,6 +20,7 @@ export interface Spec extends TurboModule {
   shareText: (shareTitle: string, title: string, text: string) => Promise<void>
   getSystemLocale: () => Promise<string>
   getWindowSize: () => NativeWindowSize
+  setNavigationBarAppearance: (isDark: boolean) => Promise<void>
   isIgnoringBatteryOptimization: () => Promise<boolean>
   handleRequestIgnoreBatteryOptimization: () => Promise<boolean>
   getAppCacheSize: () => Promise<number>

@@ -119,8 +119,8 @@ const PageContent = memo(({ children }: Props) => {
       <Background
         src={isPic ? pic : colors['--background-image']}
         blurRadius={isPic ? blurRadius : parseThemeBlurRadius(colors['--background-blur'])}
-        width={windowSize.width}
-        height={windowSize.height}
+        width={windowSize.rawWidth}
+        height={windowSize.rawHeight}
         backgroundColor={backgroundColor}
         overlayOpacity={isPic ? OVERLAY_OPACITY : 0}
       />

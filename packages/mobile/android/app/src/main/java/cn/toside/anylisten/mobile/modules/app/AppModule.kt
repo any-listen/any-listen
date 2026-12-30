@@ -8,15 +8,19 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.DisplayMetrics
 import androidx.core.content.FileProvider
+import androidx.core.view.WindowCompat
+import androidx.window.layout.WindowMetricsCalculator
 import cn.toside.anylisten.mobile.modules.NativeAppSpec
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ActivityEventListener
+import com.facebook.react.bridge.LifecycleEventListener
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.WritableMap
@@ -29,8 +33,12 @@ import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import java.util.Locale
 
-class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), ActivityEventListener, ComponentCallbacks {
-  private data class WindowSize(val width: Int, val height: Int, val scale: Float)
+class AppModule(context: ReactApplicationContext) :
+    NativeAppSpec(context),
+    ActivityEventListener,
+    ComponentCallbacks,
+    LifecycleEventListener {
+  private data class WindowSize(val width: Int, val height: Int, val rawWidth: Int, val rawHeight: Int, val scale: Float)
 
   private val appContext = context
   private val installLock = Any()
@@ -40,6 +48,7 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
   }
   private var pendingInstall: Pair<File, Promise>? = null
   private var lastWindowSize: WindowSize? = null
+  private var darkNavigationBar: Boolean? = null
 
   private val screenReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
@@ -54,6 +63,7 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
 
   init {
     appContext.addActivityEventListener(this)
+    appContext.addLifecycleEventListener(this)
     appContext.registerComponentCallbacks(this)
     val filter = IntentFilter().apply {
       addAction(Intent.ACTION_SCREEN_ON)
@@ -184,6 +194,19 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
 
   override fun getWindowSize(): WritableMap = windowSizeMap(readWindowSize())
 
+  override fun setNavigationBarAppearance(isDark: Boolean, promise: Promise) {
+    darkNavigationBar = isDark
+    val activity = appContext.currentActivity
+    if (activity == null || activity.isFinishing || activity.isDestroyed) {
+      promise.resolve(null)
+      return
+    }
+    activity.runOnUiThread {
+      applyNavigationBarAppearance(activity, isDark)
+      promise.resolve(null)
+    }
+  }
+
   override fun isIgnoringBatteryOptimization(promise: Promise) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
       promise.resolve(true)
@@ -252,17 +275,30 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
   override fun onNewIntent(intent: Intent) = Unit
 
   override fun onConfigurationChanged(newConfig: Configuration) {
-    val size = readWindowSize()
-    if (size == lastWindowSize) return
-    lastWindowSize = size
-    emitEvent(WINDOW_SIZE_EVENT, windowSizeMap(size))
+    emitWindowSizeIfChanged()
   }
 
   override fun onLowMemory() = Unit
 
+  override fun onHostResume() {
+    // The activity may not be attached when the module is first created, so refresh once it is available.
+    emitWindowSizeIfChanged()
+    darkNavigationBar?.let { isDark ->
+      val activity = appContext.currentActivity
+      if (activity != null && !activity.isFinishing && !activity.isDestroyed) {
+        activity.runOnUiThread { applyNavigationBarAppearance(activity, isDark) }
+      }
+    }
+  }
+
+  override fun onHostPause() = Unit
+
+  override fun onHostDestroy() = Unit
+
   override fun invalidate() {
     cacheExecutor.shutdown()
     appContext.removeActivityEventListener(this)
+    appContext.removeLifecycleEventListener(this)
     appContext.unregisterComponentCallbacks(this)
     try {
       appContext.unregisterReceiver(screenReceiver)
@@ -371,14 +407,63 @@ class AppModule(context: ReactApplicationContext) : NativeAppSpec(context), Acti
     }
   }
 
+  @Suppress("DEPRECATION")
+  private fun applyNavigationBarAppearance(activity: Activity, isDark: Boolean) {
+    try {
+      val window = activity.window
+      val controller = WindowCompat.getInsetsController(window, window.decorView)
+      // Transparent navigation bar lets the themed page background show through; disable the
+      // system contrast scrim so the bar color follows the app theme on Android 10-14 too.
+      controller.isAppearanceLightNavigationBars = !isDark
+      window.navigationBarColor =
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || isDark) Color.TRANSPARENT
+          else Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        window.isNavigationBarContrastEnforced = false
+      }
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        window.navigationBarDividerColor = Color.TRANSPARENT
+      }
+    } catch (_: Exception) {
+      // Ignore window implementations that reject navigation bar appearance updates.
+    }
+  }
+
+  private fun emitWindowSizeIfChanged() {
+    val size = readWindowSize()
+    if (size == lastWindowSize) return
+    lastWindowSize = size
+    emitEvent(WINDOW_SIZE_EVENT, windowSizeMap(size))
+  }
+
   private fun readWindowSize(): WindowSize {
     val metrics: DisplayMetrics = appContext.resources.displayMetrics
-    return WindowSize(metrics.widthPixels, metrics.heightPixels, metrics.density)
+    val raw = readRawWindowSize()
+    return WindowSize(metrics.widthPixels, metrics.heightPixels, raw.first, raw.second, metrics.density)
+  }
+
+  private fun readRawWindowSize(): Pair<Int, Int> {
+    val activity = appContext.currentActivity ?: return fallbackRawWindowSize()
+    // Resources.displayMetrics excludes system bars on Android 14 and below even in edge-to-edge mode,
+    // so page backgrounds need the full window bounds to cover the navigation bar (issue #620).
+    // Window bounds include the system bar areas under edge-to-edge and stay stable when the IME opens.
+    val bounds = runCatching {
+      WindowMetricsCalculator.getOrCreate().computeCurrentWindowMetrics(activity).bounds
+    }.getOrNull()
+    if (bounds == null || bounds.width() <= 0 || bounds.height() <= 0) return fallbackRawWindowSize()
+    return bounds.width() to bounds.height()
+  }
+
+  private fun fallbackRawWindowSize(): Pair<Int, Int> {
+    val metrics = appContext.resources.displayMetrics
+    return metrics.widthPixels to metrics.heightPixels
   }
 
   private fun windowSizeMap(size: WindowSize): WritableMap = Arguments.createMap().apply {
     putDouble("width", size.width.toDouble())
     putDouble("height", size.height.toDouble())
+    putDouble("rawWidth", size.rawWidth.toDouble())
+    putDouble("rawHeight", size.rawHeight.toDouble())
     putDouble("scale", size.scale.toDouble())
   }
 
