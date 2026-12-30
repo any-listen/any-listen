@@ -704,7 +704,7 @@
   "settings.update.unknown": "未知",
   "settings.update.unknown_tip": "❓ 無法取得最新版本資訊，可前往「關於」頁面開啟發布網址查看。",
   "settings__about": "關於 Any Listen",
-  "settings__about_p1": "Any Listen 是一款免費開源的跨平台音訊播放器，支援 Windows、macOS、Linux 與 Web。",
+  "settings__about_p1": "Any Listen 是一款免費開源的跨平台音訊播放器，支援桌面裝置 (Windows、macOS、Linux)、行動裝置 (Android) 與 Web 伺服器。",
   "settings__about_p2": "我們會保持應用程式清爽純淨；若它對你有幫助且條件允許，歡迎透過贊助支持開發。",
   "settings__about_p3": "使用中若遇到問題或有建議，歡迎前往 GitHub 提交 issue。",
   "settings__about_p4": "專案首頁：",
