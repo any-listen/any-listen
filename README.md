@@ -6,7 +6,7 @@
 
 **English** | [简体中文](./docs/README_zh.md) | [繁體中文](./docs/README_zh-tw.md)
 
-This project is under active development and currently provides both a **Desktop version** and a **Web service version**.
+This project is under active development and currently provides a **desktop version**, a **mobile version (Android)**, and a **web service version**.
 
 ## Features
 
@@ -17,9 +17,12 @@ This project is under active development and currently provides both a **Desktop
 - Experimental audio effects
 - Karaoke lyrics and title bar lyrics
 
-## Desktop Version
+## Desktop & Mobile Version
 
-Grab the latest release and install it from: [https://github.com/any-listen/any-listen-desktop/releases](https://github.com/any-listen/any-listen-desktop/releases)
+Grab the latest release and install it:
+
+- Desktop version: [https://github.com/any-listen/any-listen-desktop/releases](https://github.com/any-listen/any-listen-desktop/releases)
+- Mobile version: [https://github.com/any-listen/any-listen-mobile/releases](https://github.com/any-listen/any-listen-mobile/releases)
 
 ## Web Version
 

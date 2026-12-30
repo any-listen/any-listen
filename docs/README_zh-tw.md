@@ -6,7 +6,7 @@
 
 [English](../README.md) | [简体中文](README_zh.md) | **繁體中文**
 
-專案仍在積極開發中，目前提供 **桌面版** 與 **網頁版服務**。
+專案仍在積極開發中，目前提供 **桌面版**、**行動版（Android）** 與 **網頁版服務**。
 
 ## 特性
 
@@ -17,9 +17,12 @@
 - 實驗性音效
 - 卡拉 OK 歌詞、標題列歌詞
 
-## 桌面版
+## 桌面版 & 行動版
 
-前往 Release 下載最新版本並安裝即可：[https://github.com/any-listen/any-listen-desktop/releases](https://github.com/any-listen/any-listen-desktop/releases)
+前往 Release 下載最新版本並安裝即可：
+
+- 桌面版：[https://github.com/any-listen/any-listen-desktop/releases](https://github.com/any-listen/any-listen-desktop/releases)
+- 行動版：[https://github.com/any-listen/any-listen-mobile/releases](https://github.com/any-listen/any-listen-mobile/releases)
 
 ## 網頁版
 
