@@ -1,3 +1,5 @@
+import { getStoredThemeDark } from '@/shared/nativeModules/app'
+
 const DEFAULT_THEME = {
   colors: {
     '--color-primary': 'rgb(79, 98, 208)',
@@ -293,7 +295,13 @@ export const buildThemeColors = (colors: Theme['colors'], extInfo: Theme['extInf
   }
 }
 
-const defaultTheme = buildThemeColors(DEFAULT_THEME.colors, DEFAULT_THEME.extInfo, false)
+const initialIsDark = getStoredThemeDark()
+const startupBackground = initialIsDark ? '#000000' : '#ffffff'
+const defaultTheme = {
+  ...buildThemeColors(DEFAULT_THEME.colors, DEFAULT_THEME.extInfo, initialIsDark),
+  '--color-content-background': startupBackground,
+  '--color-main-background': startupBackground,
+}
 export interface InitState {
   theme: {
     id: string
@@ -312,13 +320,13 @@ export const themeState: InitState = {
   theme: {
     id: 'default',
     name: 'default',
-    isDark: false,
+    isDark: initialIsDark,
     isCustom: false,
     config: {
       themeColors: DEFAULT_THEME.colors,
       extInfo: DEFAULT_THEME.extInfo,
     },
   },
-  currentTheme: { colors: defaultTheme, isDark: false },
+  currentTheme: { colors: defaultTheme, isDark: initialIsDark },
   isPreview: false,
 }

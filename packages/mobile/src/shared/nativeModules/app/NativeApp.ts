@@ -20,6 +20,7 @@ export interface Spec extends TurboModule {
   shareText: (shareTitle: string, title: string, text: string) => Promise<void>
   getSystemLocale: () => Promise<string>
   getWindowSize: () => NativeWindowSize
+  getStoredThemeDark: () => boolean
   setNavigationBarAppearance: (isDark: boolean) => Promise<void>
   isIgnoringBatteryOptimization: () => Promise<boolean>
   handleRequestIgnoreBatteryOptimization: () => Promise<boolean>

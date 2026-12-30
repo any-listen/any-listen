@@ -62,6 +62,7 @@ export const onScreenStateChange = (handler: (state: 'ON' | 'OFF') => void): (()
 }
 
 export const getWindowSize = NativeApp.getWindowSize
+export const getStoredThemeDark = NativeApp.getStoredThemeDark
 export const setNavigationBarAppearance = NativeApp.setNavigationBarAppearance
 
 export const onWindowSizeChange = (handler: (size: NativeWindowSize) => void): (() => void) => {

@@ -18,6 +18,7 @@ import android.view.Window
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
 import androidx.window.layout.WindowMetricsCalculator
+import cn.toside.anylisten.mobile.ThemePrefs
 import cn.toside.anylisten.mobile.modules.NativeAppSpec
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ActivityEventListener
@@ -201,14 +202,18 @@ class AppModule(context: ReactApplicationContext) :
 
   override fun getWindowSize(): WritableMap = windowSizeMap(readWindowSize())
 
+  override fun getStoredThemeDark(): Boolean = ThemePrefs.isDark(appContext)
+
   override fun setNavigationBarAppearance(isDark: Boolean, promise: Promise) {
     darkNavigationBar = isDark
+    ThemePrefs.setDark(appContext, isDark)
     val activity = appContext.currentActivity
     if (activity == null || activity.isFinishing || activity.isDestroyed) {
       promise.resolve(null)
       return
     }
     activity.runOnUiThread {
+      ThemePrefs.applyWindowBackground(activity.window, isDark)
       applyNavigationBarAppearanceToAllWindows(activity, isDark)
       promise.resolve(null)
     }
