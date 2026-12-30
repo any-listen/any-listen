@@ -36,7 +36,5 @@ const useStyle = createStyleHook({
   content: {
     flex: 1,
     minWidth: 0,
-    marginLeft: 8,
-    marginRight: 8,
   },
 })

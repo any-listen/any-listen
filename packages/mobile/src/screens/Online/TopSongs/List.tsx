@@ -4,6 +4,7 @@ import { FlatList, View, type ListRenderItem, type StyleProp, type ViewStyle } f
 import { createStyleHook } from '@/app/hooks'
 import Loading from '@/components/base/Loading'
 import Empty from '@/components/material/Empty'
+import { PADDING_HORIZONTAL } from '@/shared/constants'
 import type { OnlineSource } from '@/viewModules/resource/online/shared'
 import { openOnlineTopSongsItem } from '@/viewModules/resource/online/store/action'
 import { getData } from '@/viewModules/resource/topSongs/list/actions'
@@ -68,6 +69,7 @@ export default TopSongsList
 const useStyles = createStyleHook({
   root: {
     flex: 1,
+    marginHorizontal: PADDING_HORIZONTAL,
   },
   list: {
     flex: 1,

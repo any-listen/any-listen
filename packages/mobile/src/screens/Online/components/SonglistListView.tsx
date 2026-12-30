@@ -4,6 +4,7 @@ import { FlatList, View, type ListRenderItem, type StyleProp, type ViewStyle } f
 import { createStyleHook } from '@/app/hooks'
 import Loading from '@/components/base/Loading'
 import Empty from '@/components/material/Empty'
+import { PADDING_HORIZONTAL, PADDING_VERTICAL } from '@/shared/constants'
 import { openOnlineSonglistItem, selectOnlinePage } from '@/viewModules/resource/online/store/action'
 
 import { useOnlineContentInsets } from './Header'
@@ -71,12 +72,13 @@ export default SonglistListView
 const useStyles = createStyleHook({
   root: {
     flex: 1,
+    marginHorizontal: PADDING_HORIZONTAL,
   },
   list: {
     flex: 1,
   },
   content: {
-    paddingBottom: 12,
+    paddingBottom: PADDING_VERTICAL,
   },
   empty: {
     paddingVertical: 40,

@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react'
 
+import { createStyleHook } from '@/app/hooks'
 import SideList from '@/components/common/SideList'
 import { extI18n } from '@/viewModules/extension/i18n'
 import { useExtensionI18nVersion } from '@/viewModules/extension/reactive'
@@ -14,6 +15,7 @@ interface SourceListProps {
 }
 
 const SourceList = memo(({ sources, activeId, onChange }: SourceListProps) => {
+  const styles = useStyles()
   const contentInsets = useOnlineContentInsets()
   const i18nVersion = useExtensionI18nVersion()
   const items = useMemo(
@@ -24,9 +26,18 @@ const SourceList = memo(({ sources, activeId, onChange }: SourceListProps) => {
 
   if (!sources.length) return null
 
-  return <SideList data={items} activeId={activeId} contentInsets={contentInsets} onChange={onChange} />
+  return <SideList data={items} activeId={activeId} contentInsets={contentInsets} style={styles.list} onChange={onChange} />
 })
 
 SourceList.displayName = 'OnlineSourceList'
 
 export default SourceList
+
+// 在线来源列表宽度比设置页侧栏更窄，避免占用过多内容区空间
+const useStyles = createStyleHook({
+  list: {
+    width: '22%',
+    minWidth: 76,
+    maxWidth: 140,
+  },
+})

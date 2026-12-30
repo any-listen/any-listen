@@ -113,7 +113,7 @@ export const useListItemStyle = createStyleHook({
     height: 64,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     paddingHorizontal: PADDING_HORIZONTAL,
   },
   picWrap: {

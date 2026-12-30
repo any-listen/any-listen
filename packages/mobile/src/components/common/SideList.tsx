@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo } from 'react'
-import { FlatList, TouchableOpacity, View, type ListRenderItem } from 'react-native'
+import { FlatList, TouchableOpacity, View, type ListRenderItem, type StyleProp, type ViewStyle } from 'react-native'
 
 import { createStyleHook } from '@/app/hooks'
 import AngleRightIcon from '@/assets/svgs/angle-right-solid.svg'
@@ -57,10 +57,11 @@ export interface SideListProps {
   data: readonly SideListItem[]
   activeId?: string
   contentInsets: SideListContentInsets
+  style?: StyleProp<ViewStyle>
   onChange: (id: string) => void
 }
 
-function SideList({ data, activeId, contentInsets, onChange }: SideListProps) {
+function SideList({ data, activeId, contentInsets, style, onChange }: SideListProps) {
   const styles = useStyles()
   const colors = useColors()
 
@@ -72,8 +73,9 @@ function SideList({ data, activeId, contentInsets, onChange }: SideListProps) {
         marginTop: contentInsets.top,
         marginBottom: contentInsets.bottom + styles.list.marginBottom,
       },
+      style,
     ],
-    [colors, contentInsets.bottom, contentInsets.top, styles.list]
+    [colors, contentInsets.bottom, contentInsets.top, styles.list, style]
   )
 
   const renderItem = useCallback<ListRenderItem<SideListItem>>(
