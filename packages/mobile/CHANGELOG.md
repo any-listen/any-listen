@@ -6,6 +6,24 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [0.1.5](https://github.com/any-listen/any-listen-mobile/compare/v0.1.4...v0.1.5) - 2026-12-30
+
+<!--- @lang: en-us -->
+
+### Improved
+
+- Improved the spacing of the song search list for online resources ([#618](https://github.com/any-listen/any-listen/issues/618)).
+- Improved native theme color adaptation.
+
+---
+
+<!--- @lang: zh-cn -->
+
+### 优化
+
+- 优化在线资源歌曲搜索列表的间距（[#618](https://github.com/any-listen/any-listen/issues/618)）。
+- 优化原生主题颜色适配。
+
 ## [0.1.4](https://github.com/any-listen/any-listen-mobile/compare/v0.1.3...v0.1.4) - 2026-12-30
 
 <!--- @lang: en-us -->
