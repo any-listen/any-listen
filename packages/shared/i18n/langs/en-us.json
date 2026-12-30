@@ -438,7 +438,7 @@
   "player__volume_muted": "Muted",
   "playlist__history": "History",
   "playlist__queue": "Queue",
-  "quality.master": "Master",
+  "quality.master": "MSTR",
   "quit": "Quit",
   "remove_duplicate_module.remove_music_failed": "Failed to remove track: {msg}",
   "save_as_local_list": "Save as standard playlist",
