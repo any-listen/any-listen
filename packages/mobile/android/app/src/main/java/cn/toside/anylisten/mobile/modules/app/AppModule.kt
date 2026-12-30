@@ -14,6 +14,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.DisplayMetrics
+import android.view.Window
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
 import androidx.window.layout.WindowMetricsCalculator
@@ -24,10 +25,13 @@ import com.facebook.react.bridge.LifecycleEventListener
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.WritableMap
+import com.facebook.react.interfaces.ExtraWindowEventListener
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import java.io.File
 import java.io.IOException
 import java.util.ArrayDeque
+import java.util.Collections
+import java.util.WeakHashMap
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -37,7 +41,8 @@ class AppModule(context: ReactApplicationContext) :
     NativeAppSpec(context),
     ActivityEventListener,
     ComponentCallbacks,
-    LifecycleEventListener {
+    LifecycleEventListener,
+    ExtraWindowEventListener {
   private data class WindowSize(val width: Int, val height: Int, val rawWidth: Int, val rawHeight: Int, val scale: Float)
 
   private val appContext = context
@@ -49,6 +54,7 @@ class AppModule(context: ReactApplicationContext) :
   private var pendingInstall: Pair<File, Promise>? = null
   private var lastWindowSize: WindowSize? = null
   private var darkNavigationBar: Boolean? = null
+  private val extraWindows: MutableSet<Window> = Collections.newSetFromMap(WeakHashMap())
 
   private val screenReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
@@ -64,6 +70,7 @@ class AppModule(context: ReactApplicationContext) :
   init {
     appContext.addActivityEventListener(this)
     appContext.addLifecycleEventListener(this)
+    appContext.addExtraWindowEventListener(this)
     appContext.registerComponentCallbacks(this)
     val filter = IntentFilter().apply {
       addAction(Intent.ACTION_SCREEN_ON)
@@ -202,7 +209,7 @@ class AppModule(context: ReactApplicationContext) :
       return
     }
     activity.runOnUiThread {
-      applyNavigationBarAppearance(activity, isDark)
+      applyNavigationBarAppearanceToAllWindows(activity, isDark)
       promise.resolve(null)
     }
   }
@@ -286,7 +293,7 @@ class AppModule(context: ReactApplicationContext) :
     darkNavigationBar?.let { isDark ->
       val activity = appContext.currentActivity
       if (activity != null && !activity.isFinishing && !activity.isDestroyed) {
-        activity.runOnUiThread { applyNavigationBarAppearance(activity, isDark) }
+        activity.runOnUiThread { applyNavigationBarAppearanceToAllWindows(activity, isDark) }
       }
     }
   }
@@ -295,10 +302,24 @@ class AppModule(context: ReactApplicationContext) :
 
   override fun onHostDestroy() = Unit
 
+  override fun onExtraWindowCreate(window: Window) {
+    synchronized(extraWindows) { extraWindows.add(window) }
+    val isDark = darkNavigationBar ?: appContext.currentActivity?.window?.let { activityWindow ->
+      val controller = WindowCompat.getInsetsController(activityWindow, activityWindow.decorView)
+      !controller.isAppearanceLightNavigationBars
+    } ?: return
+    applyNavigationBarAppearance(window, isDark)
+  }
+
+  override fun onExtraWindowDestroy(window: Window) {
+    synchronized(extraWindows) { extraWindows.remove(window) }
+  }
+
   override fun invalidate() {
     cacheExecutor.shutdown()
     appContext.removeActivityEventListener(this)
     appContext.removeLifecycleEventListener(this)
+    appContext.removeExtraWindowEventListener(this)
     appContext.unregisterComponentCallbacks(this)
     try {
       appContext.unregisterReceiver(screenReceiver)
@@ -407,10 +428,17 @@ class AppModule(context: ReactApplicationContext) :
     }
   }
 
+  private fun applyNavigationBarAppearanceToAllWindows(activity: Activity, isDark: Boolean) {
+    applyNavigationBarAppearance(activity.window, isDark)
+    val windows = synchronized(extraWindows) { extraWindows.toList() }
+    for (window in windows) {
+      applyNavigationBarAppearance(window, isDark)
+    }
+  }
+
   @Suppress("DEPRECATION")
-  private fun applyNavigationBarAppearance(activity: Activity, isDark: Boolean) {
+  private fun applyNavigationBarAppearance(window: Window, isDark: Boolean) {
     try {
-      val window = activity.window
       val controller = WindowCompat.getInsetsController(window, window.decorView)
       // Transparent navigation bar lets the themed page background show through; disable the
       // system contrast scrim so the bar color follows the app theme on Android 10-14 too.
