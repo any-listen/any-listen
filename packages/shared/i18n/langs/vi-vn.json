@@ -702,7 +702,7 @@
   "settings.update.unknown": "Không rõ",
   "settings.update.unknown_tip": "❓ Không thể kiểm tra phiên bản mới nhất. Bạn hãy mở trang phát hành trong phần Giới thiệu để kiểm tra thủ công.",
   "settings__about": "Giới thiệu Any Listen",
-  "settings__about_p1": "Any Listen là trình phát âm thanh miễn phí, mã nguồn mở dành cho Windows, macOS, Linux và web.",
+  "settings__about_p1": "Any Listen là trình phát âm thanh miễn phí, mã nguồn mở dành cho máy tính để bàn (Windows, macOS, Linux), di động (Android) và máy chủ web.",
   "settings__about_p2": "Chúng tôi hướng đến một ứng dụng gọn gàng và tập trung vào chức năng chính. Nếu thấy ứng dụng hữu ích và muốn hỗ trợ dự án, bạn có thể cân nhắc ủng hộ.",
   "settings__about_p3": "Nếu có góp ý hoặc gặp sự cố, bạn có thể gửi phản hồi qua mục Issues trên GitHub.",
   "settings__about_p4": "Trang chủ dự án:",

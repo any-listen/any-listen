@@ -703,7 +703,7 @@
   "settings.update.unknown": "Unknown",
   "settings.update.unknown_tip": "❓ Failed to check for the latest version. Open the releases page from the About section to check manually.",
   "settings__about": "About Any Listen",
-  "settings__about_p1": "Any Listen is a free, open-source audio player for Windows, macOS, Linux, and the web.",
+  "settings__about_p1": "Any Listen is a free, open-source audio player for desktop (Windows, macOS, Linux), mobile (Android) and web server.",
   "settings__about_p2": "We aim to keep it clean and focused. If you find it useful and want to support the project, consider making a donation.",
   "settings__about_p3": "If you have feedback or run into issues, feel free to open an issue on GitHub.",
   "settings__about_p4": "Project homepage:",
