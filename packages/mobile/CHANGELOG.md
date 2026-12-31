@@ -20,7 +20,7 @@ Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ### 新增
 
-- 内置 **「Inter」** 字体。默认开启。可至 _设置 > 基本设置_ 更改（[#622](https://github.com/any-listen/any-listen/issues/622)）。
+- 内置 **「Inter」** 字体。默认开启。可至 _设置 > 常规_ 更改（[#622](https://github.com/any-listen/any-listen/issues/622)）。
 
 ## [0.2.1](https://github.com/any-listen/any-listen-mobile/compare/v0.2.0...v0.2.1) - 2026-12-31
 
