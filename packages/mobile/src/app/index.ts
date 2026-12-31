@@ -1,10 +1,12 @@
 import { DEFAULT_LANG } from '@any-listen/common/constants'
 import { Appearance, AppState } from 'react-native'
 
+import { commandEvent } from '@/modules/command/event'
 import { logs } from '@/modules/logs'
 // import { startCheckUpdateTimeout, update } from '@/shared/update'
 import { onWindowSizeChange } from '@/shared/nativeModules/app'
 import { Dirs, joinPath, mkdir } from '@/shared/nativeModules/fileSystem'
+import { exitApp } from '@/shared/tools'
 import { startCheckUpdateTimeout, update } from '@/shared/update'
 
 import { version } from '../../package.json'
@@ -72,6 +74,9 @@ const listenerAppEvent = () => {
   appEvent.on('inited', () => {
     if (__DEV__) return
     void startCheckUpdateTimeout()
+  })
+  commandEvent.register('exit', async () => {
+    await exitApp()
   })
   update.on('checking_for_update', () => {
     appState.version.status = 'checking'

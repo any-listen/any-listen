@@ -3,6 +3,7 @@ import { NativeEventEmitter } from 'react-native'
 
 import type { NativeWindowSize } from './NativeApp'
 import NativeApp from './NativeApp'
+import type { AppIcon } from './types'
 
 const appEmitter = new NativeEventEmitter()
 const SCREEN_STATE_EVENT = 'AppScreenState'
@@ -64,6 +65,10 @@ export const onScreenStateChange = (handler: (state: 'ON' | 'OFF') => void): (()
 export const getWindowSize = NativeApp.getWindowSize
 export const getStoredThemeDark = NativeApp.getStoredThemeDark
 export const setNavigationBarAppearance = NativeApp.setNavigationBarAppearance
+
+export type { AppIcon } from './types'
+/** Switches the launcher icon between the default icon and the bundled alternate icon sets. */
+export const setAppIcon = async (icon: AppIcon) => NativeApp.setAppIcon(icon)
 
 export const onWindowSizeChange = (handler: (size: NativeWindowSize) => void): (() => void) => {
   const subscription = appEmitter.addListener(WINDOW_SIZE_EVENT, (size: unknown) => {

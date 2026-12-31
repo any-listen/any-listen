@@ -26,7 +26,7 @@ const MAIN_MOBILE_COMMANDS = [
 
 export const VIEW_MAIN_HIDDEN_COMMANDS = [] as const
 
-export const MAIN_HIDDEN_COMMANDS = ['hide', 'show'] as const
+export const MAIN_HIDDEN_COMMANDS = [] as const
 
 export const VIEW_MAIN_COMMANDS = VIEW_MAIN_COMMON_COMMANDS
 export const MAIN_COMMANDS = MAIN_MOBILE_COMMANDS

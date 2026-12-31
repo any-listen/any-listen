@@ -1,15 +1,21 @@
 <!--- @lang: en-us -->
 
+### Added
+
+- Added an **App Icon Style** option under _Settings > Other_ ([#625](https://github.com/any-listen/any-listen/issues/625)).
+
 ### Improved
 
-- Improved the spacing of the song search list for online resources ([#618](https://github.com/any-listen/any-listen/issues/618)).
-- Improved native theme color adaptation.
+- Added a **Stop Playback** button to the system notification bar; tapping it will completely exit the app ([#628](https://github.com/any-listen/any-listen/issues/628)).
 
 ---
 
 <!--- @lang: zh-cn -->
 
+### 新增
+
+- 新增 **「启动图标样式」** 选项，位于 _设置 > 其他_（[#625](https://github.com/any-listen/any-listen/issues/625)）。
+
 ### 优化
 
-- 优化在线资源歌曲搜索列表的间距（[#618](https://github.com/any-listen/any-listen/issues/618)）。
-- 优化原生主题颜色适配。
+- 系统通知栏新增 **「停止播放」** 按钮，点击后会完全退出应用（[#628](https://github.com/any-listen/any-listen/issues/628)）。

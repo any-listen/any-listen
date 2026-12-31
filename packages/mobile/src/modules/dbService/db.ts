@@ -80,6 +80,13 @@ export const init = async (dataPath: string): Promise<boolean | null> => {
   return dbFileExists
 }
 
+export const closeDB = () => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  if (!db) return
+  db.close()
+  db = null as unknown as DB
+}
+
 // 获取数据库实例
 export const getDB = (): DB => db
 

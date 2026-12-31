@@ -64,6 +64,7 @@ const defaultSetting: AnyListen.AppSettingMobile = {
   'theme.lightId': 'blue2',
   'theme.darkId': 'black',
   'theme.fontShadow': false,
+  'theme.icon.id': 'blue',
 
   'extension.onlineExtensionHost': '',
   'extension.ghMirrorHosts': 'https://ghproxy.net\nhttps://gh-proxy.com\nhttps://ghproxy.cn\nhttps://github.moeyy.xyz',
@@ -72,6 +73,7 @@ const defaultSetting: AnyListen.AppSettingMobile = {
 // 使用新年皮肤
 if (new Date().getMonth() < 2) {
   defaultSetting['theme.id'] = 'happy_new_year'
+  defaultSetting['theme.icon.id'] = 'new_year'
 }
 
 export default defaultSetting

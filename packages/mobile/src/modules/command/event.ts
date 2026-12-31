@@ -20,32 +20,8 @@ class MainEvent extends ExecEvent {
     return this.executeEvent(command, ...args)
   }
 
-  async minimize() {
-    return this.executeEvent('minimize')
-  }
-
-  async fullscreenToggle(fullscreen?: boolean) {
-    return this.executeEvent('fullscreenToggle', fullscreen)
-  }
-
-  async close(isForce: boolean) {
-    return this.executeEvent('close', isForce)
-  }
-
   async exit() {
     return this.executeEvent('exit')
-  }
-
-  async hide() {
-    return this.executeEvent('hide')
-  }
-
-  async show() {
-    return this.executeEvent('show')
-  }
-
-  async hideToggle() {
-    return this.executeEvent('hideToggle')
   }
 
   async 'desktopLyric.showToggle'() {

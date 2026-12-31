@@ -3,7 +3,7 @@ import { CANCELED_ERROR_MSG } from '@any-listen/common/constants'
 import { buildRealPublicPath } from '@any-listen/common/tools'
 // import ExtraDimensions from 'react-native-extra-dimensions-android'
 // import Clipboard from '@react-native-clipboard/clipboard'
-import { Platform, BackHandler, Linking, Alert, Appearance, PermissionsAndroid, StyleSheet } from 'react-native'
+import { Platform, Linking, Alert, Appearance, PermissionsAndroid, StyleSheet } from 'react-native'
 import { stringMd5 } from 'react-native-quick-md5'
 
 import { appState } from '@/app'
@@ -11,6 +11,8 @@ import { windowSizeTools } from '@/app/windowSizeTools'
 import { showSimpleConfirmModal } from '@/components/apis/dialog'
 import { showNotify } from '@/components/apis/notify'
 import { i18n } from '@/i18n'
+import { closeDB } from '@/modules/dbService/db'
+import { exitApp as utilExitApp } from '@/shared/nativeModules/app'
 import {
   isIgnoringBatteryOptimization,
   isNotificationsEnabled,
@@ -31,6 +33,7 @@ import {
 } from '@/shared/nativeModules/fileSystem'
 import { clearBackgroundTimeout, setBackgroundTimeout } from '@/shared/nativeModules/utils'
 import { getData, removeData, setData } from '@/shared/storage'
+import { release } from '@/viewModules/player/store/actions'
 
 import { storageDataPrefix } from './constants'
 import { scaleSizeH, scaleSizeW, setSpText } from './pixelRatio'
@@ -73,8 +76,19 @@ export const requestStoragePermission = async () => {
 
 export const openUrl = async (url: string): Promise<void> => Linking.canOpenURL(url).then(async () => Linking.openURL(url))
 
-export const exitApp = () => {
-  BackHandler.exitApp()
+let isDestroying = false
+export const exitApp = async () => {
+  if (isDestroying) return
+  isDestroying = true
+  await Promise.all([
+    // hideDesktopLyric(),
+    release(),
+    // hideDesktopLyricView(),
+  ]).finally(async () => {
+    closeDB()
+    isDestroying = false
+    await utilExitApp()
+  })
 }
 
 export const handleSaveFile = async (path: string, data: unknown) => {

@@ -4,14 +4,19 @@ import android.app.Activity
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.ComponentCallbacks
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
+import android.os.Process
 import android.provider.Settings
 import android.util.DisplayMetrics
 import android.view.Window
@@ -45,6 +50,7 @@ class AppModule(context: ReactApplicationContext) :
     LifecycleEventListener,
     ExtraWindowEventListener {
   private data class WindowSize(val width: Int, val height: Int, val rawWidth: Int, val rawHeight: Int, val scale: Float)
+  private data class AppIconEntry(val alias: String, val enabledByDefault: Boolean)
 
   private val appContext = context
   private val installLock = Any()
@@ -93,8 +99,14 @@ class AppModule(context: ReactApplicationContext) :
       return
     }
     activity.runOnUiThread {
-      activity.finishAffinity()
+      // 使用 finishAndRemoveTask 同时将任务从最近任务列表中移除
+      activity.finishAndRemoveTask()
       promise.resolve(null)
+      // 延迟一小段时间,待 Activity 销毁、服务停止等清理完成后直接结束进程,
+      // 避免进程以空进程形式驻留,确保后台播放服务彻底退出
+      Handler(Looper.getMainLooper()).postDelayed({
+        Process.killProcess(Process.myPid())
+      }, 300)
     }
   }
 
@@ -203,6 +215,56 @@ class AppModule(context: ReactApplicationContext) :
   override fun getWindowSize(): WritableMap = windowSizeMap(readWindowSize())
 
   override fun getStoredThemeDark(): Boolean = ThemePrefs.isDark(appContext)
+
+  override fun setAppIcon(icon: String, promise: Promise) {
+    val entry = APP_ICON_ALIASES[icon]
+    if (entry == null) {
+      promise.reject("E_APP_ICON", "Unsupported app icon: $icon")
+      return
+    }
+    try {
+      val packageManager = appContext.packageManager
+      val packageName = appContext.packageName
+      val aliasStatesMatch =
+          APP_ICON_ALIASES.all { (name, candidate) ->
+            val component = ComponentName(packageName, "$packageName.${candidate.alias}")
+            isAppIconAliasEnabled(packageManager, component, candidate) == (name == icon)
+          }
+      // Skip the redundant package component updates when the requested icon is already active.
+      if (aliasStatesMatch) {
+        promise.resolve(null)
+        return
+      }
+      // Enable the selected alias first so the launcher always has an entry to show.
+      packageManager.setComponentEnabledSetting(
+          ComponentName(packageName, "$packageName.${entry.alias}"),
+          PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+          PackageManager.DONT_KILL_APP,
+      )
+      APP_ICON_ALIASES.forEach { (name, other) ->
+        if (name == icon) return@forEach
+        packageManager.setComponentEnabledSetting(
+            ComponentName(packageName, "$packageName.${other.alias}"),
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            PackageManager.DONT_KILL_APP,
+        )
+      }
+      promise.resolve(null)
+    } catch (error: Exception) {
+      promise.reject("E_APP_ICON", error.message ?: "Unable to switch app icon", error)
+    }
+  }
+
+  private fun isAppIconAliasEnabled(
+      packageManager: PackageManager,
+      component: ComponentName,
+      entry: AppIconEntry,
+  ): Boolean =
+      when (packageManager.getComponentEnabledSetting(component)) {
+        PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+        PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> entry.enabledByDefault
+        else -> false
+      }
 
   override fun setNavigationBarAppearance(isDark: Boolean, promise: Promise) {
     darkNavigationBar = isDark
@@ -511,5 +573,12 @@ class AppModule(context: ReactApplicationContext) :
     private const val MAX_SHARE_TEXT_LENGTH = 256 * 1024
     private const val SCREEN_STATE_EVENT = "AppScreenState"
     private const val WINDOW_SIZE_EVENT = "AppWindowSize"
+    private val APP_ICON_ALIASES =
+        mapOf(
+            "default" to AppIconEntry("MainActivityDefault", false),
+            "dark" to AppIconEntry("MainActivityDark", false),
+            "blue" to AppIconEntry("MainActivityBlue", true),
+            "new_year" to AppIconEntry("MainActivityNewYear", false),
+        )
   }
 }

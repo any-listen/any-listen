@@ -22,6 +22,7 @@ export interface Spec extends TurboModule {
   getWindowSize: () => NativeWindowSize
   getStoredThemeDark: () => boolean
   setNavigationBarAppearance: (isDark: boolean) => Promise<void>
+  setAppIcon: (icon: string) => Promise<void>
   isIgnoringBatteryOptimization: () => Promise<boolean>
   handleRequestIgnoreBatteryOptimization: () => Promise<boolean>
   getAppCacheSize: () => Promise<number>

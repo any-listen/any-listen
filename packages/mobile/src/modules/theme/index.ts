@@ -1,4 +1,5 @@
 import { appEvent, appState } from '@/app'
+import { setAppIcon } from '@/shared/nativeModules/app'
 
 import { getAllThemes, getTheme, removeTheme as removeThemeData, saveTheme as saveThemeData } from './data'
 import { themeEvent } from './event'
@@ -21,6 +22,9 @@ export const initTheme = async () => {
       Object.assign(themeState, theme)
       themeEvent.theme_change(themeState)
     }
+    if (keys.includes('theme.icon.id')) {
+      void setAppIcon(appState.appSetting['theme.icon.id'])
+    }
   })
   appEvent.on('system_theme_change', async () => {
     if (appState.appSetting['theme.id'] == 'auto') {
@@ -29,6 +33,9 @@ export const initTheme = async () => {
       Object.assign(themeState, theme)
       themeEvent.theme_change(themeState)
     }
+  })
+  appEvent.on('inited', async () => {
+    void setAppIcon(appState.appSetting['theme.icon.id'])
   })
 }
 

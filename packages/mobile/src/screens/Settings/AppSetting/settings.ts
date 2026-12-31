@@ -325,6 +325,18 @@ export const settings: SettingSection[] = [
     name: 'settings.other',
     list: [
       {
+        field: 'theme.icon.id',
+        name: 'settings.other.app_icon',
+        description: 'settings.other.app_icon_desc',
+        type: 'radio',
+        enum: [
+          { value: 'default', name: 'settings.other.app_icon_default' },
+          { value: 'dark', name: 'settings.other.app_icon_dark' },
+          { value: 'blue', name: 'settings.other.app_icon_blue' },
+          { value: 'new_year', name: 'settings.other.app_icon_new_year' },
+        ],
+      },
+      {
         field: 'common.enableDebug',
         name: 'settings.common.enable_debug',
         description: 'settings.common.enable_debug_desc',

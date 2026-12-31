@@ -5,7 +5,7 @@ import { i18n } from '@/i18n'
 // import { breakChangeBackup, setBackupPath } from './backupTask'
 import { joinPath, unlink } from '@/shared/nativeModules/fileSystem'
 
-import { init, getDBPath } from './db'
+import { closeDB, init, getDBPath } from './db'
 import {
   dislike_list,
   download,
@@ -27,6 +27,7 @@ const common = {
   // setBackupPath: async (backupPath: string) => {
   //   await setBackupPath(backupPath)
   // },
+  closeDB,
 }
 
 export const initDBService = async () => {

@@ -79,13 +79,6 @@ class MainEvent extends ExecEvent {
   async focusSearchInput() {
     return this.executeEvent('focusSearchInput')
   }
-
-  async logout() {
-    return this.executeEvent('logout')
-  }
-  async maximizeToggle() {
-    return this.executeEvent('maximizeToggle')
-  }
 }
 
 type EventMethods = Omit<MainEvent, keyof ExecEvent | 'executeEvent'>

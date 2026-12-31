@@ -1,4 +1,4 @@
-import { executeLocalCommand } from '@/viewModules/command/actions'
+import { executeCommand, executeLocalCommand } from '@/viewModules/command/actions'
 
 import { addEventListener, type PlayerActionEvent } from '../player'
 import { pause, play, seekTo, skipNext, skipPrev, stop } from '../store/actions'
@@ -37,6 +37,9 @@ const handlePlayerAction = (action: PlayerActionEvent) => {
       const seekOffset = action.increment ?? 5000
       void executeLocalCommand('seekForward', seekOffset / 1000)
       break
+    }
+    case 'exit': {
+      void executeCommand('exit')
     }
   }
 }

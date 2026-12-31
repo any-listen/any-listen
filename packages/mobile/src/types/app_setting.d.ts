@@ -275,6 +275,11 @@ declare global {
       'theme.fontShadow': boolean
 
       /**
+       * 应用图标 id
+       */
+      'theme.icon.id': 'default' | 'dark' | 'blue' | 'new_year'
+
+      /**
        * 扩展仓库地址
        */
       'extension.onlineExtensionHost': string
