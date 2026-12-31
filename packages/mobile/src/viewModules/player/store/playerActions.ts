@@ -913,5 +913,9 @@ export const release = async () => {
   await setMediaInfo(null).catch((err: Error) => {
     console.warn('Failed to clear media session:', err)
   })
+}
+
+export const stopPlayer = async () => {
+  pause()
   await stopService()
 }

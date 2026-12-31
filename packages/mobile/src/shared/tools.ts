@@ -33,7 +33,7 @@ import {
 } from '@/shared/nativeModules/fileSystem'
 import { clearBackgroundTimeout, setBackgroundTimeout } from '@/shared/nativeModules/utils'
 import { getData, removeData, setData } from '@/shared/storage'
-import { release } from '@/viewModules/player/store/actions'
+import { stopPlayer } from '@/viewModules/player/store/playerActions'
 
 import { storageDataPrefix } from './constants'
 import { scaleSizeH, scaleSizeW, setSpText } from './pixelRatio'
@@ -82,7 +82,7 @@ export const exitApp = async () => {
   isDestroying = true
   await Promise.all([
     // hideDesktopLyric(),
-    release(),
+    stopPlayer(),
     // hideDesktopLyricView(),
   ]).finally(async () => {
     closeDB()
