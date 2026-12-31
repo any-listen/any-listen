@@ -6,6 +6,30 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [0.2.0](https://github.com/any-listen/any-listen-mobile/compare/v0.1.5...v0.2.0) - 2026-12-31
+
+<!--- @lang: en-us -->
+
+### Added
+
+- Added an **App Icon Style** option under _Settings > Other_ ([#625](https://github.com/any-listen/any-listen/issues/625)).
+
+### Improved
+
+- Added a **Stop Playback** button to the system notification bar; tapping it will completely exit the app ([#628](https://github.com/any-listen/any-listen/issues/628)).
+
+---
+
+<!--- @lang: zh-cn -->
+
+### 新增
+
+- 新增 **「启动图标样式」** 选项，位于 _设置 > 其他_（[#625](https://github.com/any-listen/any-listen/issues/625)）。
+
+### 优化
+
+- 系统通知栏新增 **「停止播放」** 按钮，点击后会完全退出应用（[#628](https://github.com/any-listen/any-listen/issues/628)）。
+
 ## [0.1.5](https://github.com/any-listen/any-listen-mobile/compare/v0.1.4...v0.1.5) - 2026-12-30
 
 <!--- @lang: en-us -->

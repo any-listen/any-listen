@@ -1,6 +1,6 @@
 {
   "name": "mobile",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -84,5 +84,5 @@
     "sqlcipher": false,
     "performanceMode": true
   },
-  "versionCode": 1005
+  "versionCode": 2000
 }
