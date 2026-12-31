@@ -6,6 +6,22 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [0.2.1](https://github.com/any-listen/any-listen-mobile/compare/v0.2.0...v0.2.1) - 2026-12-31
+
+<!--- @lang: en-us -->
+
+### Fixed
+
+- Fixed build failure.
+
+---
+
+<!--- @lang: zh-cn -->
+
+### 修复
+
+- 修复构建失败。
+
 ## [0.2.0](https://github.com/any-listen/any-listen-mobile/compare/v0.1.5...v0.2.0) - 2026-12-31
 
 <!--- @lang: en-us -->
