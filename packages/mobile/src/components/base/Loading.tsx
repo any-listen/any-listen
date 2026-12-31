@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Animated, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native'
+import { Animated, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native'
 
 import { createStyleHook } from '@/app/hooks'
 import Refresh from '@/assets/svgs/refresh.svg'
@@ -7,6 +7,7 @@ import { useI18n } from '@/i18n'
 import { useColors } from '@/viewModules/theme/reactive'
 
 import Button from './Button'
+import Text from './Text'
 
 export interface LoadingProps {
   loading: boolean

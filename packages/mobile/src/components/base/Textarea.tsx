@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 
 import { createStyleHook } from '@/app/hooks'
-import { useColors } from '@/viewModules/theme/reactive'
+import { useColors, useFontFamily } from '@/viewModules/theme/reactive'
 
 export interface TextareaProps extends Omit<TextInputProps, 'style' | 'value' | 'editable' | 'autoFocus'> {
   id?: string
@@ -55,6 +55,7 @@ const Textarea = memo(
     ) => {
       const styles = useStyles()
       const colors = useColors()
+      const fontFamily = useFontFamily()
       const inputRef = useRef<TextInputInstance>(null)
       const initialValue = value ?? ''
       const [innerValue, setInnerValue] = useState(initialValue)
@@ -126,10 +127,11 @@ const Textarea = memo(
             color: colors['--color-font'],
             backgroundColor: focused ? colors['--color-primary-background-hover'] : colors['--color-primary-background'],
             opacity: disabled ? 0.4 : 1,
+            fontFamily,
           },
           style,
         ],
-        [baseStyle, colors, focused, disabled, style]
+        [baseStyle, colors, focused, disabled, fontFamily, style]
       )
 
       return (

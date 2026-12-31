@@ -119,6 +119,12 @@ export const settings: SettingSection[] = [
         enum: [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5].map((value) => ({ value, label: `${value}x` })),
       },
       {
+        field: 'common.useAppFontFamily',
+        name: 'settings.basic.use_app_font_family',
+        description: 'settings.basic.use_app_font_family_desc',
+        type: 'boolean',
+      },
+      {
         field: 'common.navPosition',
         name: 'settings.basic.nav_position',
         type: 'radio',

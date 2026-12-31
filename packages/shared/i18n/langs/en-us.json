@@ -491,6 +491,8 @@
   "settings.basic.play_bar_time_style_countdown": "Countdown",
   "settings.basic.play_bar_time_style_full": "Full time",
   "settings.basic.play_bar_time_style_hidden": "Hidden",
+  "settings.basic.use_app_font_family": "Use built-in font",
+  "settings.basic.use_app_font_family_desc": "Use the built-in Inter font. When disabled, the system default font is used.",
   "settings.common.enable_debug": "Enable debug logging",
   "settings.common.enable_debug_desc": "Record debug logs when enabled. Turn this on only while debugging and turn it off afterward.",
   "settings.common.enable_trash": "Move deleted files or folders to the Recycle Bin / Trash",

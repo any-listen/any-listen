@@ -491,6 +491,8 @@
   "settings.basic.play_bar_time_style_countdown": "Đếm ngược",
   "settings.basic.play_bar_time_style_full": "Thời gian đầy đủ",
   "settings.basic.play_bar_time_style_hidden": "Ẩn",
+  "settings.basic.use_app_font_family": "Sử dụng phông chữ tích hợp",
+  "settings.basic.use_app_font_family_desc": "Sử dụng phông chữ Inter tích hợp. Khi tắt, phông chữ mặc định của hệ thống sẽ được sử dụng.",
   "settings.common.enable_debug": "Bật ghi nhật ký gỡ lỗi",
   "settings.common.enable_debug_desc": "Ghi nhật ký gỡ lỗi khi bật. Chỉ bật khi đang gỡ lỗi và tắt khi hoàn tất.",
   "settings.common.enable_trash": "Chuyển tệp hoặc thư mục vào thùng rác khi xóa",

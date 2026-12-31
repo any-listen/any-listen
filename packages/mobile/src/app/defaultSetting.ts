@@ -9,6 +9,7 @@ const defaultSetting: AnyListen.AppSettingMobile = {
   'common.allowPreRelease': false,
   'common.showChangeLog': true,
   'common.enableDebug': false,
+  'common.useAppFontFamily': true,
 
   'player.startupAutoPlay': false,
   'player.togglePlayMethod': 'listLoop',

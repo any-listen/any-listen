@@ -4,7 +4,7 @@ import { Image as RNImage, Platform, ScrollView, Text as RNText, View } from 're
 import { createStyleHook } from '@/app/hooks'
 import { defaultHeaders } from '@/shared/request'
 import { openUrl } from '@/shared/tools'
-import { useColors } from '@/viewModules/theme/reactive'
+import { useColors, useFontFamily } from '@/viewModules/theme/reactive'
 
 import { parseMarkdown, type BlockNode, type HeadingLevel, type InlineNode } from './parser'
 
@@ -14,8 +14,12 @@ const IMAGE_URL_RXP = /^(?:https?:\/\/|data:image\/)/i
 interface RenderContext {
   styles: ReturnType<typeof useStyles>
   colors: ReturnType<typeof useColors>
+  fontFamily: string | undefined
+  italicFontFamily: string | undefined
   handleUrl: (url: string) => void
 }
+
+const getFontFamilyStyle = (fontFamily: string | undefined) => (fontFamily ? { fontFamily } : null)
 
 const renderInline = (nodes: InlineNode[], ctx: RenderContext, keyPrefix: string): ReactNode[] =>
   nodes.map((node, index) => {
@@ -50,7 +54,7 @@ const renderInline = (nodes: InlineNode[], ctx: RenderContext, keyPrefix: string
         )
       case 'em':
         return (
-          <RNText key={key} style={ctx.styles.em}>
+          <RNText key={key} style={[ctx.styles.em, getFontFamilyStyle(ctx.italicFontFamily)]}>
             {renderInline(node.children, ctx, `${key}_`)}
           </RNText>
         )
@@ -108,9 +112,10 @@ interface MarkdownImageProps {
   alt: string
   styles: RenderContext['styles']
   colors: RenderContext['colors']
+  fontFamily: string | undefined
 }
 
-const MarkdownImage = memo(({ url, alt, styles, colors }: MarkdownImageProps) => {
+const MarkdownImage = memo(({ url, alt, styles, colors, fontFamily }: MarkdownImageProps) => {
   const [failed, setFailed] = useState(false)
   const [aspectRatio, setAspectRatio] = useState<number | null>(null)
   const resolvedUrl = IMAGE_URL_RXP.test(url) ? url : null
@@ -138,7 +143,10 @@ const MarkdownImage = memo(({ url, alt, styles, colors }: MarkdownImageProps) =>
 
   if (!resolvedUrl || failed) {
     return (
-      <RNText style={[styles.imageFallback, { color: colors['--color-primary'] }]} onPress={handleOpen}>
+      <RNText
+        style={[styles.imageFallback, getFontFamilyStyle(fontFamily), { color: colors['--color-primary'] }]}
+        onPress={handleOpen}
+      >
         {alt || url}
       </RNText>
     )
@@ -165,17 +173,38 @@ const renderBlocks = (blocks: BlockNode[], ctx: RenderContext, keyPrefix: string
     switch (block.type) {
       case 'heading':
         return (
-          <RNText key={key} style={[getHeadingStyle(block.level, ctx.styles), { color: ctx.colors['--color-font'] }]} selectable>
+          <RNText
+            key={key}
+            style={[
+              getHeadingStyle(block.level, ctx.styles),
+              getFontFamilyStyle(ctx.fontFamily),
+              { color: ctx.colors['--color-font'] },
+            ]}
+            selectable
+          >
             {renderInline(block.children, ctx, `${key}_`)}
           </RNText>
         )
       case 'paragraph': {
         if (block.children.length === 1 && block.children[0].type === 'image') {
           const image = block.children[0]
-          return <MarkdownImage key={key} url={image.url} alt={image.alt} styles={ctx.styles} colors={ctx.colors} />
+          return (
+            <MarkdownImage
+              key={key}
+              url={image.url}
+              alt={image.alt}
+              styles={ctx.styles}
+              colors={ctx.colors}
+              fontFamily={ctx.fontFamily}
+            />
+          )
         }
         return (
-          <RNText key={key} style={[ctx.styles.paragraph, { color: ctx.colors['--color-font'] }]} selectable>
+          <RNText
+            key={key}
+            style={[ctx.styles.paragraph, getFontFamilyStyle(ctx.fontFamily), { color: ctx.colors['--color-font'] }]}
+            selectable
+          >
             {renderInline(block.children, ctx, `${key}_`)}
           </RNText>
         )
@@ -201,7 +230,9 @@ const renderBlocks = (blocks: BlockNode[], ctx: RenderContext, keyPrefix: string
           <View key={key} style={ctx.styles.list}>
             {block.items.map((itemBlocks, itemIndex) => (
               <View key={`${key}_l${itemIndex}`} style={ctx.styles.listItem}>
-                <RNText style={[ctx.styles.listMarker, { color: ctx.colors['--color-font'] }]}>
+                <RNText
+                  style={[ctx.styles.listMarker, getFontFamilyStyle(ctx.fontFamily), { color: ctx.colors['--color-font'] }]}
+                >
                   {block.ordered ? `${block.start + itemIndex}.` : '•'}
                 </RNText>
                 <View style={ctx.styles.listItemContent}>{renderBlocks(itemBlocks, ctx, `${key}_l${itemIndex}_`)}</View>
@@ -222,6 +253,8 @@ export interface MarkdownProps {
 const Markdown = memo(({ content }: MarkdownProps) => {
   const styles = useStyles()
   const colors = useColors()
+  const fontFamily = useFontFamily()
+  const italicFontFamily = useFontFamily(true)
   const blocks = useMemo(() => parseMarkdown(content), [content])
 
   const handleUrl = useCallback((url: string) => {
@@ -229,7 +262,10 @@ const Markdown = memo(({ content }: MarkdownProps) => {
     void openUrl(url)
   }, [])
 
-  const ctx = useMemo<RenderContext>(() => ({ styles, colors, handleUrl }), [colors, handleUrl, styles])
+  const ctx = useMemo<RenderContext>(
+    () => ({ styles, colors, fontFamily, italicFontFamily, handleUrl }),
+    [colors, fontFamily, italicFontFamily, handleUrl, styles]
+  )
 
   return <>{renderBlocks(blocks, ctx, 'm')}</>
 })

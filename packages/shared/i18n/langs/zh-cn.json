@@ -491,6 +491,8 @@
   "settings.basic.play_bar_time_style_countdown": "倒计时",
   "settings.basic.play_bar_time_style_full": "完整时间",
   "settings.basic.play_bar_time_style_hidden": "不显示",
+  "settings.basic.use_app_font_family": "使用内置字体",
+  "settings.basic.use_app_font_family_desc": "使用应用内置的 Inter 字体，关闭后将使用系统默认字体。",
   "settings.common.enable_debug": "启用调试日志",
   "settings.common.enable_debug_desc": "启用后会记录调试日志；仅在排查问题时开启，完成后建议关闭。",
   "settings.common.enable_trash": "删除文件或文件夹时，将其移至系统回收站（macOS 为废纸篓）",

@@ -47,6 +47,11 @@ declare global {
       'common.enableDebug': boolean
 
       /**
+       * 是否使用应用自带的字体
+       */
+      'common.useAppFontFamily': boolean
+
+      /**
        * 启动时自动播放歌曲
        */
       'player.startupAutoPlay': boolean

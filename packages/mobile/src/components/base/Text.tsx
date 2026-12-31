@@ -11,8 +11,7 @@ import {
 import { useFontSize } from '@/app/hooks'
 import { useAnimateColor } from '@/shared/hooks/useAnimateColor'
 import { DEFAULT_DURATION, useAnimateNumber } from '@/shared/hooks/useAnimateNumber'
-import { setSpText } from '@/shared/pixelRatio'
-import { useColors, useTextShadow } from '@/viewModules/theme/reactive'
+import { useColors, useFontFamily, useTextShadow } from '@/viewModules/theme/reactive'
 import { InitState } from '@/viewModules/theme/store/state'
 
 type ThemeColorKey = keyof InitState['currentTheme']['colors']
@@ -40,9 +39,11 @@ const useBaseTextStyle = (
   colors: ReturnType<typeof useColors>
 ): TextStyle => {
   const fontSize = useFontSize(size)
+  const fontFamily = useFontFamily()
   return useMemo(() => {
     const baseStyle: TextStyle = {
       fontSize,
+      fontFamily,
       color: color ?? (colorKey ? colors[colorKey] : colors['--color-font']),
     }
     if (!textShadow) return baseStyle
@@ -52,7 +53,7 @@ const useBaseTextStyle = (
       textShadowOffset: { width: 0.2, height: 0.2 },
       textShadowRadius: 2,
     }
-  }, [fontSize, color, colorKey, textShadow, colors])
+  }, [fontSize, fontFamily, color, colorKey, textShadow, colors])
 }
 
 const TextBase = ({ style, size = 15, color, colorKey, children, ...props }: TextProps) => {
@@ -132,13 +133,15 @@ const AnimatedColorTextBase = ({
   const colors = useColors()
   const textShadow = useTextShadow()
   const fontSize = useFontSize(size)
+  const fontFamily = useFontFamily()
 
-  const [color] = useAnimateColor(_color ?? (colorKey ? colors[colorKey] : colors['--color-font']))
+  const [color] = useAnimateColor(_color ?? (colorKey ? colors[colorKey]! : colors['--color-font']))
   const [opacity] = useAnimateNumber(_opacity ?? 1, DEFAULT_DURATION, false)
 
   const baseStyle = useMemo(() => {
     const base: TextStyle = {
       fontSize,
+      fontFamily,
       color: color as unknown as ColorValue,
       opacity: opacity as unknown as number,
     }
@@ -149,7 +152,7 @@ const AnimatedColorTextBase = ({
       textShadowOffset: { width: 0.2, height: 0.2 },
       textShadowRadius: 2,
     }
-  }, [fontSize, color, opacity, textShadow, colors])
+  }, [fontSize, fontFamily, color, opacity, textShadow, colors])
 
   const textStyle = useMemo(() => [baseStyle, style] as _AnimatedTextProps['style'], [baseStyle, style])
 

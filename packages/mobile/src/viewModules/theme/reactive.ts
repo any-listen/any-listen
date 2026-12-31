@@ -13,6 +13,15 @@ const useCurrentTheme = () => useSyncExternalStore(subscribe, getCurrentThemeSna
 export const useColors = () => useCurrentTheme().colors
 export const useIsDark = () => useCurrentTheme().isDark
 
+export const APP_FONT_FAMILY = 'Inter'
+export const APP_ITALIC_FONT_FAMILY = 'InterItalic'
+
+export const useFontFamily = (italic = false): string | undefined => {
+  const useAppFont = useSettingValue('common.useAppFontFamily')
+  if (!useAppFont) return undefined
+  return italic ? APP_ITALIC_FONT_FAMILY : APP_FONT_FAMILY
+}
+
 export const useTextShadow = () => {
   return useSettingValue('theme.fontShadow')
 }

@@ -491,6 +491,8 @@
   "settings.basic.play_bar_time_style_countdown": "倒數計時",
   "settings.basic.play_bar_time_style_full": "完整時間",
   "settings.basic.play_bar_time_style_hidden": "不顯示",
+  "settings.basic.use_app_font_family": "使用內建字型",
+  "settings.basic.use_app_font_family_desc": "使用應用程式內建的 Inter 字型，關閉後將使用系統預設字型。",
   "settings.common.enable_debug": "啟用除錯記錄",
   "settings.common.enable_debug_desc": "啟用後會記錄除錯資訊；僅在排查問題時開啟，完成後建議關閉。",
   "settings.common.enable_trash": "刪除檔案或資料夾時，將其移至系統資源回收筒（macOS 為垃圾桶）",
