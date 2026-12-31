@@ -438,7 +438,6 @@
   "player__volume_muted": "已静音",
   "playlist__history": "播放记录",
   "playlist__queue": "播放队列",
-  "quality.master": "母带",
   "quit": "退出",
   "remove_duplicate_module.remove_music_failed": "曲目移除失败：{msg}",
   "save_as_local_list": "收藏为普通列表",

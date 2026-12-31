@@ -60,7 +60,7 @@ export const buildMusicName = (setting: AnyListen.AppSetting['download.fileName'
 }
 
 const labelMap: Record<AnyListen.Music.Quality, string> = {
-  master: 'MASTER',
+  master: 'MSTR',
   dolby: 'ATMOS',
   flac24bit: 'HR',
   flac: 'SQ',

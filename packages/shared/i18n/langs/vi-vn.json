@@ -438,7 +438,6 @@
   "player__volume_muted": "Đã tắt tiếng",
   "playlist__history": "Lịch sử",
   "playlist__queue": "Hàng đợi",
-  "quality.master": "MSTR",
   "quit": "Thoát",
   "remove_duplicate_module.remove_music_failed": "Không thể xóa bài hát: {msg}",
   "save_as_local_list": "Lưu thành danh sách phát thông thường",
