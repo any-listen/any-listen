@@ -14,18 +14,23 @@ export interface NavItemProps {
   icon: SvgComponent
   active: boolean
   activeBackgroundColor: string
+  width?: number
   onSelect: (route: NavRoute) => void
 }
 
-const NavItem = memo(({ route, label, icon, active, activeBackgroundColor, onSelect }: NavItemProps) => {
+const NavItem = memo(({ route, label, icon, active, activeBackgroundColor, width, onSelect }: NavItemProps) => {
   const styles = useStyle()
   const handlePress = useCallback(() => {
     onSelect(route)
   }, [onSelect, route])
 
   const itemStyle = useMemo<StyleProp<ViewStyle>>(
-    () => [styles.item, active ? { backgroundColor: activeBackgroundColor } : null],
-    [styles, active, activeBackgroundColor]
+    () => [
+      styles.item,
+      width != null ? { width } : styles.itemFlexible,
+      active ? { backgroundColor: activeBackgroundColor } : null,
+    ],
+    [styles, width, active, activeBackgroundColor]
   )
 
   return (
@@ -51,14 +56,18 @@ export default NavItem
 
 const useStyle = createStyleHook({
   item: {
-    flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 2,
-    // minWidth: 56,
-    width: 58,
+    minWidth: 56,
+    maxWidth: 80,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: BORDER_RADIUS,
+  },
+  itemFlexible: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
   },
 })
