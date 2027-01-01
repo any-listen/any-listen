@@ -6,6 +6,38 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [0.2.3](https://github.com/any-listen/any-listen-mobile/compare/v0.2.2...v0.2.3) - 2027-01-01
+
+<!--- @lang: en-us -->
+
+### Added
+
+- Added an **Onboarding Guide** mechanism. To trigger the guide again, reset it under _Settings > Other_.
+
+### Improved
+
+- Improved the player stop logic when exiting the application.
+
+### Fixed
+
+- Fixed an issue where input fields on the _Settings_ page could not save their contents.
+
+---
+
+<!--- @lang: zh-cn -->
+
+### 新增
+
+- 新增 **「新手引导」** 机制，如需再次触发引导，可在 _设置 > 其他_ 中重置引导。
+
+### 优化
+
+- 优化退出程序时的播放器停止逻辑。
+
+### 修复
+
+- 修复 _设置_ 界面中输入框内容无法保存的问题。
+
 ## [0.2.2](https://github.com/any-listen/any-listen-mobile/compare/v0.2.1...v0.2.2) - 2026-12-31
 
 <!--- @lang: en-us -->
