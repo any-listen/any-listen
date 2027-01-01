@@ -1,5 +1,7 @@
 <!--- @lang: en-us -->
 
+Any Listen Mobile (Android) has been released. Most features from the PC version are now supported, and missing features will continue to be added. Download and try it: [https://github.com/any-listen/any-listen-mobile/releases](https://github.com/any-listen/any-listen-mobile/releases).
+
 ### Added
 
 - Added an official maintenance badge to the extension interface ([#358](https://github.com/any-listen/any-listen/issues/358)).
@@ -20,6 +22,10 @@
 - Fixed an issue where the song information update time was not updated, which affects data merging in the data sync feature.
 - Fixed an issue where removing the currently playing song from the playlist did not automatically skip to the next song in non-shuffle playback mode.
 
+### Other
+
+- Updated Electron to v44 and dropped support for Linux armv7l ([#630](https://github.com/any-listen/any-listen/issues/630), [#274](https://github.com/any-listen/any-listen/issues/274)).
+
 ### Extension System
 
 - Updated the extension API parameters.
@@ -28,10 +34,12 @@
 
 <!--- @lang: zh-cn -->
 
+Any Listen 移动版（Android）已经发布，目前已支持 PC 端大部分功能，缺失功能会继续补齐，可以去下载体验：[https://github.com/any-listen/any-listen-mobile/releases](https://github.com/any-listen/any-listen-mobile/releases)。
+
 ### 新增
 
 - 在扩展界面添加官方维护徽章标识（[#358](https://github.com/any-listen/any-listen/issues/358)）。
-- 新增越南语翻译（[#595](https://github.com/any-listen/any-listen/issues/595), @khac88）。
+- 新增越南语翻译（[#595](https://github.com/any-listen/any-listen/issues/595)，@khac88）。
 
 ### 优化
 
@@ -47,6 +55,10 @@
 - 修复在不支持自动更新的系统上，**「自动更新」**选项未被禁用的问题（[#585](https://github.com/any-listen/any-listen/issues/585)）。
 - 修复歌曲信息更新时间未被更新的问题（这影响数据同步功能的数据合并）。
 - 修复非随机播放模式下移除播放列表内正在播放的歌曲时未自动切歌的问题。
+
+### 其他
+
+- 更新 Electron 到 v44，不再支持 Linux armv7l（[#630](https://github.com/any-listen/any-listen/issues/630)，[#274](https://github.com/any-listen/any-listen/issues/274)）。
 
 ### 扩展系统
 

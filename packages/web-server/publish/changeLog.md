@@ -1,5 +1,7 @@
 <!--- @lang: en-us -->
 
+Any Listen Mobile (Android) has been released. Most features from the PC version are now supported, and missing features will continue to be added. Download and try it: [https://github.com/any-listen/any-listen-mobile/releases](https://github.com/any-listen/any-listen-mobile/releases).
+
 ### Added
 
 - Added an official maintenance badge to the extension interface ([#358](https://github.com/any-listen/any-listen/issues/358)).
@@ -26,6 +28,8 @@
 ---
 
 <!--- @lang: zh-cn -->
+
+Any Listen 移动版（Android）已经发布，目前已支持 PC 端大部分功能，缺失功能会继续补齐，可以去下载体验：[https://github.com/any-listen/any-listen-mobile/releases](https://github.com/any-listen/any-listen-mobile/releases)。
 
 ### 新增
 

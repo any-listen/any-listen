@@ -29,7 +29,7 @@
     "publish:win_legacy:setup": "node build-config/build-pack.cjs target=win arch=x64 type=win_legacy_setup publish=always",
     "publish:win_legacy:green": "node build-config/build-pack.cjs target=win arch=x64,x86 type=win_legacy_green publish=always",
     "publish:mac": "node build-config/build-pack.cjs target=mac arch=x64,arm64 type=dmg publish=always",
-    "publish:linux": "node build-config/build-pack.cjs target=linux arch=x64,arm64,armv7l type=deb,appImage,rpm,pacman publish=always",
+    "publish:linux": "node build-config/build-pack.cjs target=linux arch=x64,arm64 type=deb,appImage,rpm,pacman publish=always",
     "publish": "node publish",
     "build": "vite build",
     "postinstall": "node ./build-config/post-install.cjs",
@@ -50,10 +50,10 @@
   "devDependencies": {
     "@any-listen/eslint": "workspace:@shared/eslint@*",
     "@any-listen/types": "workspace:@shared/types@*",
-    "electron": "^43.10.1",
+    "electron": "^44.13.4",
     "electron-builder": "26.18.0",
     "electron-debug": "^4.1.0",
-    "electron-to-chromium": "^1.5.515",
+    "electron-to-chromium": "^1.5.517",
     "tar": "^8.2.3",
     "vite": "^8.4.6"
   }
