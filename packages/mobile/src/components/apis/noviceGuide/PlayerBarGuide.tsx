@@ -24,6 +24,11 @@ const VERTICAL_OPACITY_IN_DURATION = 260
 const HORIZONTAL_MOVE_DISTANCE = 14
 const HINT_AREA_WIDTH = 48
 const VERTICAL_MOVE_RANGE = 7
+const TAP_RIPPLE_DURATION = 760
+const TAP_RIPPLE_PAUSE = 400
+const LONG_PRESS_OPACITY_IN_DURATION = 180
+const LONG_PRESS_FILL_DURATION = 900
+const LONG_PRESS_FILL_OUT_DURATION = 240
 
 const createPlayerBarMaskPath = (
   screenWidth: number,
@@ -64,6 +69,9 @@ const PlayerBarGuide = memo(({ onClose }: PlayerBarGuideProps) => {
   const [horizontalProgress] = useState(() => new Animated.Value(0))
   const [verticalProgress] = useState(() => new Animated.Value(0))
   const [verticalOpacity] = useState(() => new Animated.Value(0))
+  const [tapRippleProgress] = useState(() => new Animated.Value(0))
+  const [longPressFillProgress] = useState(() => new Animated.Value(0))
+  const [longPressFillOpacity] = useState(() => new Animated.Value(0))
 
   useEffect(() => {
     const horizontalAnimation = Animated.loop(
@@ -119,6 +127,59 @@ const PlayerBarGuide = memo(({ onClose }: PlayerBarGuideProps) => {
     }
   }, [horizontalProgress, verticalOpacity, verticalProgress])
 
+  useEffect(() => {
+    const tapRippleAnimation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(tapRippleProgress, {
+          toValue: 1,
+          duration: TAP_RIPPLE_DURATION,
+          easing: easeOutQuad,
+          useNativeDriver: true,
+        }),
+        Animated.timing(tapRippleProgress, {
+          toValue: 0,
+          duration: 0,
+          useNativeDriver: true,
+        }),
+        Animated.delay(TAP_RIPPLE_PAUSE),
+      ])
+    )
+    const longPressAnimation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(longPressFillOpacity, {
+          toValue: 1,
+          duration: LONG_PRESS_OPACITY_IN_DURATION,
+          easing: easeOutQuad,
+          useNativeDriver: true,
+        }),
+        Animated.timing(longPressFillProgress, {
+          toValue: 1,
+          duration: LONG_PRESS_FILL_DURATION,
+          easing: easeLinear,
+          useNativeDriver: true,
+        }),
+        Animated.timing(longPressFillOpacity, {
+          toValue: 0,
+          duration: LONG_PRESS_FILL_OUT_DURATION,
+          easing: easeLinear,
+          useNativeDriver: true,
+        }),
+        Animated.timing(longPressFillProgress, {
+          toValue: 0,
+          duration: 0,
+          useNativeDriver: true,
+        }),
+        Animated.delay(TAP_RIPPLE_PAUSE),
+      ])
+    )
+    tapRippleAnimation.start()
+    longPressAnimation.start()
+    return () => {
+      tapRippleAnimation.stop()
+      longPressAnimation.stop()
+    }
+  }, [longPressFillOpacity, longPressFillProgress, tapRippleProgress])
+
   const horizontalDotStyle = useMemo<ComponentProps<typeof Animated.View>['style']>(
     () => ({
       opacity: horizontalProgress.interpolate({
@@ -150,6 +211,39 @@ const PlayerBarGuide = memo(({ onClose }: PlayerBarGuideProps) => {
       ],
     }),
     [verticalOpacity, verticalProgress]
+  )
+
+  const tapRippleStyle = useMemo<ComponentProps<typeof Animated.View>['style']>(
+    () => ({
+      opacity: tapRippleProgress.interpolate({
+        inputRange: [0, 0.35, 1],
+        outputRange: [0.85, 0.5, 0],
+      }),
+      transform: [
+        {
+          scale: tapRippleProgress.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0.5, 1.3],
+          }),
+        },
+      ],
+    }),
+    [tapRippleProgress]
+  )
+
+  const longPressFillStyle = useMemo<ComponentProps<typeof Animated.View>['style']>(
+    () => ({
+      opacity: longPressFillOpacity,
+      transform: [
+        {
+          scale: longPressFillProgress.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0.2, 1],
+          }),
+        },
+      ],
+    }),
+    [longPressFillOpacity, longPressFillProgress]
   )
 
   const barInsetX = scaleSizeW(PLAYER_CONTAINER_MARGIN)
@@ -195,7 +289,7 @@ const PlayerBarGuide = memo(({ onClose }: PlayerBarGuideProps) => {
         <GuideCard title={t('novice_guide.player_bar_title')}>
           <View style={styles.hints}>
             <View style={styles.hintRow}>
-              <View style={styles.horizontalHint}>
+              <View style={styles.hintArea}>
                 <View style={[styles.hintArrow, styles.hintArrowLeft]}>
                   <View style={styles.rotate180}>
                     <Icon icon={AngleRightIcon} size={11} colorKey="--color-font-label" />
@@ -213,7 +307,7 @@ const PlayerBarGuide = memo(({ onClose }: PlayerBarGuideProps) => {
               </Text>
             </View>
             <View style={styles.hintRow}>
-              <View style={styles.verticalHint}>
+              <View style={styles.hintArea}>
                 <Animated.View style={verticalArrowStyle}>
                   <View style={styles.rotateUp}>
                     <Icon icon={AngleRightIcon} size={12} colorKey="--color-primary" />
@@ -222,6 +316,26 @@ const PlayerBarGuide = memo(({ onClose }: PlayerBarGuideProps) => {
               </View>
               <Text size={13} style={styles.hintText}>
                 {t('novice_guide.player_bar_swipe_up')}
+              </Text>
+            </View>
+            <View style={styles.hintRow}>
+              <View style={styles.hintArea}>
+                <Animated.View style={[styles.tapRipple, { borderColor: colors['--color-primary'] }, tapRippleStyle]} />
+                <View style={[styles.gestureDot, { backgroundColor: colors['--color-primary'] }]} />
+              </View>
+              <Text size={13} style={styles.hintText}>
+                {t('novice_guide.player_bar_tap')}
+              </Text>
+            </View>
+            <View style={styles.hintRow}>
+              <View style={styles.hintArea}>
+                <Animated.View
+                  style={[styles.longPressFill, { backgroundColor: colors['--color-primary-alpha-600'] }, longPressFillStyle]}
+                />
+                <View style={[styles.gestureDot, { backgroundColor: colors['--color-primary'] }]} />
+              </View>
+              <Text size={13} style={styles.hintText}>
+                {t('novice_guide.player_bar_long_press')}
               </Text>
             </View>
           </View>
@@ -264,7 +378,7 @@ const useStyles = createStyleHook({
     flex: 1,
     lineHeight: 19,
   },
-  horizontalHint: {
+  hintArea: {
     width: HINT_AREA_WIDTH,
     height: 22,
     alignItems: 'center',
@@ -287,16 +401,28 @@ const useStyles = createStyleHook({
   hintArrowRight: {
     right: 0,
   },
-  verticalHint: {
-    width: HINT_AREA_WIDTH,
-    height: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   rotate180: {
     transform: [{ rotate: '180deg' }],
   },
   rotateUp: {
     transform: [{ rotate: '-90deg' }],
+  },
+  tapRipple: {
+    position: 'absolute',
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+  },
+  longPressFill: {
+    position: 'absolute',
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+  },
+  gestureDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
 })
