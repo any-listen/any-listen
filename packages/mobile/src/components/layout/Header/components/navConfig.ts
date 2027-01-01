@@ -30,11 +30,11 @@ export interface NavItemConfig {
 }
 
 export const NAV_ITEMS: readonly NavItemConfig[] = [
-  { route: LIBRARY_SCREEN, label: 'my_list', icon: InvitationIcon },
-  { route: ONLINE_SCREEN, label: 'online_resources', icon: SoundCloudIcon },
-  { route: PLAY_HISTORY_SCREEN, label: 'list_name__last_play', icon: MemoriesIcon },
-  { route: SETTINGS_SCREEN, label: 'setting', icon: SettingsIcon },
-  { route: EXTENSION_SCREEN, label: 'extenstion', icon: PuzzleIcon },
+  { route: LIBRARY_SCREEN, label: 'nav.library', icon: InvitationIcon },
+  { route: ONLINE_SCREEN, label: 'nav.online', icon: SoundCloudIcon },
+  { route: PLAY_HISTORY_SCREEN, label: 'nav.last_play', icon: MemoriesIcon },
+  { route: SETTINGS_SCREEN, label: 'nav.setting', icon: SettingsIcon },
+  { route: EXTENSION_SCREEN, label: 'nav.extenstion', icon: PuzzleIcon },
 ]
 export const REVERSED_NAV_ITEMS: readonly NavItemConfig[] = [...NAV_ITEMS].reverse()
 

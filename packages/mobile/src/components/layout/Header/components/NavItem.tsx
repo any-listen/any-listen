@@ -60,7 +60,7 @@ const useStyle = createStyleHook({
     justifyContent: 'center',
     gap: 2,
     minWidth: 56,
-    maxWidth: 80,
+    maxWidth: 90,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: BORDER_RADIUS,
