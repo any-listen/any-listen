@@ -128,34 +128,26 @@ export const getMusicUrl = async (options: WebDAVClientOptions, path: string) =>
 }
 
 const tryPicExt = ['.jpg', '.jpeg', '.png'] as const
-const getDirCoverPic = async (webDAVClient: WebDAVClient, path: string) => {
-  const filePath = new RegExp(`\\${extnameRaw(path)}$`)
-  for await (const ext of tryPicExt) {
-    const picPath = path.replace(filePath, ext)
+const findAvailablePic = async (webDAVClient: WebDAVClient, picPaths: string[]) => {
+  const enabledCache = await getEnabledCache()
+  for (const picPath of picPaths) {
     const [url, reqOpts] = webDAVClient.getRequestOptions(picPath)
-    const picUrl = await hostContext.createProxyUrl(url, reqOpts, await getEnabledCache()).catch(() => null)
-    if (picUrl) return picPath
-  }
-  return null
-}
-const getDirNamePic = async (webDAVClient: WebDAVClient, path: string) => {
-  const filePath = new RegExp(`\\${extnameRaw(path)}$`)
-  for await (const ext of tryPicExt) {
-    const picPath = path.replace(filePath, ext)
-    const [url, reqOpts] = webDAVClient.getRequestOptions(picPath)
-    const picUrl = await hostContext.createProxyUrl(url, reqOpts, await getEnabledCache()).catch(() => null)
+    const picUrl = await hostContext.createProxyUrl(url, reqOpts, enabledCache).catch(() => null)
     if (picUrl) return picPath
   }
   return null
 }
 export const getMusicPic = async (options: WebDAVClientOptions, path: string) => {
   const webDAVClient = createWebDAVClient(options)
-  let pic = await getDirNamePic(webDAVClient, path)
+  const filePath = new RegExp(`\\${extnameRaw(path)}$`)
+  let pic = await findAvailablePic(
+    webDAVClient,
+    tryPicExt.map((ext) => path.replace(filePath, ext))
+  )
   if (pic) return pic
 
   const metadata = await parseFileMetadata(webDAVClient, path)
   if (metadata?.pic) {
-    const filePath = new RegExp(`\\${extnameRaw(path)}$`)
     const [type, ext] = metadata.pic.format.split('/')
     if (type == 'image') {
       const [url] = webDAVClient.getRequestOptions(path.replace(filePath, `.${ext}`))
@@ -163,7 +155,11 @@ export const getMusicPic = async (options: WebDAVClientOptions, path: string) =>
     }
   }
 
-  pic = await getDirCoverPic(webDAVClient, path)
+  const dirPath = path.slice(0, path.lastIndexOf('/') + 1)
+  pic = await findAvailablePic(
+    webDAVClient,
+    ['cover', 'Cover'].flatMap((name) => tryPicExt.map((ext) => `${dirPath}${name}${ext}`))
+  )
   if (pic) return pic
   throw new Error('get pic failed')
 }
