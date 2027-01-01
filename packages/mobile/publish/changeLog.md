@@ -2,7 +2,15 @@
 
 ### Added
 
-- Built-in **Inter** font. Enabled by default. Can be changed under _Settings > General Settings_ ([#622](https://github.com/any-listen/any-listen/issues/622)).
+- Added an **Onboarding Guide** mechanism. To trigger the guide again, reset it under _Settings > Other_.
+
+### Improved
+
+- Improved the player stop logic when exiting the application.
+
+### Fixed
+
+- Fixed an issue where input fields on the _Settings_ page could not save their contents.
 
 ---
 
@@ -10,4 +18,12 @@
 
 ### 新增
 
-- 内置 **「Inter」** 字体。默认开启。可至 _设置 > 常规_ 更改（[#622](https://github.com/any-listen/any-listen/issues/622)）。
+- 新增 **「新手引导」** 机制，如需再次触发引导，可在 _设置 > 其他_ 中重置引导。
+
+### 优化
+
+- 优化退出程序时的播放器停止逻辑。
+
+### 修复
+
+- 修复 _设置_ 界面中输入框内容无法保存的问题。

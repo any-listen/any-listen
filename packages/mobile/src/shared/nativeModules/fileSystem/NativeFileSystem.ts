@@ -19,6 +19,7 @@ export interface NativeOpenDocumentOptions {
   multi?: boolean
   toPath?: string
   encoding?: string
+  persist?: boolean
 }
 
 export interface NativeFileSystemDirs {

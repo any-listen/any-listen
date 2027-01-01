@@ -58,4 +58,6 @@ export interface OpenDocumentOptions {
   multi?: boolean
   toPath?: string
   encoding?: Encoding
+  /** 是否持久化所选文件的访问权限（Android SAF） */
+  persist?: boolean
 }

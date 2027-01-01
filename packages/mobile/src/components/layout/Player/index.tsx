@@ -1,7 +1,10 @@
 import { memo, useCallback, useEffect, useMemo, type ComponentProps } from 'react'
 import { Animated, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native'
 
-import { createStyleHook } from '@/app/hooks'
+import { createStyleHook, useReady } from '@/app/hooks'
+import { showPlayerBarGuide } from '@/components/apis/noviceGuide'
+import { navigationEvent } from '@/navigation/event'
+import { PLAY_DETAIL_SCREEN } from '@/navigation/screenNames'
 import { usePlaybarPlaylistOpen, usePlaybarVisible } from '@/viewModules/page/reactive'
 import { setPlaybarPlaylistOpen, setPlaybarRect } from '@/viewModules/page/store/commit'
 import { useHasPlayMusicInfo } from '@/viewModules/player/reactive'
@@ -15,6 +18,7 @@ import { usePlaylistDrawerController } from './hooks/usePlaylistDrawerController
 
 const Player = memo(() => {
   const styles = useStyle()
+  const ready = useReady()
   const hasPlayMusicInfo = useHasPlayMusicInfo()
   const playbarVisible = usePlaybarVisible()
   const playlistOpen = usePlaybarPlaylistOpen()
@@ -32,6 +36,15 @@ const Player = memo(() => {
   useEffect(() => {
     if (!visible) setPlaybarPlaylistOpen(false)
   }, [visible])
+
+  useEffect(() => {
+    if (!ready || !visible) return
+    void showPlayerBarGuide()
+    return navigationEvent.on('routeFocus', (route) => {
+      if (route === PLAY_DETAIL_SCREEN) return
+      void showPlayerBarGuide()
+    })
+  }, [ready, visible])
 
   const visibilityStyle = useVisibilityAnimation(visible, hideOffset)
   const {

@@ -30,7 +30,9 @@ const MyListMenu = memo(({ visible, listInfo, onVisibleChange }: MyListMenuProps
       !isGeneral && { action: 'update', disabled: disabledUpdate, label: t('user_list_menu__sync') },
       { action: 'create', label: t('user_list_menu__create') },
       { action: 'edit', disabled: !canEdit, label: t('user_list_menu__edit') },
-      !isGeneral && null,
+      isGeneral && { action: 'local_file', disabled: fetching, label: t('user_list_menu__select_local_file') },
+      isGeneral && { action: 'local_file_folder', disabled: fetching, label: t('user_list_menu__select_local_file_folder') },
+      null,
       {
         action: 'remove',
         disabled: !canRemove || fetching,

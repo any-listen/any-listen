@@ -26,6 +26,8 @@ import { musicLibraryState } from './state'
 
 export { getSubUserLists, setFetchingListStatus, setUserListInited, userListExist, clearListCover, setListCover } from './commit'
 export {
+  addFolderMusics,
+  addLocalMusics,
   parseMusicMetadata,
   removeUserList,
   sortListMusics,

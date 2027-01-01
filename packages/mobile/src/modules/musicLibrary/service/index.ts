@@ -210,6 +210,16 @@ const updateMusicPosition = async (listId: string, ids: string[]) => {
   })
 }
 
+/**
+ * 添加本地歌曲文件到列表，返回解析失败的数量
+ */
+export const addLocalMusics = async (listId: string, filePaths: string[]) => {
+  if (!filePaths.length) return 0
+  const addedCount = await handleAddMusics(listId, filePaths, false)
+  await updateMusicPosition(listId, filePaths)
+  return filePaths.length - addedCount
+}
+
 const addFolderMusicTasks = new Map<string, () => void>()
 export const addFolderMusics = async (listId: string, filePaths: string[], onEnd: (errorMessage?: string | null) => void) => {
   let parsePromise = Promise.resolve(0)

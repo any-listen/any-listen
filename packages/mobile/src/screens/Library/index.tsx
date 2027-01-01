@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useRef } from 'react'
 
 import { appEvent } from '@/app'
 import { useReady } from '@/app/hooks'
+import { showMyListGuide } from '@/components/apis/noviceGuide'
 import Drawer, { type DrawerHandle } from '@/components/base/Drawer'
 import PageContent from '@/components/common/PageContent'
 import { navigationEvent } from '@/navigation/event'
 import { LIBRARY_SCREEN } from '@/navigation/screenNames'
+import { navigationState } from '@/navigation/state'
 import { setLibraryMyListDrawerOpen } from '@/viewModules/page/store/commit'
 import { useSettingValue } from '@/viewModules/setting/reactive'
 
@@ -40,6 +42,19 @@ export default function LibraryScreen() {
       if (route !== LIBRARY_SCREEN) handleCloseDrawer()
     })
   }, [handleCloseDrawer])
+
+  useEffect(() => {
+    if (!ready) return
+    const tryShowGuide = () => {
+      const route = navigationState.currentRoute
+      if (route != null && route !== LIBRARY_SCREEN) return
+      void showMyListGuide()
+    }
+    tryShowGuide()
+    return navigationEvent.on('routeFocus', (route) => {
+      if (route === LIBRARY_SCREEN) tryShowGuide()
+    })
+  }, [ready])
 
   useEffect(() => {
     return () => {

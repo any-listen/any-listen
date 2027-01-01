@@ -10,6 +10,8 @@ export const LOCAL_STORE_KEYS = {
   updateDownloadFailedTip: 'update__download_failed_tip',
   updateCheckFailedTip: 'update__check_failed_tip',
   lastUsedCommands: 'last_used_commands',
+  noviceGuideMyList: 'novice_guide_my_list',
+  noviceGuidePlayerBar: 'novice_guide_player_bar',
 } as const
 
 export const getData = async <T = unknown>(key: string) => {

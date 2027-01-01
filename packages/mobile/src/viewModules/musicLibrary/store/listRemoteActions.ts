@@ -24,6 +24,8 @@ import {
 import { musicLibraryEvent } from './event'
 
 export {
+  addFolderMusics,
+  addLocalMusics,
   checkListExistMusic,
   getAllUserLists as getAllList,
   getListMusics,

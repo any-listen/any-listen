@@ -41,7 +41,7 @@ const defaultSetting: AnyListen.AppSettingMobile = {
   'playDetail.isDynamicBackground': true,
 
   'list.addMusicLocationType': 'top',
-  'list.drawerSide': 'left',
+  'list.drawerSide': 'right',
 
   'sync.webdav.enable': false,
   'sync.webdav.debugEnable': false,
@@ -57,7 +57,7 @@ const defaultSetting: AnyListen.AppSettingMobile = {
   'download.savePath': '',
   'download.fileName': '%name% - %singer%',
 
-  'onlineResource.enable': false,
+  'onlineResource.enable': true,
   'onlineResource.tipSearchSource': '',
 
   // 'theme.id': 'blue_plus',

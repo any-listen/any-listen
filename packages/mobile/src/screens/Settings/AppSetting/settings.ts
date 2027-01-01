@@ -15,6 +15,7 @@ import DataSyncWebdav from './DataSyncWebdav'
 import DislikedList from './DislikedList'
 import ExtensionGHMirrorHosts from './ExtensionGHMirrorHosts'
 import MusicCache from './MusicCache'
+import NoviceGuide from './NoviceGuide'
 import ResourceCache from './ResourceCache'
 import Update from './Update'
 
@@ -362,6 +363,11 @@ export const settings: SettingSection[] = [
         type: 'component',
         id: 'other.dislikedList',
         component: DislikedList,
+      },
+      {
+        type: 'component',
+        id: 'other.noviceGuide',
+        component: NoviceGuide,
       },
     ],
   },

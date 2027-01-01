@@ -112,14 +112,19 @@ class FileSystemModule(context: ReactApplicationContext) : NativeFileSystemSpec(
   }
 
   override fun openDocuments(options: ReadableMap, promise: Promise) {
-    launchPicker(createOpenDocumentIntent(options), PickerRequest(promise, isTree = false, asList = true))
+    val persist = options.hasKey("persist") && options.getBoolean("persist")
+    launchPicker(
+      createOpenDocumentIntent(options, persist),
+      PickerRequest(promise, isTree = false, persist = persist, asList = true)
+    )
   }
 
-  private fun createOpenDocumentIntent(options: ReadableMap): Intent {
+  private fun createOpenDocumentIntent(options: ReadableMap, persist: Boolean = false): Intent {
     val mimeTypes = resolveOpenDocumentMimeTypes(options)
     return Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
       addCategory(Intent.CATEGORY_OPENABLE)
       addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+      if (persist) addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
       if (mimeTypes.size == 1) type = mimeTypes.first() else {
         type = "*/*"
         putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes.toTypedArray())
@@ -357,7 +362,13 @@ class FileSystemModule(context: ReactApplicationContext) : NativeFileSystemSpec(
         fileInfo(FileEntry(document = document), uri.toString())
       }
     } else if (request.asList) {
+      val persistFlags = data.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
       runAsync(request.promise) {
+        if (request.persist) {
+          for (uri in uris) {
+            runCatching { appContext.contentResolver.takePersistableUriPermission(uri, persistFlags) }
+          }
+        }
         val result = Arguments.createArray()
         for (uri in uris) {
           val document = DocumentFile.fromSingleUri(appContext, uri) ?: throw IOException("Invalid document URI")
