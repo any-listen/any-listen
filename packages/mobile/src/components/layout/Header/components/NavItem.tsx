@@ -59,7 +59,7 @@ const useStyle = createStyleHook({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 2,
-    minWidth: 56,
+    minWidth: 62,
     maxWidth: 90,
     paddingHorizontal: 8,
     paddingVertical: 4,
