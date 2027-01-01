@@ -53,9 +53,7 @@ const NavExpanded = memo(
     const itemWidth = useMemo(() => {
       if (!viewportWidth || !items.length) return undefined
       const gap = styles.itemsContent.gap
-      const padding = styles.itemsContent.paddingHorizontal
-      const available =
-        viewportWidth - (typeof padding === 'number' ? padding : 0) * 2 - (typeof gap === 'number' ? gap : 0) * (items.length - 1)
+      const available = viewportWidth - (typeof gap === 'number' ? gap : 0) * (items.length - 1)
       return Math.max(available / items.length, 0)
     }, [viewportWidth, items.length, styles])
 
@@ -176,8 +174,7 @@ const useStyle = createStyleHook({
     flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 2,
+    gap: 2,
   },
   itemsContentLeft: {
     justifyContent: 'flex-start',
