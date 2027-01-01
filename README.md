@@ -30,7 +30,7 @@ You can deploy it directly to your server, or use Docker for deployment. See the
 
 ## Contributing
 
-PRs are welcome! To ensure your PR can be merged smoothly, please note the following:
+PRs are welcome! Please read the [Contributing guide](./CONTRIBUTING.md) before submitting an issue or pull request. To ensure your PR can be merged smoothly, please note the following:
 
 - For PRs adding new features, it is recommended to create an Issue first to confirm the necessity of the feature.
 - For PRs fixing bugs, please provide explanations and reproduction steps before and after the fix.
