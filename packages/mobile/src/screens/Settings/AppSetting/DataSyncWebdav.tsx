@@ -8,6 +8,7 @@ import CheckboxItem from '@/components/material/form/CheckboxItem'
 import InputItem from '@/components/material/form/InputItem'
 import TitleContent from '@/components/material/form/TitleContent'
 import { useI18n } from '@/i18n'
+import { requestLocalNetworkPermission } from '@/shared/tools'
 import { useSettingValue } from '@/viewModules/setting/reactive'
 import { updateSetting } from '@/viewModules/setting/store/action'
 import { runSyncWebDAV } from '@/viewModules/sync/store/actions'
@@ -32,6 +33,7 @@ const DataSyncWebdav = memo(() => {
   const updateEnable = useCallback(async (value: boolean) => {
     if (value) {
       try {
+        await requestLocalNetworkPermission()
         await runSyncWebDAV(
           async () => showDataMergeModeModal('list'),
           async () => showDataMergeModeModal('dislike')

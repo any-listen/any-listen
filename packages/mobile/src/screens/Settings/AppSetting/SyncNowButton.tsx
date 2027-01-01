@@ -8,6 +8,7 @@ import { showDataMergeModeModal } from '@/components/apis/dataMergeModeModal'
 import Button from '@/components/base/Button'
 import Text from '@/components/base/Text'
 import { useI18n } from '@/i18n'
+import { requestLocalNetworkPermission } from '@/shared/tools'
 import { useSettingValue } from '@/viewModules/setting/reactive'
 import { useWebDAVSyncState } from '@/viewModules/sync/reactive'
 import { runSyncWebDAV } from '@/viewModules/sync/store/actions'
@@ -29,6 +30,7 @@ const SyncNowButton = memo(() => {
 
   const runSync = useCallback(async () => {
     try {
+      await requestLocalNetworkPermission()
       await runSyncWebDAV(
         async () => showDataMergeModeModal('list'),
         async () => showDataMergeModeModal('dislike')

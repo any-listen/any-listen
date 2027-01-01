@@ -3,7 +3,7 @@ import { CANCELED_ERROR_MSG } from '@any-listen/common/constants'
 import { buildRealPublicPath } from '@any-listen/common/tools'
 // import ExtraDimensions from 'react-native-extra-dimensions-android'
 // import Clipboard from '@react-native-clipboard/clipboard'
-import { Platform, Linking, Alert, Appearance, PermissionsAndroid, StyleSheet } from 'react-native'
+import { Platform, Linking, Alert, Appearance, PermissionsAndroid, type Permission, StyleSheet } from 'react-native'
 import { stringMd5 } from 'react-native-quick-md5'
 
 import { appState } from '@/app'
@@ -72,6 +72,31 @@ export const requestStoragePermission = async () => {
     // console.warn(err)
     return false
   }
+}
+
+const LOCAL_NETWORK_PERMISSION = 'android.permission.ACCESS_LOCAL_NETWORK' as Permission
+let localNetworkPermissionPromise: Promise<boolean> | null = null
+
+export const checkLocalNetworkPermission = async () => {
+  if (!isAndroid || Number(Platform.Version) < 37) return true
+  return PermissionsAndroid.check(LOCAL_NETWORK_PERMISSION)
+}
+
+export const requestLocalNetworkPermission = async () => {
+  if (!isAndroid || Number(Platform.Version) < 37) return true
+  if (await checkLocalNetworkPermission()) return true
+  if (localNetworkPermissionPromise) return localNetworkPermissionPromise
+  localNetworkPermissionPromise = (async () => {
+    try {
+      const granted = await PermissionsAndroid.request(LOCAL_NETWORK_PERMISSION)
+      return granted === PermissionsAndroid.RESULTS.GRANTED
+    } catch {
+      return false
+    } finally {
+      localNetworkPermissionPromise = null
+    }
+  })()
+  return localNetworkPermissionPromise
 }
 
 export const openUrl = async (url: string): Promise<void> => Linking.canOpenURL(url).then(async () => Linking.openURL(url))
