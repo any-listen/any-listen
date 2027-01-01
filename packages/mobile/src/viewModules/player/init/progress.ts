@@ -1,5 +1,6 @@
 import { formatPlayTime2, getRandom } from '@any-listen/common/common'
 
+import { logs } from '@/modules/logs'
 import { clearBackgroundTimeout, setBackgroundTimeout } from '@/shared/nativeModules/utils'
 import { commandEvent } from '@/viewModules/command/event'
 import { updateListMusic } from '@/viewModules/musicLibrary/store/actions'
@@ -88,6 +89,7 @@ export const initProgress = () => {
     playerEvent.on('error', async () => {
       // eslint-disable-next-line require-atomic-updates
       restorePlayTime ||= (await getTimes()).currentTime // 记录出错的播放时间
+      logs.App.logcat.warn('play error: ', restorePlayTime)
       console.log('handleError')
     })
 

@@ -86,6 +86,8 @@ const SearchInputForm = memo(
         <Input
           ref={inputRef}
           autoflex
+          // 搜索框由 SearchInput 统一处理“点击外部收起”（命中区域含下拉列表）
+          blurOnOutsidePress={false}
           disabled={disabled}
           value={value}
           placeholder={placeholder}

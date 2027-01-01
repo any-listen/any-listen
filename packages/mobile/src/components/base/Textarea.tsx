@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 
 import { createStyleHook } from '@/app/hooks'
+import { useInputOutsideBlur } from '@/viewModules/page/inputOutsideBlur'
 import { useColors, useFontFamily } from '@/viewModules/theme/reactive'
 
 export interface TextareaProps extends Omit<TextInputProps, 'style' | 'value' | 'editable' | 'autoFocus'> {
@@ -20,6 +21,8 @@ export interface TextareaProps extends Omit<TextInputProps, 'style' | 'value' | 
   value?: string
   trim?: boolean
   autofocus?: boolean
+  /** 点击输入框外部时是否自动失焦，默认 true */
+  blurOnOutsidePress?: boolean
   style?: StyleProp<TextStyle>
   onchange?: (val: string) => void
   /** 输入内容变化时立即回调，对应 Svelte 的 bind:value */
@@ -42,6 +45,7 @@ const Textarea = memo(
         value,
         trim = false,
         autofocus = false,
+        blurOnOutsidePress = true,
         style,
         onchange,
         onChangeText: onChangeTextProp,
@@ -89,6 +93,8 @@ const Textarea = memo(
           clearTimeout(timer)
         }
       }, [autofocus])
+
+      useInputOutsideBlur(inputRef, { focused, enabled: blurOnOutsidePress })
 
       const handleChangeText = useCallback(
         (text: string) => {

@@ -327,8 +327,9 @@ const handlePlay = () => {
 
   if (!playMusicInfo) return
 
-  void setResource(null)
-  playerEvent.playerEmptied()
+  void setResource(null).finally(() => {
+    playerEvent.playerEmptied()
+  })
   // playerEvent.pause()
 
   clearDelayNextTimeout()
@@ -916,6 +917,7 @@ export const release = async () => {
 }
 
 export const stopPlayer = async () => {
-  pause()
+  commit.setPlaying(false)
+  await setPause()
   await stopService()
 }

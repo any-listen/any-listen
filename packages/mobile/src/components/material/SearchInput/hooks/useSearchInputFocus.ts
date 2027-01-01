@@ -10,18 +10,14 @@ const FOCUS_ANIMATION_EASING = Easing.bezier(0.25, 0.1, 0.25, 1)
  * - 单一 Animated.Value 驱动背景与阴影过渡
  * - 聚焦时展开，失焦/提交/选择候选项时收起
  * - 输入框保持聚焦时列表更新后自动重新展开
- * - 卸载时停止动画并通知失活
+ * - 卸载时停止动画
  */
-export const useSearchInputFocus = (list: readonly unknown[], onActiveChange?: (active: boolean) => void) => {
+export const useSearchInputFocus = (list: readonly unknown[]) => {
   const [visible, setVisible] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [focusAnim] = useState(() => new Animated.Value(0))
   const isFocusRef = useRef(false)
   const visibleRef = useRef(false)
-  const onActiveChangeRef = useRef(onActiveChange)
-
-  useEffect(() => {
-    onActiveChangeRef.current = onActiveChange
-  }, [onActiveChange])
 
   const animateFocus = useCallback(
     (active: boolean) => {
@@ -40,14 +36,12 @@ export const useSearchInputFocus = (list: readonly unknown[], onActiveChange?: (
     visibleRef.current = true
     setVisible(true)
     animateFocus(true)
-    onActiveChangeRef.current?.(true)
   }, [animateFocus])
 
   const hideList = useCallback(() => {
     visibleRef.current = false
     setVisible(false)
     animateFocus(false)
-    onActiveChangeRef.current?.(false)
   }, [animateFocus])
 
   useEffect(() => {
@@ -55,7 +49,6 @@ export const useSearchInputFocus = (list: readonly unknown[], onActiveChange?: (
       isFocusRef.current = false
       visibleRef.current = false
       focusAnim.stopAnimation()
-      onActiveChangeRef.current?.(false)
     }
   }, [focusAnim])
 
@@ -67,9 +60,10 @@ export const useSearchInputFocus = (list: readonly unknown[], onActiveChange?: (
   }, [list, showList])
 
   const handleFocusChange = useCallback(
-    (focused: boolean) => {
-      isFocusRef.current = focused
-      if (focused) showList()
+    (nextFocused: boolean) => {
+      isFocusRef.current = nextFocused
+      setFocused(nextFocused)
+      if (nextFocused) showList()
       else hideList()
     },
     [showList, hideList]
@@ -77,6 +71,7 @@ export const useSearchInputFocus = (list: readonly unknown[], onActiveChange?: (
 
   return {
     visible,
+    focused,
     focusAnim,
     hideList,
     handleFocusChange,

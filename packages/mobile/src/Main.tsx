@@ -11,7 +11,7 @@ import { closeHeaderNav } from './components/layout/Header/actions'
 import Player from './components/layout/Player'
 import { createNavigation } from './navigation'
 import { navigationRef } from './navigation/ref'
-import { blurSearchInput, setPlaybarPlaylistOpen } from './viewModules/page/store/commit'
+import { blurFocusedInputsOutside, setPlaybarPlaylistOpen } from './viewModules/page/store/commit'
 import { pageState } from './viewModules/page/store/state'
 import { openOnlineSearch } from './viewModules/resource/online/store/action'
 import { useIsDark } from './viewModules/theme/reactive'
@@ -36,9 +36,7 @@ const MainContent = () => {
   const isDark = useIsDark()
   const handleStartShouldSetResponderCapture = useCallback((event: GestureResponderEvent) => {
     const { pageX, pageY } = event.nativeEvent
-    if (pageState.searchInputActive && !isPointInRect(pageState.searchInputRect, pageX, pageY)) {
-      blurSearchInput()
-    }
+    blurFocusedInputsOutside(pageX, pageY)
     if (pageState.headerNavExpanded && !isPointInRect(pageState.headerRect, pageX, pageY)) {
       closeHeaderNav()
     }

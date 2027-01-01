@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 
 import { createStyleHook } from '@/app/hooks'
+import { useInputOutsideBlur } from '@/viewModules/page/inputOutsideBlur'
 import { useColors, useFontFamily } from '@/viewModules/theme/reactive'
 
 export type InputValueType = 'text' | 'password' | 'number' | 'email' | 'tel' | 'url' | 'search'
@@ -27,6 +28,8 @@ export interface InputProps extends Omit<TextInputProps, 'style' | 'value' | 'ed
   trim?: boolean
   autofocus?: boolean
   autoflex?: boolean
+  /** 点击输入框外部时是否自动失焦，默认 true */
+  blurOnOutsidePress?: boolean
   style?: StyleProp<TextStyle>
   onbeforechange?: (val: string) => string
   onchange?: (val: string) => void
@@ -71,6 +74,7 @@ const Input = memo(
         trim = false,
         autofocus = false,
         autoflex = false,
+        blurOnOutsidePress = true,
         style,
         onbeforechange,
         onchange,
@@ -127,6 +131,8 @@ const Input = memo(
           clearTimeout(timer)
         }
       }, [autofocus])
+
+      useInputOutsideBlur(inputRef, { focused, enabled: blurOnOutsidePress })
 
       const handleChangeText = useCallback(
         (text: string) => {

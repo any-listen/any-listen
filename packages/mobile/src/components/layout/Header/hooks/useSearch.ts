@@ -5,8 +5,6 @@ import type { SearchInputListItem, SearchInputType } from '@/components/material
 import { executeCommand, getLastUsedCommands, setLastUsedCommand } from '@/viewModules/command/actions'
 import { commandEvent } from '@/viewModules/command/event'
 import { useCommands } from '@/viewModules/command/reactive'
-import { setSearchInputActive, setSearchInputRect } from '@/viewModules/page/store/commit'
-import { pageEvent } from '@/viewModules/page/store/event'
 import { useOnlineResourceAvailable } from '@/viewModules/resource/reactive'
 import { tipSearch as search } from '@/viewModules/resource/search/tip'
 import { workers } from '@/worker'
@@ -20,7 +18,7 @@ const buildCommandList = (list: AnyListen.Extension.Command[]): SearchInputListI
  * Header 搜索框的全部状态与业务逻辑：
  * - 订阅在线资源可用性、命令列表与 worker 就绪状态
  * - 管理受控输入文本、候选列表与防抖检索
- * - 处理命令执行、外部事件（run/focusSearchInput/语言切换）以及页面级的聚焦/点击外部收起
+ * - 处理命令执行与外部事件（run/focusSearchInput/语言切换）
  */
 export const useSearch = (onSearchSubmit?: (keyword: string) => void) => {
   const ready = useReady()
@@ -250,11 +248,7 @@ export const useSearch = (onSearchSubmit?: (keyword: string) => void) => {
   }, [tipSearch])
 
   useEffect(() => {
-    const unsubscribe = pageEvent.on('searchInputBlur', () => {
-      inputRef.current?.blur()
-    })
     return () => {
-      unsubscribe()
       if (tipSearchTimerRef.current) {
         clearTimeout(tipSearchTimerRef.current)
         tipSearchTimerRef.current = null
@@ -269,7 +263,5 @@ export const useSearch = (onSearchSubmit?: (keyword: string) => void) => {
     handleInput,
     handleSubmit,
     handleListSelect,
-    onActiveChange: setSearchInputActive,
-    onContentRectChange: setSearchInputRect,
   }
 }

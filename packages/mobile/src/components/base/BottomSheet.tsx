@@ -19,6 +19,7 @@ import { createStyleHook, useWindowSize } from '@/app/hooks'
 import MultiplyIcon from '@/assets/svgs/multiply.svg'
 import { useI18n } from '@/i18n'
 import { PADDING_HORIZONTAL, PADDING_VERTICAL } from '@/shared/constants'
+import { handleFocusedInputOutsidePress } from '@/viewModules/page/inputOutsideBlur'
 import { useRegisterModal } from '@/viewModules/page/reactive'
 import { useColors } from '@/viewModules/theme/reactive'
 
@@ -255,7 +256,7 @@ const BottomSheet = memo(
         navigationBarTranslucent
         onRequestClose={handleBack}
       >
-        <View style={styles.root}>
+        <View style={styles.root} onStartShouldSetResponderCapture={handleFocusedInputOutsidePress}>
           <Animated.View style={backdropStyle}>
             {bgClose ? <Pressable style={StyleSheet.absoluteFill} onPress={requestClose} /> : null}
           </Animated.View>

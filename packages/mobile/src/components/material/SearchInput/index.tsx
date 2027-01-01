@@ -1,28 +1,18 @@
-import {
-  forwardRef,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  type ComponentProps,
-  type ReactNode,
-} from 'react'
-import { Animated, Keyboard, View, type StyleProp, type ViewStyle } from 'react-native'
+import { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef, type ComponentProps, type ReactNode } from 'react'
+import { Animated, Keyboard, View, type StyleProp, type ViewInstance, type ViewStyle } from 'react-native'
 
 import { createStyleHook } from '@/app/hooks'
 import type { InputType } from '@/components/base/Input'
 import { BORDER_RADIUS } from '@/shared/constants'
+import { useInputOutsideBlur } from '@/viewModules/page/inputOutsideBlur'
 import { useColors } from '@/viewModules/theme/reactive'
 
 import { useSearchInputFocus } from './hooks/useSearchInputFocus'
 import { useSearchInputMaxHeight } from './hooks/useSearchInputMaxHeight'
-import { useSearchInputRect, type SearchInputRect } from './hooks/useSearchInputRect'
 import SearchInputForm from './SearchInputForm'
 import SearchInputList, { type SearchInputListItem } from './SearchInputList'
 
-export type { SearchInputListItem, SearchInputRect }
+export type { SearchInputListItem }
 
 const EMPTY_LIST: SearchInputListItem[] = []
 
@@ -44,10 +34,6 @@ export interface SearchInputProps {
   disabled?: boolean
   /** 对应 Svelte 的 searchicon snippet */
   searchicon?: ReactNode
-  /** 搜索框聚焦（下拉展开）状态变化时回调 */
-  onActiveChange?: (active: boolean) => void
-  /** 搜索框内容区域（含下拉列表）在窗口中的布局变化时回调 */
-  onContentRectChange?: (rect: SearchInputRect) => void
   /** 应用于搜索框与下拉列表容器的样式 */
   contentStyle?: SearchInputContentStyle
   style?: StyleProp<ViewStyle>
@@ -73,8 +59,6 @@ const SearchInput = memo(
         big = false,
         disabled = false,
         searchicon,
-        onActiveChange,
-        onContentRectChange,
         contentStyle,
         style,
       },
@@ -83,18 +67,12 @@ const SearchInput = memo(
       const styles = useStyles()
       const colors = useColors()
       const inputRef = useRef<InputType>(null)
-      const { visible, focusAnim, hideList, handleFocusChange } = useSearchInputFocus(list, onActiveChange)
-      const { contentRef, handleContentLayout, measureContentRect } = useSearchInputRect(onContentRectChange)
+      const { visible, focused, focusAnim, hideList, handleFocusChange } = useSearchInputFocus(list)
+      const contentRef = useRef<ViewInstance>(null)
       const { rootRef, handleRootLayout, maxHeight } = useSearchInputMaxHeight()
 
-      // 挂载时的测量可能处于非最终位置（如 Header 进入动画），展开下拉时重新测量内容区域
-      useEffect(() => {
-        if (!visible) return
-        const timer = requestAnimationFrame(measureContentRect)
-        return () => {
-          cancelAnimationFrame(timer)
-        }
-      }, [visible, measureContentRect])
+      // 命中区域包含下拉列表，点击搜索框与列表之外时失焦收起
+      useInputOutsideBlur(inputRef, { focused, hitTestRef: contentRef })
 
       useImperativeHandle(
         ref,
@@ -181,7 +159,7 @@ const SearchInput = memo(
         <View ref={rootRef} onLayout={handleRootLayout} style={rootStyle}>
           <Animated.View style={containerStyle}>
             <Animated.View pointerEvents="none" style={shadowStyle} />
-            <View ref={contentRef} onLayout={handleContentLayout} style={contentInnerStyle}>
+            <View ref={contentRef} style={contentInnerStyle}>
               <View pointerEvents="none" style={inactiveBgStyle} />
               <Animated.View pointerEvents="none" style={activeBgStyle} />
               <SearchInputForm

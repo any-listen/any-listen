@@ -25,8 +25,8 @@ class Event extends WebEvent {
     this.emitEvent('headerNavExpanded', expanded)
   }
 
-  searchInputBlur() {
-    this.emitEvent('searchInputBlur')
+  inputOutsidePress(pageX: number, pageY: number) {
+    this.emitEvent('inputOutsidePress', pageX, pageY)
   }
 
   librarySelectedListIdChanged(id: string) {

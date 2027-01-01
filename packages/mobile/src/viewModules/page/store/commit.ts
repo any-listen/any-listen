@@ -60,22 +60,19 @@ export const setHeaderRect = (rect: InitState['headerRect']) => {
   pageState.headerRect = { ...rect }
 }
 
-export const setSearchInputActive = (active: boolean) => {
-  if (pageState.searchInputActive === active) return
-  pageState.searchInputActive = active
+export const registerFocusedInput = () => {
+  pageState.focusedInputCount += 1
 }
 
-export const setSearchInputRect = (rect: InitState['searchInputRect']) => {
-  const current = pageState.searchInputRect
-  if (current.x === rect.x && current.y === rect.y && current.width === rect.width && current.height === rect.height) {
-    return
-  }
-  pageState.searchInputRect = { ...rect }
+export const unregisterFocusedInput = () => {
+  if (pageState.focusedInputCount <= 0) return
+  pageState.focusedInputCount -= 1
 }
 
-export const blurSearchInput = () => {
-  if (!pageState.searchInputActive) return
-  pageEvent.searchInputBlur()
+/** 触摸开始时通知聚焦中的输入框：由输入框自行判断触摸是否落在外部 */
+export const blurFocusedInputsOutside = (pageX: number, pageY: number) => {
+  if (pageState.focusedInputCount <= 0) return
+  pageEvent.inputOutsidePress(pageX, pageY)
 }
 
 const setLibraryPrevSelectedListId = (id: string) => {

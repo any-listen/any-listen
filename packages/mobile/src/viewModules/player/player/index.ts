@@ -103,6 +103,7 @@ export const setResource = async (url: string | null) => {
     preResourceUrl = null
     try {
       await pause()
+      await setPlayerCurrentTime(0)
     } catch (err) {
       console.warn('Failed to pause player:', err)
     }

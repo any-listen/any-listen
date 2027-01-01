@@ -28,13 +28,8 @@ export interface InitState {
     width: number
     height: number
   }
-  searchInputActive: boolean
-  searchInputRect: {
-    x: number
-    y: number
-    width: number
-    height: number
-  }
+  /** 聚焦中的输入框数量 */
+  focusedInputCount: number
   scrollListTo: ScrollListToParams | null
 }
 
@@ -60,12 +55,6 @@ export const pageState: InitState = {
     width: 0,
     height: 0,
   },
-  searchInputActive: false,
-  searchInputRect: {
-    x: 0,
-    y: 0,
-    width: 0,
-    height: 0,
-  },
+  focusedInputCount: 0,
   scrollListTo: null,
 }

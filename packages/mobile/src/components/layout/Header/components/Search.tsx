@@ -24,8 +24,6 @@ const Search = memo(({ onSearchSubmit, contentStyle }: SearchProps) => {
       oninput={search.handleInput}
       onsubmit={search.handleSubmit}
       onlistclick={search.handleListSelect}
-      onActiveChange={search.onActiveChange}
-      onContentRectChange={search.onContentRectChange}
       contentStyle={contentStyle}
     />
   )
