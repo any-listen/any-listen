@@ -23,15 +23,15 @@ export const openUrl = async (url: string) => {
  * 复制文本到剪贴板
  * @param str
  */
-export const clipboardWriteText = (str: string) => {
-  clipboard.writeText(str)
+export const clipboardWriteText = async (str: string) => {
+  await clipboard.writeText(str)
 }
 
 /**
  * 从剪贴板读取文本
  * @returns
  */
-export const clipboardReadText = (): string => {
+export const clipboardReadText = async (): Promise<string> => {
   return clipboard.readText()
 }
 

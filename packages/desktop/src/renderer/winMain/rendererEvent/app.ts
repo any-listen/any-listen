@@ -72,7 +72,7 @@ export const createExposeApp = () => {
       return clipboardReadText()
     },
     async clipboardWriteText(event, text) {
-      clipboardWriteText(text)
+      await clipboardWriteText(text)
     },
     async openDevTools(event) {
       toggleDevTools()
