@@ -772,6 +772,7 @@
   "sync.overwrite_btn_remote_local": "Overwrite “Local list” with “External list”",
   "sync.overwrite_label": "Overwrite",
   "sync.overwrite_tip": "Overwrite: ",
+  "theme.new_year_theme_tip": "🎆 About to switch to New Year theme icons~🥳",
   "theme_add": "Add theme",
   "theme_auto": "Auto",
   "theme_auto_tip": "Right-click to open light and dark theme settings",

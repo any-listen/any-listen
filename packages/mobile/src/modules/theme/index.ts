@@ -1,4 +1,6 @@
-import { appEvent, appState } from '@/app'
+import { appEvent, appState, getIsDefaultSettingInitialized } from '@/app'
+import { showSimpleModal } from '@/components/apis/dialog'
+import { i18n } from '@/i18n'
 import { setAppIcon } from '@/shared/nativeModules/app'
 
 import { getAllThemes, getTheme, removeTheme as removeThemeData, saveTheme as saveThemeData } from './data'
@@ -35,6 +37,11 @@ export const initTheme = async () => {
     }
   })
   appEvent.on('inited', async () => {
+    if (getIsDefaultSettingInitialized() && appState.appSetting['theme.icon.id'] == 'new_year') {
+      await showSimpleModal(i18n.t('theme.new_year_theme_tip'), {
+        confirmBtn: i18n.t('confirm_button_text'),
+      })
+    }
     void setAppIcon(appState.appSetting['theme.icon.id'])
   })
 }

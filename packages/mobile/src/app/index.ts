@@ -19,6 +19,7 @@ const initState = () => {
   appState.shouldUseDarkColors = (Appearance.getColorScheme() ?? 'light') == 'dark'
 
   appState.version.version = version
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   appState.version.commit = __GIT_COMMIT__ || ''
   appState.version.commitDate = __GIT_COMMIT_DATE__ ? new Date(__GIT_COMMIT_DATE__).getTime() : 0
   appState.appActive = AppState.currentState == 'active'
@@ -160,3 +161,4 @@ export const sendInitedEvent = () => {
 
 export { appEvent } from './event'
 export { appState } from './state'
+export { getIsDefaultSettingInitialized } from './data'

@@ -64,9 +64,13 @@ const mergeSetting = (
   }
 }
 
+let isDefaultSettingInitialized = false
+export const getIsDefaultSettingInitialized = () => isDefaultSettingInitialized
+
 export const saveSetting = (setting?: Partial<AnyListen.AppSettingMobile> | null, isInit = false) => {
   let originSetting: AnyListen.AppSettingMobile
   if (isInit) {
+    if (!setting) isDefaultSettingInitialized = true
     // setting &&= migrateSetting(setting)
     originSetting = { ...defaultSetting }
   } else originSetting = appState.appSetting
@@ -86,15 +90,6 @@ export const initAppSetting = async () => {
   const setting = await getData<AnyListen.AppSettingMobile>(storageDataPrefix.setting)
 
   // migrate setting
-
-  // setting['sync.webdav.enable'] = true
-  // setting['sync.webdav.debugEnable'] = false
-  // setting['sync.webdav.url'] = 'https://dav.jianguoyun.com/dav'
-  // setting['sync.webdav.username'] = 'lyswhut@qq.com'
-  // setting['sync.webdav.password'] = 'av3u5sruiuwieiyu'
-  // setting['sync.webdav.path'] = '/any-listen'
-  // setting['sync.webdav.syncEnable.list'] = true
-  // setting['sync.webdav.syncEnable.dislike'] = true
 
   // console.log(setting)
   return saveSetting(setting, true)
