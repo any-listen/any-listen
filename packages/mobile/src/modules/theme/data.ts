@@ -1,13 +1,13 @@
 import { STORE_NAMES } from '@any-listen/common/constants'
 import { isUrl } from '@any-listen/common/utils'
 import themes from '@any-listen/theme/index.json'
-import chinaInk from '@any-listen/theme/theme_images/china_ink.jpg'
-import jqbg from '@any-listen/theme/theme_images/jqbg.jpg'
-import landingMoon from '@any-listen/theme/theme_images/landingMoon.png'
-import myzcbg from '@any-listen/theme/theme_images/myzcbg.jpg'
-import xnkl from '@any-listen/theme/theme_images/xnkl.png'
 
 import { appState } from '@/app'
+import chinaInk from '@/assets/images/theme/china_ink.jpg'
+import jqbg from '@/assets/images/theme/jqbg.jpg'
+import landingMoon from '@/assets/images/theme/landingMoon.png'
+import myzcbg from '@/assets/images/theme/myzcbg.jpg'
+import xnkl from '@/assets/images/theme/xnkl.png'
 import { joinPath } from '@/shared/nativeModules/fileSystem'
 import { getData, setData } from '@/shared/storage'
 
