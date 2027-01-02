@@ -5,7 +5,7 @@ import { i18n } from '@/i18n'
 import { createRemoteMetadataParser } from '@/shared/music'
 import { extnameRaw } from '@/shared/nativeModules/fileSystem'
 import { decodeString } from '@/shared/nativeModules/utils/decodeString'
-import { sleep } from '@/shared/tools'
+import { requestLocalNetworkPermission, sleep } from '@/shared/tools'
 import { WebDAVClient } from '@/shared/webdav-client'
 
 import { hostContext, logcat } from './shared'
@@ -78,6 +78,7 @@ export const setPassword = async (options: WebDAVClientOptions) => {
 }
 
 export const testDir = async (options: WebDAVClientOptions) => {
+  await requestLocalNetworkPermission()
   const webDAVClient = createWebDAVClient(options)
   await webDAVClient.ls(options.path).catch(async (err: Error) => {
     const msg = err.message
